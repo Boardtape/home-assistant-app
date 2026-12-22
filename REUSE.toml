@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 The Boardtape contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+version = 1
+
+# When several annotations match a file, the last one wins, so the general
+# rules come first and the more specific ones after them.
+
+# Files whose formats cannot carry comments, and prose that Home Assistant or
+# GitHub shows as it is.
+[[annotations]]
+path = [
+  "**/*.json",
+  "**/*.md",
+  "uv.lock",
+  ".python-version",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 The Boardtape contributors"
+SPDX-License-Identifier = "AGPL-3.0-or-later"

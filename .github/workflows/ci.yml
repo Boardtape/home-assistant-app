@@ -1,0 +1,73 @@
+# SPDX-FileCopyrightText: 2026 The Boardtape contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Checks for the Home Assistant app. Nothing here publishes anything: the app is
+# built on each user's device from this repository's Dockerfile.
+#
+# It also runs for the merge queue (merge_group): the queue tests each pull
+# request merged onto the latest main before it merges, so a pull request with
+# no conflicts never needs updating. Every required check must run on
+# merge_group, or the queue waits until it times out.
+#
+# Every action is pinned to a commit SHA (Renovate's pinGitHubActionDigests
+# keeps them current).
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  merge_group:
+    types: [checks_requested]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  UV_FROZEN: "1"
+  FORCE_COLOR: "1"
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      # UV_FROZEN makes every other step use uv.lock as it is, so it alone
+      # would never notice a lock that no longer matches pyproject.toml.
+      - name: uv.lock is up to date
+        run: uv lock --check
+      - run: uv sync
+      - name: ruff
+        run: |
+          uv run ruff check --output-format=github .
+          uv run ruff format --check .
+      - run: uv run reuse lint
+      # Medium and high findings fail; low ones are advice.
+      - name: zizmor
+        run: uv run zizmor --offline --min-severity medium .github
+      # A run step, not `uses: docker://`: actions are pinned to a commit SHA,
+      # and an image digest is not one.
+      - name: actionlint
+        env:
+          ACTIONLINT_IMAGE: rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+        run: docker run --rm --network none -v "$PWD:/repo:ro" -w /repo "$ACTIONLINT_IMAGE" -color
+      # Pull requests only: on main and in the merge queue the commits were
+      # already checked in their pull request (the squash merge keeps the
+      # commit messages, and so the sign-offs).
+      - name: DCO sign-off
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: .github/scripts/check-dco.sh "$BASE" "$HEAD"
