@@ -1,0 +1,11 @@
+Notices of code embedded in wasi-libc, at the commit wasi-sdk 32 builds
+(2fc32bc81b9f07f8d9525edea59bfbaf760c06d6), copied verbatim from the opening comment of the file
+named. wasi-libc's LICENSE names this file's terms as CC0. dlmalloc is wasi-libc's allocator, and
+is linked into node_modules/quickjs-wasi/quickjs.wasm.
+
+---- dlmalloc/src/malloc.c, lines 1 to 5 ----
+/*
+  This is a version (aka dlmalloc) of malloc/free/realloc written by
+  Doug Lea and released to the public domain, as explained at
+  http://creativecommons.org/publicdomain/zero/1.0/ Send questions,
+  comments, complaints, performance data, etc to dl@cs.oswego.edu

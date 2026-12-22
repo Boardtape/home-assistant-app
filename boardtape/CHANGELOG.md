@@ -8,6 +8,7 @@ All notable changes to the Boardtape app for Home Assistant are recorded here; H
 
 - The documentation page covers subscriptions, where Boardtape keeps the audio it downloaded, correcting details in Boardtape rather than in Music Assistant, what it means to trust Boardtape inside Home Assistant, and where to look up an error code.
 - The licences of the libraries that the PO-token sidecar's `canvas` package bundles now name each file's exact release, its notices, its source and the recipe that built it, on amd64 and arm64. The app's licence folder says how to build the app on your own Home Assistant with a modified library in place of a bundled one ([Boardtape/boardtape#383](https://github.com/Boardtape/boardtape/issues/383)).
+- The licences in the app now include those of the code compiled into the sidecar's `quickjs-wasi` package: wasi-libc and LLVM's compiler-rt and libc++, from wasi-sdk 32; Mbed TLS 4.0.0 and TF-PSA-Crypto 1.0.0, with Project Everest's Curve25519; and ada 3.4.3. The licence check fails when the sidecar brings another `quickjs-wasi`, until its record is brought up to date.
 
 ### Internal
 

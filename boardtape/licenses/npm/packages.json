@@ -1,10 +1,111 @@
 {
-  "_comment": "npm packages in the sidecar's node_modules that have no LICENSE, LICENCE, COPYING or NOTICE file of their own, and where their licence is instead: a file in the package (in place), or a folder beside this file (here). scripts/check_licences.py fails on a package that is in neither, and on an entry here for a package that is gone.",
+  "_comment": "npm packages in the sidecar's node_modules that have no LICENSE, LICENCE, COPYING or NOTICE file of their own, and where their licence is instead: a file in the package (in place), or a folder beside this file (here). scripts/check_licences.py fails on a package that is in neither, and on an entry here for a package that is gone. An entry with `embedded` also records the code compiled into the package's files, and the notices here for it: the check fails when the package's version, or one of its recorded files, is not the one recorded.",
   "agent-base": {"in_place": "README.md", "licence": "MIT"},
   "https-proxy-agent": {"in_place": "README.md", "licence": "MIT"},
   "canvas": {"in_place": "Readme.md", "licence": "MIT"},
   "@bufbuild/protobuf": {"here": "@bufbuild/protobuf", "licence": "Apache-2.0 AND BSD-3-Clause", "note": "The BSD-3-Clause notice is in dist/*/wire/varint.js, in place."},
   "proxy-agent-negotiate": {"here": "proxy-agent-negotiate", "licence": "MIT"},
-  "quickjs-wasi": {"here": "quickjs-wasi", "licence": "MIT", "note": "Its quickjs.wasm is built from quickjs-ng, MIT."},
+  "quickjs-wasi": {
+    "here": "quickjs-wasi",
+    "licence": "MIT AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND BSD-2-Clause AND CC0-1.0 AND (Apache-2.0 OR GPL-2.0-or-later) AND Apache-2.0 AND (MIT OR Apache-2.0) AND Apache-2.0 WITH LLVM-exception AND (NCSA OR MIT)",
+    "note": "Its WebAssembly files are compiled from quickjs-wasi's own C and the code below, with wasi-sdk 32. scripts/check_licences.py fails when the installed version or one of these files is not the one recorded, so a new quickjs-wasi is looked at again.",
+    "version": "2.2.0",
+    "files": {
+      "quickjs.wasm": "b92a9f3d9cd20c7a0b0163269437115314c96712e3248d2da1b631ca1c8b008e",
+      "extensions/base64/base64.so": "f51012d6c63195a53ca9f2daa6c3de6b0995873888c8106979813015b3388adc",
+      "extensions/crypto/crypto.so": "3c0ca1e0ecbca51f88ae22ae5da75ee83e6f87170ec8c7efc2ec9ba52b1bd913",
+      "extensions/encoding/encoding.so": "50af2847297183c0be2f97948cd83473b0888b424b98af51aaf4200160dce77f",
+      "extensions/headers/headers.so": "fcc7d25dfdda38d1d57d0a532540f3baa56a957f76f85548919716a174ac9037",
+      "extensions/structured-clone/structured-clone.so": "76356bc2983ce24b6c503a0cb1fa0308e09c18e60aa38d44ca737454ee769c06",
+      "extensions/url/url.so": "54167390c210290f0703752527000ba44885606c4ed1ae12be30462c147a9215"
+    },
+    "embedded": [
+      {
+        "name": "QuickJS-NG",
+        "release": "commit dec012362bd93876449f3ecff4f835b2eba89bab, quickjs-wasi's submodule at its tag",
+        "licence": "MIT",
+        "in": [
+          "quickjs.wasm"
+        ],
+        "notices": [
+          "LICENSE.quickjs-ng"
+        ]
+      },
+      {
+        "name": "wasi-libc",
+        "release": "commit 2fc32bc81b9f07f8d9525edea59bfbaf760c06d6, wasi-sdk 32's submodule",
+        "licence": "(Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND MIT AND BSD-2-Clause AND CC0-1.0",
+        "in": [
+          "quickjs.wasm"
+        ],
+        "notices": [
+          "wasi-libc-wasi-sdk-32/LICENSE",
+          "wasi-libc-wasi-sdk-32/LICENSE-APACHE-LLVM",
+          "wasi-libc-wasi-sdk-32/LICENSE-APACHE",
+          "wasi-libc-wasi-sdk-32/LICENSE-MIT",
+          "wasi-libc-wasi-sdk-32/libc-top-half/musl/COPYRIGHT",
+          "wasi-libc-wasi-sdk-32/libc-bottom-half/cloudlibc/LICENSE",
+          "wasi-libc-wasi-sdk-32/embedded-notices.txt"
+        ]
+      },
+      {
+        "name": "LLVM compiler-rt",
+        "release": "llvm-project commit 4434dabb69916856b824f68a64b029c67175e532, wasi-sdk 32's submodule",
+        "licence": "Apache-2.0 WITH LLVM-exception AND (NCSA OR MIT)",
+        "in": [
+          "quickjs.wasm"
+        ],
+        "notices": [
+          "llvm-wasi-sdk-32/compiler-rt-LICENSE.TXT"
+        ]
+      },
+      {
+        "name": "Mbed TLS",
+        "release": "4.0.0, as quickjs-wasi vendors it",
+        "licence": "Apache-2.0 OR GPL-2.0-or-later",
+        "in": [
+          "extensions/crypto/crypto.so"
+        ],
+        "notices": [
+          "mbedtls-4.0.0/LICENSE"
+        ]
+      },
+      {
+        "name": "TF-PSA-Crypto",
+        "release": "1.0.0, inside the vendored Mbed TLS",
+        "licence": "(Apache-2.0 OR GPL-2.0-or-later) AND Apache-2.0",
+        "in": [
+          "extensions/crypto/crypto.so"
+        ],
+        "notices": [
+          "tf-psa-crypto-1.0.0/LICENSE",
+          "tf-psa-crypto-1.0.0/embedded-notices.txt"
+        ]
+      },
+      {
+        "name": "ada",
+        "release": "3.4.3, as quickjs-wasi vendors its single-header release",
+        "licence": "MIT OR Apache-2.0",
+        "in": [
+          "extensions/url/url.so"
+        ],
+        "notices": [
+          "ada-3.4.3/LICENSE-MIT",
+          "ada-3.4.3/LICENSE-APACHE"
+        ]
+      },
+      {
+        "name": "LLVM libc++",
+        "release": "llvm-project commit 4434dabb69916856b824f68a64b029c67175e532, wasi-sdk 32's submodule: its string.cpp",
+        "licence": "Apache-2.0 WITH LLVM-exception AND (NCSA OR MIT)",
+        "in": [
+          "extensions/url/url.so"
+        ],
+        "notices": [
+          "llvm-wasi-sdk-32/libcxx-LICENSE.TXT"
+        ]
+      }
+    ]
+  },
   "saxes": {"here": "saxes", "licence": "ISC"}
 }

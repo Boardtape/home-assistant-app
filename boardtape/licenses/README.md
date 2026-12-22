@@ -16,6 +16,22 @@ The sidecar's server is licensed under the GNU General Public License, version 3
 
 The sidecar's `node_modules` holds the npm packages it runs, each with the licence file it was published with, in place. `npm/packages.json` lists the packages that were published without one, and where their licence is: in another file of the package, or in a folder under `npm/`.
 
+One package compiles other projects' code into its files. `quickjs-wasi` 2.2.0 (MIT) is a JavaScript engine compiled to WebAssembly with wasi-sdk 32. `npm/packages.json` records each of its WebAssembly files by SHA-256, and the code built into them, with the release, licence and notices of each:
+
+| Code | Release | Licence | In | Notices in `npm/quickjs-wasi/` |
+|---|---|---|---|---|
+| QuickJS-NG | commit `dec01236`, quickjs-wasi's submodule | MIT | `quickjs.wasm` | `LICENSE.quickjs-ng` |
+| wasi-libc, with parts from musl, cloudlibc and dlmalloc | wasi-sdk 32's, commit `2fc32bc8` | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT; musl MIT, cloudlibc BSD-2-Clause, dlmalloc CC0-1.0 | `quickjs.wasm` | `wasi-libc-wasi-sdk-32/` |
+| LLVM compiler-rt | wasi-sdk 32's llvm-project, commit `4434dabb` | Apache-2.0 WITH LLVM-exception, and NCSA OR MIT for older code | `quickjs.wasm` | `llvm-wasi-sdk-32/compiler-rt-LICENSE.TXT` |
+| Mbed TLS | 4.0.0 | Apache-2.0 OR GPL-2.0-or-later | `extensions/crypto/crypto.so` | `mbedtls-4.0.0/` |
+| TF-PSA-Crypto, with Project Everest's Curve25519 | 1.0.0 | Apache-2.0 OR GPL-2.0-or-later; Everest's files Apache-2.0 | `extensions/crypto/crypto.so` | `tf-psa-crypto-1.0.0/` |
+| ada | 3.4.3 | MIT OR Apache-2.0 | `extensions/url/url.so` | `ada-3.4.3/` |
+| LLVM libc++, its `string.cpp` | wasi-sdk 32's llvm-project, commit `4434dabb` | Apache-2.0 WITH LLVM-exception, and NCSA OR MIT for older code | `extensions/url/url.so` | `llvm-wasi-sdk-32/libcxx-LICENSE.TXT` |
+
+The other four extensions (`base64`, `encoding`, `headers`, `structured-clone`) are quickjs-wasi's own C.
+
+These were read on 2026-12-22 from the files and from quickjs-wasi's source at its `quickjs-wasi@2.2.0` tag. Its `Makefile` names the code each file is built from, and the files' own strings name the rest. Each binary names the compiler that built it, `clang version 22.1.0-wasi-sdk`, with the llvm-project commit of wasi-sdk 32. `quickjs.wasm` carries wasi-libc's and dlmalloc's source paths from that release, and `url.so` carries libc++'s. The versions of Mbed TLS, TF-PSA-Crypto and ada are those that the vendored sources' headers declare. The notices were copied unchanged from those sources at those commits and tags. Not resolved: the files were not rebuilt from that source. They are tied to it by what they contain, not by a rebuild.
+
 ## The libraries that canvas bundles
 
 The sidecar's `canvas` npm package, version 3.2.3, bundles native libraries in `node_modules/canvas/build/Release`: 26 files on amd64 and 27 on arm64. They are the files of canvas 3.2.3's own release assets, byte for byte. canvas builds them with its prebuild recipe: the `prebuild/Linux/` scripts on the `v3-prebuilds` branch of [Automattic/node-canvas](https://github.com/Automattic/node-canvas), at the commit that built 3.2.3, run in one builder image per architecture.
@@ -109,12 +125,13 @@ The app's CI does this on amd64 and arm64 with a FriBidi whose version text was 
 `scripts/check_licences.py`, in the app's repository, runs in the built image in CI on amd64 and on arm64. It fails when:
 
 - a package in `node_modules` has no licence file, in place or here;
+- `quickjs-wasi` is not the recorded version, one of its WebAssembly files is not byte for byte the recorded file, or a notice of the code built into them is missing;
 - the records in `libraries.json` are incomplete for either architecture;
 - the image's canvas is not the recorded version;
 - a file in canvas's `build/Release` is not recorded, or is not byte for byte the recorded file;
 - a recorded file or notice is missing.
 
-So a new release of the sidecar that brings another canvas, or other libraries, fails until this folder is brought up to date, as the next section says.
+So a new release of the sidecar that brings another canvas or another `quickjs-wasi`, or other libraries, fails until this folder is brought up to date. For canvas, the next section says how. For `quickjs-wasi`, read the new release's `Makefile` and files as above, and update its record in `npm/packages.json` and its notices in `npm/quickjs-wasi/`.
 
 ## When the sidecar's canvas changes
 

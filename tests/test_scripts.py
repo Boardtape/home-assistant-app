@@ -172,6 +172,11 @@ def sidecar(tmp_path: Path) -> tuple[Path, Path, Path]:
         (folder / "package.json").write_text(json.dumps({"name": name}))
         for file in files:
             (folder / file).write_text("synthetic")
+    listed_here = modules / "@scope" / "listed-here"
+    (listed_here / "package.json").write_text(
+        json.dumps({"name": "@scope/listed-here", "version": "1.0"})
+    )
+    (listed_here / "synthetic.wasm").write_text("synthetic wasm")
     nested = modules / "with-licence" / "node_modules" / "nested"
     nested.mkdir(parents=True)
     (nested / "package.json").write_text(json.dumps({"name": "nested"}))
@@ -191,12 +196,28 @@ def sidecar(tmp_path: Path) -> tuple[Path, Path, Path]:
     here = tmp_path / "here"
     (here / "npm" / "@scope" / "listed-here").mkdir(parents=True)
     (here / "npm" / "@scope" / "listed-here" / "LICENSE").write_text("synthetic")
+    (here / "npm" / "@scope" / "listed-here" / "embedded-1.0").mkdir()
+    (here / "npm" / "@scope" / "listed-here" / "embedded-1.0" / "COPYING").write_text("synthetic")
     (here / "README.md").write_text("synthetic")
+    wasm_digest = check_licences.sha256(listed_here / "synthetic.wasm")
     (here / "npm" / "packages.json").write_text(
         json.dumps(
             {
                 "readme-only": {"in_place": "README.md"},
-                "@scope/listed-here": {"here": "@scope/listed-here"},
+                "@scope/listed-here": {
+                    "here": "@scope/listed-here",
+                    "version": "1.0",
+                    "files": {"synthetic.wasm": wasm_digest},
+                    "embedded": [
+                        {
+                            "name": "synthetic-embedded",
+                            "release": "1.0",
+                            "licence": "MIT",
+                            "in": ["synthetic.wasm"],
+                            "notices": ["embedded-1.0/COPYING"],
+                        }
+                    ],
+                },
             }
         )
     )
@@ -239,6 +260,61 @@ def test_a_listed_package_that_is_gone_fails(tmp_path: Path) -> None:
     shutil.rmtree(app_dir / "node_modules" / "readme-only")
     assert check_licences.check(app_dir, here, upstream, arch="amd64") == [
         "npm/packages.json lists readme-only, which is not in the image"
+    ]
+
+
+def _listed(here: Path) -> dict:
+    return json.loads((here / "npm" / "packages.json").read_text())
+
+
+def _write_listed(here: Path, data: dict) -> None:
+    (here / "npm" / "packages.json").write_text(json.dumps(data))
+
+
+def test_another_release_of_a_package_with_embedded_code_fails(tmp_path: Path) -> None:
+    app_dir, here, upstream = sidecar(tmp_path)
+    package = app_dir / "node_modules" / "@scope" / "listed-here" / "package.json"
+    package.write_text(json.dumps({"name": "@scope/listed-here", "version": "2.0"}))
+    assert check_licences.check(app_dir, here, upstream, arch="amd64") == [
+        "npm package @scope/listed-here is 2.0, not 1.0 as recorded: "
+        "record what its files embed again"
+    ]
+
+
+def test_a_changed_or_missing_file_with_embedded_code_fails(tmp_path: Path) -> None:
+    app_dir, here, upstream = sidecar(tmp_path)
+    wasm = app_dir / "node_modules" / "@scope" / "listed-here" / "synthetic.wasm"
+    wasm.write_text("another build")
+    assert check_licences.check(app_dir, here, upstream, arch="amd64") == [
+        "npm package @scope/listed-here: synthetic.wasm is not the file recorded"
+    ]
+    wasm.unlink()
+    assert check_licences.check(app_dir, here, upstream, arch="amd64") == [
+        "npm package @scope/listed-here: recorded file synthetic.wasm is missing"
+    ]
+
+
+def test_an_embedded_record_needs_its_notices_and_files(tmp_path: Path) -> None:
+    _, here, _ = sidecar(tmp_path)
+    (here / "npm" / "@scope" / "listed-here" / "embedded-1.0" / "COPYING").unlink()
+    assert check_licences.check_embedded(here) == [
+        "npm/packages.json: @scope/listed-here: embedded synthetic-embedded: "
+        "npm/@scope/listed-here/embedded-1.0/COPYING is missing or empty"
+    ]
+    data = _listed(here)
+    entry = data["@scope/listed-here"]
+    del entry["version"]
+    entry["embedded"].append({"name": "unnamed", "in": ["other.wasm"], "notices": []})
+    entry["embedded"][0]["in"] = ["other.wasm"]
+    _write_listed(here, data)
+    assert check_licences.check_embedded(here) == [
+        "npm/packages.json: @scope/listed-here records embedded code but no version",
+        "npm/packages.json: @scope/listed-here: embedded synthetic-embedded "
+        "must name the recorded files it is in",
+        "npm/packages.json: @scope/listed-here: embedded synthetic-embedded: "
+        "npm/@scope/listed-here/embedded-1.0/COPYING is missing or empty",
+        "npm/packages.json: @scope/listed-here: "
+        "an embedded record needs a name, a release and a licence",
     ]
 
 
@@ -342,6 +418,10 @@ def test_a_missing_upstream_licence_fails(tmp_path: Path) -> None:
 
 def test_the_repositorys_canvas_records_are_complete() -> None:
     assert check_licences.check_records(ROOT / "boardtape" / "licenses") == []
+
+
+def test_the_repositorys_embedded_code_records_are_complete() -> None:
+    assert check_licences.check_embedded(ROOT / "boardtape" / "licenses") == []
 
 
 def test_the_licence_readme_gives_the_replacement_line() -> None:
