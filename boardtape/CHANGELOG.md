@@ -12,6 +12,7 @@ All notable changes to the Boardtape app for Home Assistant are recorded here; H
 ### Internal
 
 - `scripts/canvas_inventory.py` rebuilds the records and notices of the libraries that the sidecar's `canvas` bundles when the sidecar changes. A person runs it by hand; it downloads the source archives into a folder outside the repository, and neither CI nor the app's build runs it. The licence folder's README says how.
+- librsvg's lock file in the licence folder is kept as `Cargo.lock.txt`, so that GitHub's dependency graph and Dependabot no longer read it as a Rust project of this repository. The licence check fails on a notice with a manifest's name.
 
 ## [0.1.0b1] - 2026-12-22
 

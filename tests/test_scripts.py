@@ -321,6 +321,43 @@ def test_unrecorded_folders_and_unused_libraries_fail(tmp_path: Path) -> None:
     ]
 
 
+def test_a_notice_with_a_manifests_name_fails(tmp_path: Path) -> None:
+    _, here, _ = sidecar(tmp_path)
+    (here / "canvas-libraries" / "synthetic-1.0" / "Cargo.lock").write_text("synthetic")
+    (here / "npm" / "@scope" / "listed-here" / "package-lock.json").write_text("{}")
+    assert check_licences.check_records(here) == [
+        "canvas-libraries/synthetic-1.0/Cargo.lock has a manifest's name, which GitHub's "
+        "dependency graph reads as a project: keep it as Cargo.lock.txt",
+        "npm/@scope/listed-here/package-lock.json has a manifest's name, which GitHub's "
+        "dependency graph reads as a project: keep it as package-lock.json.txt",
+    ]
+
+
+def test_the_repositorys_notices_have_no_manifests_name() -> None:
+    assert check_licences.check_manifest_names(ROOT / "boardtape" / "licenses") == []
+
+
+def test_a_lock_file_notice_is_written_under_its_kept_name(tmp_path: Path) -> None:
+    work, out = tmp_path / "work", tmp_path / "out"
+    release = work / "sources" / "synthetic-1.0" / "tree" / "synthetic-1.0"
+    release.mkdir(parents=True)
+    (release / "COPYING").write_text("synthetic licence")
+    (release / "Cargo.lock").write_text("synthetic lock")
+    out.mkdir()
+    (out / "libraries.json").write_text(
+        json.dumps(
+            {
+                "libraries": {"synthetic-1.0": {"notices": ["COPYING", "Cargo.lock.txt"]}},
+                "common_licences": {},
+            }
+        )
+    )
+    canvas_inventory.notices(work, out)
+    folder = out / "synthetic-1.0"
+    assert sorted(p.name for p in folder.iterdir()) == ["COPYING", "Cargo.lock.txt"]
+    assert (folder / "Cargo.lock.txt").read_text() == "synthetic lock"
+
+
 def test_a_notice_in_place_must_be_in_the_image(tmp_path: Path) -> None:
     app_dir, here, upstream = sidecar(tmp_path)
     data = read_records(here)

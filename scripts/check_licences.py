@@ -22,7 +22,10 @@ It fails, listing what is wrong, when:
 - on the architecture it runs on: canvas is not the version recorded, a file
   in canvas's ``build/Release`` is not recorded, is not byte for byte the file
   recorded (its SHA-256), or a recorded file is missing; or a notice that a
-  library keeps in place in ``node_modules`` is not there.
+  library keeps in place in ``node_modules`` is not there;
+- a file in the licence folder has a name that GitHub's dependency graph reads
+  as a manifest, such as ``Cargo.lock`` (:func:`check_manifest_names`, part of
+  :func:`check_records`).
 
 ``python3 -I scripts/check_licences.py --records-only`` checks only the
 records, outside the image; the scripts' tests run it on the repository.
@@ -50,6 +53,41 @@ COMMIT = re.compile(r"^[0-9a-f]{40}$")
 DIGEST = re.compile(r"^sha256:[0-9a-f]{64}$")
 URL = re.compile(r"^https?://\S+$")
 COMMON = "common-licenses"
+#: File names that GitHub's dependency graph, and so Dependabot, read as a
+#: project's manifest or lock file. A notice kept under one of these names is
+#: scanned as if the app built from it (Boardtape/boardtape#437), so a notice
+#: such as librsvg's Cargo.lock is kept under another name, Cargo.lock.txt.
+MANIFESTS = frozenset(
+    {
+        "Cargo.lock",
+        "Cargo.toml",
+        "package.json",
+        "package-lock.json",
+        "npm-shrinkwrap.json",
+        "yarn.lock",
+        "pnpm-lock.yaml",
+        "go.mod",
+        "go.sum",
+        "requirements.txt",
+        "Pipfile",
+        "Pipfile.lock",
+        "pyproject.toml",
+        "setup.py",
+        "poetry.lock",
+        "uv.lock",
+        "Gemfile",
+        "Gemfile.lock",
+        "composer.json",
+        "composer.lock",
+        "pom.xml",
+        "build.gradle",
+        "build.gradle.kts",
+        "packages.config",
+        "mix.lock",
+        "pubspec.lock",
+        "Package.resolved",
+    }
+)
 
 
 def packages(node_modules: Path) -> dict[str, Path]:
@@ -220,7 +258,17 @@ def check_records(here: Path) -> list[str]:
                 problems.append(f"canvas-libraries/{child} is not a recorded library's folder")
     if not _texts(records.get("unresolved")):
         problems.append("libraries.json: unresolved must be a list of text (it may be empty)")
-    return problems
+    return problems + check_manifest_names(here)
+
+
+def check_manifest_names(here: Path) -> list[str]:
+    """No file in the licence folder has a name the dependency graph reads as a manifest."""
+    return [
+        f"{path.relative_to(here)} has a manifest's name, which GitHub's dependency graph "
+        f"reads as a project: keep it as {path.name}.txt"
+        for path in sorted(here.rglob("*"))
+        if path.is_file() and path.name in MANIFESTS
+    ]
 
 
 def check_image(app: Path, here: Path, arch: str) -> list[str]:

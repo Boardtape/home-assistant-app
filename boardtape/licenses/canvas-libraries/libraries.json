@@ -231,7 +231,7 @@
       "notices": [
         "COPYING.LIB",
         "AUTHORS",
-        "Cargo.lock",
+        "Cargo.lock.txt",
         "vendor/crates.tsv",
         "rust-1.79.0/COPYRIGHT",
         "rust-1.79.0/LICENSE-APACHE",
@@ -245,7 +245,7 @@
         "MPL-2.0"
       ],
       "embedded": [
-        "the 263 Rust crates vendored in the archive's vendor/ (Cargo.lock), statically linked: their licence files are in vendor/<crate>/, and vendor/crates.tsv gives each crate's version and declared licence, with the full texts for crates that carry no licence file in ../common-licenses/",
+        "the 263 Rust crates vendored in the archive's vendor/ (its Cargo.lock, kept here as Cargo.lock.txt), statically linked: their licence files are in vendor/<crate>/, and vendor/crates.tsv gives each crate's version and declared licence, with the full texts for crates that carry no licence file in ../common-licenses/",
         "the Rust standard library, statically linked: Rust 1.79.0 on amd64 (rust-1.79.0/) and Rust 1.87.0 on arm64 (rust-1.87.0/, with its licences/ folder), copied from each builder image's toolchain"
       ],
       "unresolved": [
