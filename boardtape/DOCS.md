@@ -32,11 +32,19 @@ Boardtape asks for a library first: the folder it publishes recordings to. Insid
 
 From then on, Boardtape tells Music Assistant to rescan that source whenever it publishes something.
 
+**Correct titles and other details in Boardtape, not in Music Assistant.** Music Assistant keeps its own edits to a track or an album only until the file changes, and Boardtape changes the file whenever it publishes a set again, for a new tracklist or new artwork, for example. Edit the performance in Boardtape, and the change reaches Music Assistant with the next rescan.
+
 ## Add a recording
 
-On Boardtape's **Ingest** screen, paste the address of a recording. Boardtape downloads it, tags it and publishes it to your library.
+On Boardtape's **Ingest** screen, paste the address of a recording and choose **Preview**, then **Add**. Boardtape downloads it, tags it and publishes it to your library. **Activity** follows each step, and **Archive** lists the set once it is in.
+
+Boardtape keeps the audio it downloaded, in the app's own data, so that a new tracklist or new details make the set's files again without a new download. It keeps it until the set is removed for good, 30 days after you delete it, so allow room for it on Home Assistant's disk as well as in the media folder.
 
 The PO-token provider that YouTube downloads need runs inside the app, so there is nothing else to install and no address to enter.
+
+## Subscribe to a playlist or a channel
+
+Paste the address of a YouTube playlist or channel on the **Ingest** screen and choose **Preview**, then **Subscribe**. Choose how often Boardtape checks it, how far back to go, and, if you like, which titles to add. Boardtape then adds each new recording it finds. **Settings**, **Subscriptions** lists them: each can be run now, paused, resumed or deleted, and deleting one keeps the recordings it added.
 
 ## Attach a tracklist with the bookmarklet
 
@@ -81,7 +89,9 @@ Boardtape refuses the old folder until its marker is removed, because the marker
 
 ## How the app is protected
 
-- Boardtape inside Home Assistant is served on Home Assistant's own address, like every app in the sidebar, and trusts Home Assistant's sign-in.
+- Boardtape inside Home Assistant is served on Home Assistant's own address, like every app in the sidebar, and trusts Home Assistant's sign-in. Only Home Assistant administrators can open it.
+- Because it shares that address, Home Assistant and every other app you have installed can act in Boardtape as the administrator who is signed in, and a flaw in Boardtape's pages could expose your Home Assistant session. Boardtape inside Home Assistant is as trusted as your other apps: install only apps you trust.
+- On a computer you share, signing out of Home Assistant ends access to Boardtape within 15 minutes.
 - The app's container starts as root only to prepare its data folder and `/media/boardtape`. Boardtape and the PO-token provider then run as their own users, with no root, no capabilities and no way to gain more. Boardtape can write its data folder and `/media/boardtape`, and nothing else in your media folder.
 - The PO-token provider listens inside the app only; no other app can reach it.
 - The app asks for no access to Home Assistant itself.
@@ -93,5 +103,7 @@ Boardtape's [security policy](https://github.com/Boardtape/boardtape/blob/main/S
 Boardtape is free software under the GNU Affero General Public License, version 3 or later. The app also carries the PO-token provider, [bgutil-ytdlp-pot-provider](https://github.com/Brainicism/bgutil-ytdlp-pot-provider), under the GNU General Public License, version 3, with the npm packages and libraries it uses. Their licences, and where to get their source, are in the image under `/opt/boardtape/licenses`, and in the [app's repository](https://github.com/Boardtape/home-assistant-app/tree/main/boardtape/licenses).
 
 ## Help
+
+Boardtape's [troubleshooting page](https://github.com/Boardtape/boardtape/blob/main/docs/troubleshooting.md) says what each error code on a job in **Activity** means, and what to do about it. **Settings**, **Diagnostics** reports how Boardtape is doing, and copies the report as text for a bug report, with passwords and keys removed.
 
 Report problems, with the app or with Boardtape, in [Boardtape's issues](https://github.com/Boardtape/boardtape/issues). Say that you use the Home Assistant app, and which version. The app's **Log** tab shows what Boardtape logged; leave out anything private before you paste it.
