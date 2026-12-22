@@ -6,7 +6,7 @@
 # the Boardtape release that Dockerfile's BOARDTAPE_IMAGE pins
 # (scripts/check_pins.py keeps them equal).
 name: Boardtape
-version: "0.1.0a3"
+version: "0.1.0b1"
 slug: boardtape
 description: >-
   An archive for live performances: downloads recordings, attaches tracklists
@@ -17,7 +17,8 @@ arch:
   - amd64
 # ADR-0029: the release that sets X-Forwarded-Prefix itself.
 homeassistant: "2026.12.0"
-# Until Boardtape 0.1.0b1.
+# Until Boardtape/boardtape#383 is settled: the Decision on the source offer
+# for the LGPL libraries in the PO-token sidecar, which the app's 0.1.0 waits on.
 stage: experimental
 startup: application
 boot: auto

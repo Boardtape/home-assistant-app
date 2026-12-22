@@ -7,7 +7,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 The [Boardtape](https://github.com/Boardtape/boardtape) app for Home Assistant. Boardtape is an open-source archive for live performances: it downloads recordings, attaches tracklists and publishes chaptered files to Home Assistant's media folder, where Music Assistant can play them.
 
-**Not ready to install yet.** The app is marked *experimental* and is built on Boardtape `0.1.0a3`, which predates the Home Assistant work of Boardtape's next pre-release. It becomes usable when it moves to Boardtape `0.1.0b1`.
+**A beta, for testing.** The app is built on Boardtape `0.1.0b1`, a beta: for testing on a network you trust, not yet for real use. It is marked *experimental* until [Boardtape/boardtape#383](https://github.com/Boardtape/boardtape/issues/383), the decision on the source offer for the LGPL libraries in its PO-token sidecar, is settled. An update from the `0.1.0a3` app keeps none of its data: the [Documentation](boardtape/DOCS.md#updates) says what to do.
 
 The app's page for Home Assistant users, with how to install and use it, is [`boardtape/DOCS.md`](boardtape/DOCS.md): Home Assistant shows it in the app's Documentation tab.
 

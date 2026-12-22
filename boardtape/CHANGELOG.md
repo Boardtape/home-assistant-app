@@ -2,7 +2,22 @@
 
 All notable changes to the Boardtape app for Home Assistant are recorded here; Home Assistant shows this file when an update is offered. Boardtape's own changes are in [its changelog](https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md). The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.1.0b1] - 2026-12-22
+
+The first version of the app to try: Boardtape `0.1.0b1`, a beta, inside Home Assistant, for testing on a network you trust. Boardtape's own changes are in [its release notes](https://github.com/Boardtape/boardtape/releases/tag/v0.1.0b1).
+
+### If you installed the 0.1.0a3 app
+
+This update keeps none of its data: Boardtape `0.1.0b1` cannot open a database that an alpha wrote. After the update, Boardtape stops when it starts, says that its database is from an alpha, and changes nothing. To go on:
+
+1. Before you update, take a Home Assistant backup that includes the Boardtape app. Only the `0.1.0a3` app can restore it.
+2. Uninstall the app, which deletes its data, then install it again and set it up as new.
+3. To use the same library folder, remove its marker file, `.boardtape-library`, at the top of the folder (`/media/boardtape`, unless you chose a folder inside it), once, before you create the library. It is a hidden file; the Samba share app's `media` share reaches it. Your recordings stay where they are.
+
+### Known limitations
+
+- **After you restore a backup, a set may need Download again before you can change it.** The backup leaves out the audio Boardtape downloaded, so the first change to a restored set, such as a new performer, fails until you choose **Download again** on its page in Boardtape. Boardtape is to download it again by itself once [Boardtape/boardtape#399](https://github.com/Boardtape/boardtape/issues/399) is done.
+- **The app is experimental** until [Boardtape/boardtape#383](https://github.com/Boardtape/boardtape/issues/383) is settled.
 
 ### Added
 
