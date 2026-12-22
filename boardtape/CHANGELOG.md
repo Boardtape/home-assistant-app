@@ -9,6 +9,10 @@ All notable changes to the Boardtape app for Home Assistant are recorded here; H
 - The documentation page covers subscriptions, where Boardtape keeps the audio it downloaded, correcting details in Boardtape rather than in Music Assistant, what it means to trust Boardtape inside Home Assistant, and where to look up an error code.
 - The licences of the libraries that the PO-token sidecar's `canvas` package bundles now name each file's exact release, its notices, its source and the recipe that built it, on amd64 and arm64. The app's licence folder says how to build the app on your own Home Assistant with a modified library in place of a bundled one ([Boardtape/boardtape#383](https://github.com/Boardtape/boardtape/issues/383)).
 
+### Internal
+
+- `scripts/canvas_inventory.py` rebuilds the records and notices of the libraries that the sidecar's `canvas` bundles when the sidecar changes. A person runs it by hand; it downloads the source archives into a folder outside the repository, and neither CI nor the app's build runs it. The licence folder's README says how.
+
 ## [0.1.0b1] - 2026-12-22
 
 The first version of the app to try: Boardtape `0.1.0b1`, a beta, inside Home Assistant, for testing on a network you trust. Boardtape's own changes are in [its release notes](https://github.com/Boardtape/boardtape/releases/tag/v0.1.0b1).

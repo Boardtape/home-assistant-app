@@ -8,6 +8,7 @@ import json
 import shutil
 from pathlib import Path
 
+import canvas_inventory
 import check_docs
 import check_licences
 import check_pins
@@ -346,6 +347,52 @@ def test_the_repositorys_canvas_records_are_complete() -> None:
 def test_the_licence_readme_gives_the_replacement_line() -> None:
     readme = (ROOT / "boardtape" / "licenses" / "README.md").read_text("utf-8")
     assert test_canvas_replacement.REPLACEMENT_LINE in readme
+
+
+# --- canvas_inventory.py -------------------------------------------------------
+
+
+def test_no_workflow_runs_the_canvas_inventory() -> None:
+    """It downloads source archives, so only a person runs it, by hand."""
+    for workflow in (ROOT / ".github").rglob("*"):
+        if workflow.is_file():
+            assert "canvas_inventory" not in workflow.read_text("utf-8"), workflow
+    assert "canvas_inventory" not in (ROOT / "boardtape" / "Dockerfile").read_text("utf-8")
+
+
+def test_a_dry_run_downloads_and_runs_nothing(tmp_path: Path, monkeypatch, capsys) -> None:
+    def refuse(*args, **kwargs):
+        raise AssertionError("a dry run reached the network or Docker")
+
+    monkeypatch.setattr(canvas_inventory.urllib.request, "urlopen", refuse)
+    monkeypatch.setattr(canvas_inventory.subprocess, "run", refuse)
+    work = tmp_path / "work"
+    assert canvas_inventory.main(["fetch", "--work", str(work), "--dry-run"]) == 0
+    assert not work.exists()
+    said = capsys.readouterr().out
+    assert "would download https://cairographics.org/releases/cairo-1.16.0.tar.xz" in said
+    assert "would run docker create --platform linux/arm64" in said
+
+
+def test_offline_with_nothing_downloaded_fails(tmp_path: Path, capsys) -> None:
+    assert canvas_inventory.main(["fetch", "--work", str(tmp_path), "--offline"]) == 1
+    assert "--offline downloads nothing" in capsys.readouterr().err
+
+
+def test_the_work_folder_must_be_outside_the_repository(capsys) -> None:
+    assert canvas_inventory.main(["fetch", "--work", str(ROOT / "work"), "--dry-run"]) == 1
+    assert "outside the repository" in capsys.readouterr().err
+
+
+def test_debians_copyright_is_taken_from_its_diff() -> None:
+    diff = (
+        b"--- p-1.orig/debian/control\n+++ p-1/debian/control\n@@ -0,0 +1,1 @@\n+Source: p\n"
+        b"--- p-1.orig/debian/copyright\n+++ p-1/debian/copyright\n@@ -0,0 +1,3 @@\n"
+        b"+Copyright 2026 Someone\n+\n+ licence text\n"
+    )
+    assert canvas_inventory.debian_copyright_from_diff(diff) == (
+        b"Copyright 2026 Someone\n\n licence text\n"
+    )
 
 
 # --- check_docs.py ------------------------------------------------------------
