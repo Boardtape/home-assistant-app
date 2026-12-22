@@ -70,7 +70,7 @@ It also records canvas's release assets, the recipe's commit and files with thei
 | libxml2 | Debian 10's 2.9.4+dfsg1-7+deb10u6 | MIT | `libxml2-2.9.4+dfsg1-7+deb10u6` | arm64 |
 | ICU | Debian 10's 63.1-6+deb10u3 | Unicode-DFS-2016 AND ICU, and others | `icu-63.1-6+deb10u3` | arm64 |
 
-The inventory gives each library's grants in full, including those of the code embedded in it. Each notice folder holds that release's own licence and copyright files, copied unchanged from its source archive. Where code embedded in a library carries other terms, an `embedded-notices.txt` file in its folder copies those notices verbatim from the source files compiled in. librsvg's folder also holds the licence files of the 263 Rust crates vendored in its archive, with `vendor/crates.tsv` listing each crate's version and declared licence, and the notices of the Rust standard library from each builder's toolchain. For the three files Debian built, the folder holds Debian's copyright file and the list of Debian's patches. `common-licenses/` holds the complete licence texts that notices refer to where a release does not ship the text itself.
+The inventory gives each library's grants in full, including those of the code embedded in it. Each notice folder holds that release's own licence and copyright files, copied unchanged from its source archive. Where code embedded in a library carries other terms, an `embedded-notices.txt` file in its folder copies those notices verbatim from the source files compiled in. librsvg's folder also holds the licence files of the 263 Rust crates vendored in its archive, with `vendor/crates.tsv` listing each crate's version and declared licence, librsvg's lock file, and the notices of the Rust standard library from each builder's toolchain. The lock file is `Cargo.lock.txt`: librsvg 2.52.8's `Cargo.lock`, unchanged but for its name, the record of which crate versions the archive vendors. Under its own name GitHub's dependency graph would read it as a Rust project of the app's repository, and Dependabot would raise its crates' advisories as the app's. Nothing builds from it, and it lists crates that librsvg uses only to build, test or benchmark, or only on other platforms. For the three files Debian built, the folder holds Debian's copyright file and the list of Debian's patches. `common-licenses/` holds the complete licence texts that notices refer to where a release does not ship the text itself.
 
 **amd64 and arm64 differ.** On arm64, the builder's loader finds Debian 10's libxml2, which links Debian's ICU, rather than the recipe's own build of libxml2. It finds Expat and zlib under `/lib`, which the recipe does not bundle. So arm64 carries Debian's libxml2 and ICU, and no Expat or zlib.
 
@@ -129,7 +129,8 @@ The app's CI does this on amd64 and arm64 with a FriBidi whose version text was 
 - the records in `libraries.json` are incomplete for either architecture;
 - the image's canvas is not the recorded version;
 - a file in canvas's `build/Release` is not recorded, or is not byte for byte the recorded file;
-- a recorded file or notice is missing.
+- a recorded file or notice is missing;
+- a file here has a name that GitHub's dependency graph reads as a project's manifest, such as `Cargo.lock`.
 
 So a new release of the sidecar that brings another canvas or another `quickjs-wasi`, or other libraries, fails until this folder is brought up to date. For canvas, the next section says how. For `quickjs-wasi`, read the new release's `Makefile` and files as above, and update its record in `npm/packages.json` and its notices in `npm/quickjs-wasi/`.
 

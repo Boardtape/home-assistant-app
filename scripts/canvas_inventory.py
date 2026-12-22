@@ -30,7 +30,9 @@ checksums as the publishers give them. Then:
   ``common-licenses``. The other texts in ``common-licenses`` came from Debian
   12's ``base-files`` and are left as they are. ``EMBEDDED`` below says which
   source files' notices go into each ``embedded-notices.txt``: update it with
-  the releases.
+  the releases. A notice whose name GitHub's dependency graph reads as a
+  manifest is written under another name (``KEPT_AS``), as librsvg's
+  ``Cargo.lock`` is written as ``Cargo.lock.txt``.
 - ``records`` brings the file and recipe checksums in the records up to date
   from ``--work``, and fails on a bundled file that has no record yet.
 - ``compare`` hashes the code and data sections of two ELF files, the
@@ -444,6 +446,14 @@ def source_root(tree: Path) -> Path:
     return tops[0]
 
 
+#: Notices kept under another name than their file in the source: the records
+#: name the kept file, and this gives the source's. A file named Cargo.lock in
+#: the app's repository is read by GitHub's dependency graph and Dependabot as
+#: a Rust project (Boardtape/boardtape#437); scripts/check_licences.py fails on
+#: such a name.
+KEPT_AS = {"Cargo.lock.txt": "Cargo.lock"}
+
+
 def notices(work: Path, out: Path) -> None:
     records = load(out)
     for name, library in records["libraries"].items():
@@ -481,7 +491,7 @@ def notices(work: Path, out: Path) -> None:
                     dirs_exist_ok=True,
                 )
             else:
-                shutil.copyfile(root / rel, target)
+                shutil.copyfile(root / KEPT_AS.get(rel, rel), target)
         print("wrote", folder.relative_to(out.parent) if out.parent in folder.parents else folder)
     for name, origin in records["common_licences"].items():
         if name != "_comment" and SPDX.match(origin):
