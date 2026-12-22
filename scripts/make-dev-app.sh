@@ -16,7 +16,7 @@
 #                    into the image, as one build with the app's own stage
 #   --published      use the Dockerfile's published BOARDTAPE_IMAGE instead,
 #                    as the app does (to check an update from it to REF)
-#   --version V      the local app's version (default: 0.1.0b1.dev0-<commit>
+#   --version V      the local app's version (default: 0.1.0b2.dev0-<commit>
 #                    for --ref, the published version with --published)
 #
 # Both add the browser tests' stand-in source (`fake`: synthetic recordings at
@@ -113,7 +113,7 @@ else
             -e 's# rootfs/# app/rootfs/#' -e 's# licenses/ # app/licenses/ #'
   } > "$OUT/Dockerfile"
   STANDIN=e2e/harness/plugins/boardtape_e2e_source.py
-  : "${VERSION:=0.1.0b1.dev0-$REV}"
+  : "${VERSION:=0.1.0b2.dev0-$REV}"
 fi
 
 cat >> "$OUT/Dockerfile" <<EOF
