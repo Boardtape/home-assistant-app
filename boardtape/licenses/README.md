@@ -114,4 +114,20 @@ The app's CI does this on amd64 and arm64 with a FriBidi whose version text was 
 - a file in canvas's `build/Release` is not recorded, or is not byte for byte the recorded file;
 - a recorded file or notice is missing.
 
-So a new release of the sidecar that brings another canvas, or other libraries, fails until this folder is brought up to date. Its notices are then checked against the new release as above.
+So a new release of the sidecar that brings another canvas, or other libraries, fails until this folder is brought up to date, as the next section says.
+
+## When the sidecar's canvas changes
+
+`scripts/canvas_inventory.py`, in the app's repository, rebuilds this folder's records and notices. A person runs it by hand, as research. CI and the app's build never run it, and the app's tests check that no workflow names it.
+
+It downloads the source archives, the recipe's files and the SPDX licence texts into a work folder outside the repository: by default `boardtape-canvas-inventory` in the system's temporary folder, or `--work DIR`. With Docker, it also pulls the sidecar image that the app's `Dockerfile` pins and the two builder images, by digest. Nothing it downloads is committed, and it refuses a work folder inside the repository.
+
+From the repository's root, after the `Dockerfile` pins the new sidecar:
+
+1. In `canvas-libraries/libraries.json`, record the new releases: canvas's version and release assets, the recipe's commit and builder images, and for each library its release, its evidence and its source archives' URLs and SHA-256 checksums, as their publishers give them. Give a new bundled file a record in `files` for each architecture, with its library and evidence. Name each library's notice files in its `notices`.
+2. `python3 -I scripts/canvas_inventory.py fetch` downloads all of that. It checks each archive against its recorded checksum and unpacks it. It downloads nothing that is already in the work folder with the right checksum. `--dry-run` only lists what it would download and run, and `--offline` downloads and pulls nothing.
+3. `python3 -I scripts/canvas_inventory.py notices` writes each library's notice folder from the unpacked sources, and the SPDX texts in `common-licenses`. Which source files' notices go into an `embedded-notices.txt` is set in the script (`EMBEDDED`): update it with the releases.
+4. `python3 -I scripts/canvas_inventory.py records` updates the files' and the recipe's checksums in `libraries.json`, and fails on a bundled file that has no record yet.
+5. `python3 -I scripts/check_licences.py --records-only` checks the records, and the image check in CI checks them against the built image.
+
+The script does not decide which release a file is. Check that by hand, as [How the records were made and checked](#how-the-records-were-made-and-checked) says. `python3 -I scripts/canvas_inventory.py compare FILE FILE` gives the section comparison of a bundled file with the library a builder image or a Debian package holds. Record what stays unresolved.

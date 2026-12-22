@@ -574,17 +574,20 @@
         {
           "url": "https://snapshot.debian.org/file/9d78d5449660f0fd7e0a80ad7ec676759e6d903e",
           "sha256": "e89bdec872e1236bbc1b2ecb87a82a199a5dc36a4ddfe387d8b8324da8ba86c0",
-          "checked": "libxml2_2.9.4+dfsg1-7+deb10u6.dsc, from snapshot.debian.org"
+          "checked": "libxml2_2.9.4+dfsg1-7+deb10u6.dsc, from snapshot.debian.org",
+          "file": "libxml2_2.9.4+dfsg1-7+deb10u6.dsc"
         },
         {
           "url": "https://snapshot.debian.org/file/ca9a4f7f1eab2b69ead6174885a5e6b1629ec956",
           "sha256": "a74ad55e346aa0b2b41903e66d21f8f3d2a736b3f41e32496376861ab484184e",
-          "checked": "libxml2_2.9.4+dfsg1.orig.tar.xz; the .dsc's checksum agrees"
+          "checked": "libxml2_2.9.4+dfsg1.orig.tar.xz; the .dsc's checksum agrees",
+          "file": "libxml2_2.9.4+dfsg1.orig.tar.xz"
         },
         {
           "url": "https://snapshot.debian.org/file/91592684437e477e4e4f33fe4c7abd0b3c15fd20",
           "sha256": "39fc9c3e5949c175ac6ecc8016d641978c3edcebf5cb6c9512b0b61e449cd8c1",
-          "checked": "libxml2_2.9.4+dfsg1-7+deb10u6.debian.tar.xz, Debian's packaging and patches; the .dsc's checksum agrees"
+          "checked": "libxml2_2.9.4+dfsg1-7+deb10u6.debian.tar.xz, Debian's packaging and patches; the .dsc's checksum agrees",
+          "file": "libxml2_2.9.4+dfsg1-7+deb10u6.debian.tar.xz"
         }
       ],
       "recipe": "not built by the recipe: prebuild/Linux/bundle.sh copies the libxml2.so.2 that the arm64 builder's loader resolves, /usr/lib/aarch64-linux-gnu/libxml2.so.2 from Debian's package, not the recipe's /usr/local build of 2.9.10",
@@ -613,17 +616,20 @@
         {
           "url": "https://snapshot.debian.org/file/aa54a86d0fc563d1ebd2e90c581e2191169ec12c",
           "sha256": "241ae5e80921ae8493f6ed741127a445337e6bfd0e8d555cd6dac01b330741be",
-          "checked": "icu_63.1-6+deb10u3.dsc, from snapshot.debian.org"
+          "checked": "icu_63.1-6+deb10u3.dsc, from snapshot.debian.org",
+          "file": "icu_63.1-6+deb10u3.dsc"
         },
         {
           "url": "https://snapshot.debian.org/file/405064370baf3922528eda82cb5673fb6ef401b8",
           "sha256": "347d0e6c39c3538b812c10c6c83815d4a089d578380387ae7d94c5b820948e82",
-          "checked": "icu_63.1.orig.tar.xz; the .dsc's checksum agrees"
+          "checked": "icu_63.1.orig.tar.xz; the .dsc's checksum agrees",
+          "file": "icu_63.1.orig.tar.xz"
         },
         {
           "url": "https://snapshot.debian.org/file/ccc08641dc9a959fced93abeeb8e6301f78f45e2",
           "sha256": "013afc449fd4b3fe86d33ef0e8335f077c3e9514206d768aadd830f1eae527f1",
-          "checked": "icu_63.1-6+deb10u3.debian.tar.xz, Debian's packaging and patches; the .dsc's checksum agrees"
+          "checked": "icu_63.1-6+deb10u3.debian.tar.xz, Debian's packaging and patches; the .dsc's checksum agrees",
+          "file": "icu_63.1-6+deb10u3.debian.tar.xz"
         }
       ],
       "recipe": "not built by the recipe: prebuild/Linux/bundle.sh copies every library outside /lib that canvas.node needs, and on arm64 Debian's libxml2 brings ICU",
@@ -649,17 +655,21 @@
         {
           "url": "https://snapshot.debian.org/file/43610f59fc5d34d763aa726f5ee341295b0e1f76",
           "sha256": "3b380579af74f1a325a07cc5798f8bff5206f0820fcac5bf64ff2bbd0466867d",
-          "checked": "gcc-8_8.3.0-6.dsc, from snapshot.debian.org"
+          "checked": "gcc-8_8.3.0-6.dsc, from snapshot.debian.org",
+          "file": "gcc-8_8.3.0-6.dsc"
         },
         {
           "url": "https://snapshot.debian.org/file/6630480075f371093003ecd57b020db45bb343e6",
           "sha256": "ee3fd608f66e5737f20cf71b176cfbf58f7c1d190ad6def33d57610cdae8eac2",
-          "checked": "gcc-8_8.3.0.orig.tar.gz: the checksum is the .dsc's; the 84 MiB archive was not downloaded"
+          "checked": "gcc-8_8.3.0.orig.tar.gz: the checksum is the .dsc's; the 84 MiB archive was not downloaded",
+          "file": "gcc-8_8.3.0.orig.tar.gz",
+          "download": false
         },
         {
           "url": "https://snapshot.debian.org/file/daf823f22e1f1df5b362decd6a11cf6ca8dff500",
           "sha256": "211e5e1022e115abbcb9eeb39cf4bf84958c4e8469c0cbe430569947a04c5415",
-          "checked": "gcc-8_8.3.0-6.diff.gz, Debian's packaging and patches; the .dsc's checksum agrees"
+          "checked": "gcc-8_8.3.0-6.diff.gz, Debian's packaging and patches; the .dsc's checksum agrees",
+          "file": "gcc-8_8.3.0-6.diff.gz"
         }
       ],
       "recipe": "not built by the recipe: the Dockerfile installs g++ from Debian 10, and prebuild/Linux/bundle.sh copies /usr/lib/<arch>-linux-gnu/libstdc++.so.6",
