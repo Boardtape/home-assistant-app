@@ -5,9 +5,34 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Boardtape for Home Assistant
 
-This repository will hold the [Boardtape](https://github.com/Boardtape/boardtape) app for Home Assistant: an open-source archive for live performances that downloads recordings, attaches tracklists and publishes chaptered files where Music Assistant can play them.
+The [Boardtape](https://github.com/Boardtape/boardtape) app for Home Assistant. Boardtape is an open-source archive for live performances: it downloads recordings, attaches tracklists and publishes chaptered files to Home Assistant's media folder, where Music Assistant can play them.
 
-**There is nothing to install yet.** The app is being packaged in work package 7.9 ([Boardtape/boardtape#320](https://github.com/Boardtape/boardtape/issues/320)). Until it is, adding this repository to Home Assistant shows no app.
+**Not ready to install yet.** The app is marked *experimental* and is built on Boardtape `0.1.0a3`, which predates the Home Assistant work of Boardtape's next pre-release. It becomes usable when it moves to Boardtape `0.1.0b1`.
+
+The app's page for Home Assistant users, with how to install and use it, is [`boardtape/DOCS.md`](boardtape/DOCS.md): Home Assistant shows it in the app's Documentation tab.
+
+## What is here
+
+| Path | Contents |
+|---|---|
+| `repository.yaml` | What Home Assistant shows for this repository |
+| `boardtape/config.yaml` | The app's configuration: Ingress, the folders it maps, backups, options |
+| `boardtape/Dockerfile` | The app's image, `FROM` Boardtape's published image by digest, with the PO-token sidecar's image, also by digest |
+| `boardtape/rootfs/` | The entrypoint, which prepares the folders as root and then runs Boardtape without root ([ADR-0030](https://github.com/Boardtape/boardtape/blob/main/docs/adr/0030-home-assistant-app-runtime.md)), and the options launcher |
+| `boardtape/licenses/` | The sidecar's licences, which the app ships |
+| `boardtape/DOCS.md`, `README.md`, `CHANGELOG.md`, `translations/` | What Home Assistant shows |
+| `scripts/` | The licence, pin and documentation checks, and `make-dev-app.sh` |
+| `tests/` | The entrypoint's tests, which run the built image, and the scripts' tests |
+
+## Checking the app against an unpublished Boardtape
+
+Home Assistant builds the app on the user's machine from `boardtape/Dockerfile`, which names a published Boardtape image. To check the app against a Boardtape commit that has no published image, such as `main` before a release, `scripts/make-dev-app.sh` makes a local app folder for a development machine running Home Assistant OS. It builds Boardtape from a checkout and the app's stage on top of it, in one build on that machine, and adds the browser tests' stand-in source. It publishes nothing:
+
+```bash
+sh scripts/make-dev-app.sh ~/Developer/boardtape /tmp/boardtape_dev
+```
+
+Copy the folder to the machine's `/local_apps` and install **Boardtape dev** from **Local apps**. With `--published`, it uses the published image the app is built on instead, which is how an update from it to a newer Boardtape is checked.
 
 ## Contributing
 
@@ -15,4 +40,4 @@ Issues, plans and decisions live in [`Boardtape/boardtape`](https://github.com/B
 
 ## Licence
 
-AGPL-3.0-or-later, as Boardtape. See [LICENSE](LICENSE).
+AGPL-3.0-or-later, as Boardtape. See [LICENSE](LICENSE). The app's icon and logo are Boardtape's, from [boardtape.org](https://github.com/Boardtape/boardtape.org), under the MIT licence. The PO-token sidecar the app carries, and what it brings, are under their own licences: see [`boardtape/licenses/`](boardtape/licenses/README.md).

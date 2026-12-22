@@ -1,0 +1,10 @@
+{
+  "_comment": "npm packages in the sidecar's node_modules that have no LICENSE, LICENCE, COPYING or NOTICE file of their own, and where their licence is instead: a file in the package (in place), or a folder beside this file (here). scripts/check_licences.py fails on a package that is in neither, and on an entry here for a package that is gone.",
+  "agent-base": {"in_place": "README.md", "licence": "MIT"},
+  "https-proxy-agent": {"in_place": "README.md", "licence": "MIT"},
+  "canvas": {"in_place": "Readme.md", "licence": "MIT"},
+  "@bufbuild/protobuf": {"here": "@bufbuild/protobuf", "licence": "Apache-2.0 AND BSD-3-Clause", "note": "The BSD-3-Clause notice is in dist/*/wire/varint.js, in place."},
+  "proxy-agent-negotiate": {"here": "proxy-agent-negotiate", "licence": "MIT"},
+  "quickjs-wasi": {"here": "quickjs-wasi", "licence": "MIT", "note": "Its quickjs.wasm is built from quickjs-ng, MIT."},
+  "saxes": {"here": "saxes", "licence": "ISC"}
+}

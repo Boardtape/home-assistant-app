@@ -18,3 +18,25 @@ path = [
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 The Boardtape contributors"
 SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# Home Assistant's app files, which cannot carry comments.
+[[annotations]]
+path = ["boardtape/rootfs/**", "boardtape/translations/**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 The Boardtape contributors"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# The app's icon and logo: Boardtape's brand, from Boardtape/boardtape.org's
+# public/assets/brand/home-assistant/ at 77bc0743a2544b02c25aa012cbb69c3ac40c8882.
+[[annotations]]
+path = ["boardtape/icon.png", "boardtape/logo.png"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Boardtape Contributors"
+SPDX-License-Identifier = "MIT"
+
+# Third-party licence texts and notices, kept as they were published.
+[[annotations]]
+path = ["boardtape/licenses/npm/**", "boardtape/licenses/canvas-libraries/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "The copyright holders named in each file"
+SPDX-License-Identifier = "LicenseRef-third-party-notices"

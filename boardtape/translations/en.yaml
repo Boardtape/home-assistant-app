@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 The Boardtape contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+configuration:
+  own_port:
+    name: Boardtape's own port
+    description: >-
+      Also serve Boardtape on a port of its own, under /boardtape/, with
+      Boardtape's own sign-in, for the bookmarklet and API clients outside
+      Home Assistant. Off by default. Turn it on, then choose a host port
+      under Network below, and set a password in Boardtape's Settings,
+      Security.
+  allowed_hosts:
+    name: Host names for the own port
+    description: >-
+      The names, other than IP addresses, that browsers may use to reach the
+      own port, such as homeassistant.local. Empty by default.
+network:
+  8001/tcp: Boardtape's own port, if turned on above. Open it at this port, followed by /boardtape/.

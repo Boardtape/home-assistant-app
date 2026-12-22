@@ -1,0 +1,6 @@
+The files under boardtape/licenses/npm/ and boardtape/licenses/canvas-libraries/
+are the licence texts and copyright notices of third-party software that the
+Boardtape app carries inside its image: the PO-token sidecar's npm packages and
+the native libraries that its canvas package bundles. Each file is kept as its
+copyright holders, or Debian for the copyright files, published it, and is
+under the terms it states. See boardtape/licenses/README.md.

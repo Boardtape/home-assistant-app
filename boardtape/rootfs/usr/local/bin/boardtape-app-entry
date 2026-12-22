@@ -1,0 +1,73 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 The Boardtape contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# The app's entrypoint (ADR-0030 decisions 2 to 8). tini starts it as root.
+# It prepares /data and the library folder, starts the PO-token sidecar as its
+# own user, then runs the command (`boardtape serve`) as 1000:1000 with no
+# capabilities. Nothing else runs as root. Any failure stops the app.
+set -eu
+
+SERVER_ID=1000
+SIDECAR_ID=1993
+LIBRARY=/media/boardtape
+SIDECAR=/opt/bgutil-ytdlp-pot-provider
+
+say() { echo "[boardtape-app] $*" >&2; }
+fail() { say "$*. The app stops."; exit 1; }
+
+[ "$(id -u)" = 0 ] || fail "the entrypoint must start as root, to prepare /data"
+
+# /data (decision 3): the server's, 0700. A restore gives files back 0644 and
+# the Supervisor writes options.json as root, so every entry that is not the
+# server's becomes the server's, and loses its group and other bits. find does
+# not follow links, and -xdev keeps it on /data's file system; chmod would
+# follow a link, so links are left alone.
+[ -d /data ] && [ ! -L /data ] || fail "/data is not a folder"
+if ! chown "$SERVER_ID:$SERVER_ID" /data || ! chmod 0700 /data; then
+  fail "could not give /data to the server's user"
+fi
+find /data -xdev \( ! -user "$SERVER_ID" -o ! -group "$SERVER_ID" \) \
+  -exec chown -h "$SERVER_ID:$SERVER_ID" {} + \
+  || fail "could not give the files in /data to the server's user"
+find /data -xdev ! -type l -perm /077 -exec chmod go-rwx {} + \
+  || fail "could not make the files in /data private"
+
+# The library folder (decision 4): created if missing, and its top given to the
+# server's user. Nothing else in /media is touched. A link is refused: the
+# server would follow it out of the folder.
+[ -d /media ] || fail "/media is not mapped"
+if [ ! -e "$LIBRARY" ] && [ ! -L "$LIBRARY" ]; then
+  mkdir -m 0755 "$LIBRARY" || fail "could not create $LIBRARY"
+fi
+[ -d "$LIBRARY" ] && [ ! -L "$LIBRARY" ] || fail "$LIBRARY is not a folder"
+if [ "$(stat -c %u:%g "$LIBRARY")" != "$SERVER_ID:$SERVER_ID" ]; then
+  chown -h "$SERVER_ID:$SERVER_ID" "$LIBRARY" \
+    || fail "could not give $LIBRARY to the server's user"
+fi
+
+# The PO-token sidecar (decisions 8 to 10): its own user, no capabilities, an
+# environment of its own, loopback only, restarted when it exits. tini -g
+# stops it with the app. Both setpriv calls leave every capability set empty,
+# the bounding set included, no supplementary groups, and no-new-privileges.
+# The loop's script is single-quoted on purpose: its variables are the
+# sidecar's own environment.
+# shellcheck disable=SC2016
+setpriv --reuid="$SIDECAR_ID" --regid="$SIDECAR_ID" \
+  --clear-groups --inh-caps=-all --bounding-set=-all --no-new-privs -- \
+  env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/nonexistent \
+    DENO_DIR="$SIDECAR/app/.cache/deno" DENO_NO_PROMPT=1 DENO_NO_UPDATE_CHECK=1 \
+    SIDECAR="$SIDECAR" \
+  sh -c '
+    while :; do
+      deno run --allow-env --allow-net --allow-ffi="$SIDECAR/app/node_modules" \
+        --allow-read="$SIDECAR/app/node_modules" "$SIDECAR/app/src/main.ts" \
+        --host 127.0.0.1 --port 4416 && status=0 || status=$?
+      echo "[boardtape-app] the PO-token sidecar stopped (status $status); starting it again in 5 seconds" >&2
+      sleep 5
+    done' &
+
+# The server (decision 6). The app's options are read as the server's user.
+exec setpriv --reuid="$SERVER_ID" --regid="$SERVER_ID" \
+  --clear-groups --inh-caps=-all --bounding-set=-all --no-new-privs -- \
+  python -I /opt/boardtape-app/options.py "$@"
