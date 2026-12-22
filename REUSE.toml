@@ -27,7 +27,7 @@ SPDX-FileCopyrightText = "2026 The Boardtape contributors"
 SPDX-License-Identifier = "AGPL-3.0-or-later"
 
 # The app's icon and logo: Boardtape's brand, from Boardtape/boardtape.org's
-# public/assets/brand/home-assistant/ at 77bc0743a2544b02c25aa012cbb69c3ac40c8882.
+# public/assets/brand/home-assistant/ at 048af975ac29400815762d7383e37689df936783.
 [[annotations]]
 path = ["boardtape/icon.png", "boardtape/logo.png"]
 precedence = "aggregate"
