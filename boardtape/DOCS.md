@@ -61,13 +61,23 @@ On the app's **Configuration** tab:
 
 ## Backups
 
-Boardtape's database, settings and secrets are in the app's own data, which Home Assistant's backups include. Boardtape stops while a backup is taken and starts again afterwards, so the backup never catches its database half-written; a download that was running starts again. Restoring the backup restores Boardtape as it was, with nothing to repair.
+Boardtape's database, settings and secrets are in the app's own data, which Home Assistant's backups include. Boardtape stops while a backup is taken and starts again afterwards, so the backup never catches its database half-written; a download that was running starts again. Restoring the backup restores Boardtape's sets, settings and library as they were.
+
+The backup leaves out the audio Boardtape downloaded, which it keeps to make a set's files again. So after a restore, the first change to a set, such as a new performer, fails until you choose **Download again** on its page in Boardtape. Boardtape is to download it again by itself in a later version ([Boardtape/boardtape#399](https://github.com/Boardtape/boardtape/issues/399)).
 
 Your recordings are in the media folder, not in the app's data. Include **Media** in a backup to keep them too.
 
 ## Updates
 
 Home Assistant offers each new version of the app. Updating keeps your data and settings, and Boardtape updates its database itself when it starts.
+
+**The update from the `0.1.0a3` app keeps none of its data.** Boardtape `0.1.0b1` cannot open a database that an alpha wrote: after the update it stops when it starts, says that its database is from an alpha, and changes nothing. To go on:
+
+1. Before you update, take a Home Assistant backup that includes the Boardtape app. Only the `0.1.0a3` app can restore it.
+2. Uninstall the app, which deletes its data, then install it again and set it up as new.
+3. To use the same library folder, remove its marker file, `.boardtape-library`, at the top of the folder (`/media/boardtape`, unless you chose a folder inside it), once, before you create the library. It is a hidden file; the Samba share app's `media` share reaches it. Your recordings stay where they are.
+
+Boardtape refuses the old folder until its marker is removed, because the marker names the installation the folder belonged to.
 
 ## How the app is protected
 
