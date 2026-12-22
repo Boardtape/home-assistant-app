@@ -1,0 +1,54 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    ":semanticCommits",
+    ":disableDependencyDashboard",
+    "security:minimumReleaseAgePypi"
+  ],
+  "commitBody": "Signed-off-by: Renovate Bot <bot@renovateapp.com>",
+  "constraints": {
+    "uv": "==0.13.12"
+  },
+  "labels": [
+    "dependencies"
+  ],
+  "schedule": [
+    "before 6am on monday"
+  ],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "before 6am on monday"
+    ]
+  },
+  "pep621": {
+    "enabled": true
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "actionlint image run by .github/workflows/ci.yml (a docker run step, so the github-actions manager does not see it)",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/ci\\.yml$/"
+      ],
+      "matchStrings": [
+        "ACTIONLINT_IMAGE: (?<depName>rhysd/actionlint):(?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[0-9a-f]{64})"
+      ],
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "uv is pinned by required-version, as in Boardtape/boardtape; the renovate-config manager would read constraints.uv as a dependency of its own",
+      "matchManagers": [
+        "renovate-config"
+      ],
+      "matchDepNames": [
+        "uv"
+      ],
+      "enabled": false
+    }
+  ]
+}

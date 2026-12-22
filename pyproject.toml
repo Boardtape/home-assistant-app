@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 The Boardtape contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# The tools this repository's checks run. Nothing here is built or published.
+[project]
+name = "boardtape-home-assistant-app"
+version = "0"
+requires-python = ">=3.12"
+
+[tool.uv]
+# One uv everywhere, the same as Boardtape/boardtape's: setup-uv in CI
+# installs this version.
+required-version = "==0.13.12"
+package = false
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "ruff>=0.15",
+  "reuse[charset-normalizer]>=5",  # the extra provides the file-encoding detector reuse needs
+  "zizmor>=1.33",  # GitHub Actions security linter; CI runs it
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib", "-ra"]
