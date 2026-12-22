@@ -4,6 +4,15 @@
 # Checks for the Home Assistant app. Nothing here publishes anything: the app is
 # built on each user's device from this repository's Dockerfile.
 #
+# - lint: lockfile, ruff, REUSE, zizmor, actionlint, shellcheck, the pages Home
+#   Assistant shows (no images, no relative links: #266), the pins (the
+#   sidecar is the one Boardtape pins in the commit of the image the app is
+#   built on), the scripts' tests, and the DCO sign-off.
+# - image (amd64), image (arm64): build the app's image on that architecture,
+#   check that it ships every licence the sidecar needs (ADR-0030 decision
+#   11), and run the entrypoint's tests in it (decision 7). Its containers run
+#   with no network.
+#
 # It also runs for the merge queue (merge_group): the queue tests each pull
 # request merged onto the latest main before it merges, so a pull request with
 # no conflicts never needs updating. Every required check must run on
@@ -62,6 +71,36 @@ jobs:
         env:
           ACTIONLINT_IMAGE: rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
         run: docker run --rm --network none -v "$PWD:/repo:ro" -w /repo "$ACTIONLINT_IMAGE" -color
+      - name: shellcheck
+        env:
+          SHELLCHECK_IMAGE: koalaman/shellcheck:v0.11.0@sha256:61862eba1fcf09a484ebcc6feea46f1782532571a34ed51fedf90dd25f925a8d
+        run: >-
+          docker run --rm --network none -v "$PWD:/repo:ro" -w /repo "$SHELLCHECK_IMAGE"
+          boardtape/rootfs/usr/local/bin/boardtape-app-entry scripts/make-dev-app.sh .github/scripts/check-dco.sh
+      - name: The pages Home Assistant shows
+        run: python3 scripts/check_docs.py
+      - name: The scripts' tests
+        run: uv run pytest tests/test_scripts.py
+      # The Boardtape commit that built the image the app is FROM, read from the
+      # image's own label, then that commit's deploy/versions.env.
+      - name: Read the Boardtape commit of the app's image
+        id: boardtape
+        run: |
+          image="$(sed -n 's/^ARG BOARDTAPE_IMAGE=//p' boardtape/Dockerfile)"
+          revision="$(docker buildx imagetools inspect "$image" --format '{{ (index .Image "linux/amd64").Config.Labels }}' \
+            | grep -o 'org.opencontainers.image.revision:[0-9a-f]\{40\}' | cut -d: -f2)"
+          test -n "$revision"
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Boardtape/boardtape
+          ref: ${{ steps.boardtape.outputs.revision }}
+          path: .boardtape
+          sparse-checkout: deploy/versions.env
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Pins
+        run: python3 scripts/check_pins.py --versions-env .boardtape/deploy/versions.env
       # Pull requests only: on main and in the merge queue the commits were
       # already checked in their pull request (the squash merge keeps the
       # commit messages, and so the sign-offs).
@@ -71,3 +110,34 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: .github/scripts/check-dco.sh "$BASE" "$HEAD"
+
+  image:
+    name: image (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync
+      # As the Supervisor builds it: the app's folder is the context, and the
+      # Dockerfile's own pinned images are the bases.
+      - name: Build the app's image
+        run: docker build --pull -t boardtape-app:ci boardtape
+      - name: Every package and library of the sidecar has its licence
+        run: >-
+          docker run --rm --network none --entrypoint python
+          -v "$PWD/scripts:/check:ro" boardtape-app:ci -I /check/check_licences.py
+      - name: The entrypoint's tests
+        env:
+          BOARDTAPE_APP_IMAGE: boardtape-app:ci
+        run: uv run pytest tests/test_entrypoint.py
