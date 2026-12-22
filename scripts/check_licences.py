@@ -17,6 +17,10 @@ It fails, listing what is wrong, when:
   suffix) and is not in ``npm/packages.json``, or that entry names a file or
   folder that is not there;
 - ``npm/packages.json`` lists a package that is no longer in the image;
+- a package that ``npm/packages.json`` records with ``embedded`` code is not
+  the recorded version, one of its recorded files is missing or not byte for
+  byte the file recorded, or a notice it names is missing
+  (:func:`check_embedded`);
 - ``canvas-libraries/libraries.json`` is incomplete for either architecture
   (:func:`check_records`);
 - on the architecture it runs on: canvas is not the version recorded, a file
@@ -154,6 +158,74 @@ def _check_library(name: str, entry: object, folder: Path, common: dict) -> list
     return problems
 
 
+def _check_embedded_entry(name: str, entry: dict, here: Path) -> list[str]:
+    where = f"npm/packages.json: {name}"
+    problems: list[str] = []
+    if not _text(entry.get("version")):
+        problems.append(f"{where} records embedded code but no version")
+    files = entry.get("files")
+    if not isinstance(files, dict) or not files:
+        problems.append(f"{where} records embedded code but no files")
+        files = {}
+    for rel, digest in files.items():
+        if not (isinstance(digest, str) and SHA256.match(digest)) or _inside(Path(), rel) is None:
+            problems.append(f"{where}: file {rel} needs a path inside the package and a sha256")
+    folder = here / "npm" / str(entry.get("here", ""))
+    embedded = entry["embedded"]
+    if not isinstance(embedded, list) or not embedded:
+        return [*problems, f"{where}: embedded must be a list of records"]
+    for record in embedded:
+        if not isinstance(record, dict) or not all(
+            _text(record.get(key)) for key in ("name", "release", "licence")
+        ):
+            problems.append(f"{where}: an embedded record needs a name, a release and a licence")
+            continue
+        label = f"{where}: embedded {record['name']}"
+        if not _texts(record.get("in"), empty=False) or not set(record["in"]) <= set(files):
+            problems.append(f"{label} must name the recorded files it is in")
+        if not _texts(record.get("notices"), empty=False):
+            problems.append(f"{label} names no notices")
+            continue
+        for rel in record["notices"]:
+            path = _inside(folder, rel)
+            if path is None or not path.is_file() or path.stat().st_size == 0:
+                problems.append(f"{label}: npm/{entry.get('here')}/{rel} is missing or empty")
+    return problems
+
+
+def check_embedded(here: Path, installed: dict[str, Path] | None = None) -> list[str]:
+    """The records of code compiled into npm packages' files, in ``npm/packages.json``.
+
+    With ``installed`` (the image's packages), also that each recorded package
+    is the version recorded and that its recorded files are byte for byte the
+    files recorded.
+    """
+    listed = json.loads((here / "npm" / "packages.json").read_text("utf-8"))
+    problems: list[str] = []
+    for name, entry in sorted(listed.items()):
+        if not isinstance(entry, dict) or "embedded" not in entry:
+            continue
+        found = _check_embedded_entry(name, entry, here)
+        problems += found
+        if found or installed is None or name not in installed:
+            continue
+        folder = installed[name]
+        version = json.loads((folder / "package.json").read_text("utf-8")).get("version")
+        if version != entry["version"]:
+            problems.append(
+                f"npm package {name} is {version}, not {entry['version']} as recorded: "
+                "record what its files embed again"
+            )
+            continue
+        for rel, digest in sorted(entry["files"].items()):
+            path = folder / rel
+            if not path.is_file():
+                problems.append(f"npm package {name}: recorded file {rel} is missing")
+            elif sha256(path) != digest:
+                problems.append(f"npm package {name}: {rel} is not the file recorded")
+    return problems
+
+
 def check_records(here: Path) -> list[str]:
     """Check ``canvas-libraries/libraries.json`` for both architectures."""
     folder = here / "canvas-libraries"
@@ -286,6 +358,7 @@ def check(
             problems.append(f"npm package {name}: npm/{entry['here']} holds no licence file")
     for name in sorted(set(listed) - set(installed)):
         problems.append(f"npm/packages.json lists {name}, which is not in the image")
+    problems += check_embedded(here, installed)
 
     problems += check_records(here)
     if arch is None:
@@ -300,8 +373,11 @@ def check(
 def main() -> None:
     if sys.argv[1:] == ["--records-only"]:
         here = Path(__file__).resolve().parent.parent / "boardtape" / "licenses"
-        problems = check_records(here)
-        done = "licence check: the canvas library records are complete for amd64 and arm64"
+        problems = check_records(here) + check_embedded(here)
+        done = (
+            "licence check: the canvas library records are complete for amd64 and arm64, "
+            "and the npm packages' embedded code is recorded"
+        )
     else:
         problems = check()
         done = "licence check: every package and library has its licence"
