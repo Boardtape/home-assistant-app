@@ -9,9 +9,12 @@
 #   sidecar is the one Boardtape pins in the commit of the image the app is
 #   built on), the scripts' tests, and the DCO sign-off.
 # - image (amd64), image (arm64): build the app's image on that architecture,
-#   check that it ships every licence the sidecar needs (ADR-0030 decision
-#   11), and run the entrypoint's tests in it (decision 7). Its containers run
-#   with no network.
+#   check that it ships every licence the sidecar needs and that the image's
+#   canvas libraries are the ones licenses/canvas-libraries records (ADR-0030
+#   decision 11; Boardtape/boardtape#383), run the entrypoint's tests in it
+#   (decision 7), and build it again with a replaced canvas library, as
+#   licenses/README.md says, to show that the replacement is the one loaded and
+#   that the sidecar answers. Its containers run with no network.
 #
 # It also runs for the merge queue (merge_group): the queue tests each pull
 # request merged onto the latest main before it merges, so a pull request with
@@ -141,3 +144,9 @@ jobs:
         env:
           BOARDTAPE_APP_IMAGE: boardtape-app:ci
         run: uv run pytest tests/test_entrypoint.py
+      # The product owner's decision on Boardtape/boardtape#383: built from the
+      # same pinned bases, so it downloads nothing new. No PO token is minted.
+      - name: A replaced canvas library is the one loaded
+        env:
+          BOARDTAPE_APP_IMAGE: boardtape-app:ci
+        run: uv run pytest tests/test_canvas_replacement.py

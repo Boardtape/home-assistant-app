@@ -1,32 +1,1014 @@
 {
-  "_comment": "The native libraries that the canvas npm package bundles in build/Release, by the name of the shared object, and the folder beside this file that holds their notices: the copyright file of the same library in Debian 12 (bookworm), whose licence texts are in common-licenses/. canvas's prebuilt binaries do not record the versions they bundle, so these are the notices of the library, not of the exact build. The set differs between amd64 and arm64; scripts/check_licences.py fails on a library in the image that is not listed here.",
-  "canvas.node": {"here": null, "note": "canvas itself, MIT; its licence is in its Readme.md, in place."},
-  "libcairo.so.2": {"here": "libcairo2", "project": "cairo"},
-  "libcairo-gobject.so.2": {"here": "libcairo2", "project": "cairo"},
-  "libexpat.so.1": {"here": "libexpat1", "project": "Expat"},
-  "libffi.so.7": {"here": "libffi8", "project": "libffi"},
-  "libfontconfig.so.1": {"here": "libfontconfig1", "project": "Fontconfig"},
-  "libfreetype.so.6": {"here": "libfreetype6", "project": "FreeType"},
-  "libfribidi.so.0": {"here": "libfribidi0", "project": "GNU FriBidi"},
-  "libgdk_pixbuf-2.0.so.0": {"here": "libgdk-pixbuf-2.0-0", "project": "GdkPixbuf"},
-  "libgif.so.7": {"here": "libgif7", "project": "GIFLIB"},
-  "libgio-2.0.so.0": {"here": "libglib2.0-0", "project": "GLib"},
-  "libglib-2.0.so.0": {"here": "libglib2.0-0", "project": "GLib"},
-  "libgmodule-2.0.so.0": {"here": "libglib2.0-0", "project": "GLib"},
-  "libgobject-2.0.so.0": {"here": "libglib2.0-0", "project": "GLib"},
-  "libharfbuzz.so.0": {"here": "libharfbuzz0b", "project": "HarfBuzz"},
-  "libicudata.so.63": {"here": "libicu72", "project": "ICU"},
-  "libicui18n.so.63": {"here": "libicu72", "project": "ICU"},
-  "libicuuc.so.63": {"here": "libicu72", "project": "ICU"},
-  "libjpeg.so.62": {"here": "libjpeg62-turbo", "project": "libjpeg-turbo"},
-  "libpango-1.0.so.0": {"here": "libpango-1.0-0", "project": "Pango"},
-  "libpangocairo-1.0.so.0": {"here": "libpango-1.0-0", "project": "Pango"},
-  "libpangoft2-1.0.so.0": {"here": "libpango-1.0-0", "project": "Pango"},
-  "libpcre.so.1": {"here": "libpcre3", "project": "PCRE"},
-  "libpixman-1.so.0": {"here": "libpixman-1-0", "project": "pixman"},
-  "libpng16.so.16": {"here": "libpng16-16", "project": "libpng"},
-  "librsvg-2.so.2": {"here": "librsvg2-2", "project": "librsvg"},
-  "libstdc++.so.6": {"here": "gcc-12-base", "project": "GCC's libstdc++"},
-  "libxml2.so.2": {"here": "libxml2", "project": "libxml2"},
-  "libz.so.1": {"here": "zlib1g", "project": "zlib"}
+  "_comment": "The native libraries that the canvas npm package (3.2.3) bundles in node_modules/canvas/build/Release, per architecture: for each file, its library, the evidence for that release, and its checksum; for each library, its licence grants, source archives with checksums, the step of the prebuild recipe that made it, and the folder beside this file that holds its notices. licenses/README.md says how these records were made and checked. scripts/check_licences.py fails when the image's files differ from these records, on either architecture.",
+  "canvas": {
+    "version": "3.2.3",
+    "evidence": "the sidecar's server/deno.lock at bgutil-ytdlp-pot-provider 2.0.2 resolves npm:canvas@^3.2.3 to 3.2.3, and node_modules/canvas/package.json in the image says 3.2.3",
+    "release_assets": {
+      "amd64": {
+        "url": "https://github.com/Automattic/node-canvas/releases/download/v3.2.3/canvas-v3.2.3-napi-v7-linux-x64.tar.gz",
+        "sha256": "886d1cc270d4caad1d1698ee97532e79c60e992e16fe5f37f2d3bb058f4292b0"
+      },
+      "arm64": {
+        "url": "https://github.com/Automattic/node-canvas/releases/download/v3.2.3/canvas-v3.2.3-napi-v7-linux-arm64.tar.gz",
+        "sha256": "ef81f0b1032d52fa5a9c8e4f642cd3f1b6b6b951edaa9c9468b849cb5180f83b"
+      }
+    },
+    "match": "every file in build/Release of the sidecar image, on each architecture, equals byte for byte the same file in that architecture's release asset (26 files on amd64, 27 on arm64), checked on 2026-12-22"
+  },
+  "recipe": {
+    "repository": "https://github.com/Automattic/node-canvas",
+    "branch": "v3-prebuilds",
+    "commit": "e8d2275abdfbe85ce4241b90732d1eeef14fb3a6",
+    "commit_evidence": "the branch's commit 'build 3.2.3', 2026-03-31T01:52:04Z; the release assets were published at 02:07 the same day. Its prebuild.yaml builds canvas_tag v3.2.3 on ubuntu-24.04 and ubuntu-24.04-arm.",
+    "files": {
+      "prebuild/Linux/Dockerfile": {
+        "url": "https://raw.githubusercontent.com/Automattic/node-canvas/e8d2275abdfbe85ce4241b90732d1eeef14fb3a6/prebuild/Linux/Dockerfile",
+        "sha256": "191f1337b5c6fee39a4b011b4dc881592aa49c5dc6b82d7f518fa11c184de1f1"
+      },
+      "prebuild/Linux/bundle.sh": {
+        "url": "https://raw.githubusercontent.com/Automattic/node-canvas/e8d2275abdfbe85ce4241b90732d1eeef14fb3a6/prebuild/Linux/bundle.sh",
+        "sha256": "85fdc1ee777a1795e93b78d1444811e7983a638aff9a9fba7dc13ddba897ea95"
+      },
+      "prebuild/Linux/binding.gyp": {
+        "url": "https://raw.githubusercontent.com/Automattic/node-canvas/e8d2275abdfbe85ce4241b90732d1eeef14fb3a6/prebuild/Linux/binding.gyp",
+        "sha256": "0110e7c2cbd00470753aec9021b4b3c6f5b0ee8fbdef7b35fdf703efc7f43e6b"
+      },
+      "prebuild/tarball.sh": {
+        "url": "https://raw.githubusercontent.com/Automattic/node-canvas/e8d2275abdfbe85ce4241b90732d1eeef14fb3a6/prebuild/tarball.sh",
+        "sha256": "c1d131661dfcedaa88ef9cad6136102c7fad539debfb298a503d4d3349e2d626"
+      },
+      ".github/workflows/prebuild.yaml": {
+        "url": "https://raw.githubusercontent.com/Automattic/node-canvas/e8d2275abdfbe85ce4241b90732d1eeef14fb3a6/.github/workflows/prebuild.yaml",
+        "sha256": "5e057aaa0280da37b5a5f61e239b71abc5b2a2b5bfa9f1b4ede762a25a7aec55"
+      }
+    },
+    "steps": "In the builder image: check out canvas's tag v3.2.3; copy prebuild/ from the recipe commit; npm install --ignore-scripts; node-gyp rebuild with prebuild/Linux/binding.gyp; then prebuild/Linux/bundle.sh copies every library that lddtree finds for canvas.node outside /lib into build/Release, sets each one's RUNPATH to $ORIGIN with patchelf, and strips them with strip --strip-unneeded; prebuild/tarball.sh packs build/.",
+    "builders": {
+      "amd64": {
+        "image": "zbbjornson/canvas-prebuilt:11",
+        "digest": "sha256:d1b9c4d1cb8927df82f86b13194353fa5ee6ff705ec8ee11644d3c87f1e076a8",
+        "evidence": "Docker Hub says the tag was last pushed on 2024-06-19, before the 3.2.3 build; the image's history runs the recipe's Dockerfile steps on 2024-06-19 on Debian 10, and every bundled file's code and data sections equal the library its loader resolves",
+        "differs_from_recipe": "its OpenSSL step downloads https://www.openssl.org/source/openssl-1.1.1i.tar.gz rather than the recipe's /source/old/1.1.1/ address; OpenSSL is not bundled",
+        "rust": "1.79.0"
+      },
+      "arm64": {
+        "image": "chearon/canvas-prebuilt-arm:1",
+        "digest": "sha256:1c7011851205a75418faa5dd7ffd34ce138319477c42ebb70423116cf4b94f5f",
+        "evidence": "Docker Hub says the tag was last pushed on 2025-06-18, before the 3.2.3 build; the image's history runs exactly the recipe's Dockerfile steps on 2025-06-18 on Debian 10, and every bundled file's code and data sections equal the library its loader resolves",
+        "differs_from_recipe": "none in its steps",
+        "rust": "1.87.0"
+      }
+    },
+    "builder_sources": "Both builder images hold the source archives the recipe downloads, each byte for byte the archive recorded under libraries, and their unpacked trees equal the archives except for files that configure or make regenerates (zlib's Makefile and zconf.h, fontconfig's src/fcstdint.h, libxml2's include/libxml/xmlversion.h, libxml2.spec and python/setup.py, and cairo's test and boilerplate constructors). No patch is applied.",
+    "builder_debian": "Both builders are Debian 10 (buster) with, among others, libstdc++6 8.3.0-6, libicu63 63.1-6+deb10u3 and libxml2 2.9.4+dfsg1-7+deb10u6 installed (cmake depends on libxml2, which depends on ICU), and gcc-8 8.3.0-6.",
+    "toolchain": "Every file was compiled by Debian 10's gcc-8 8.3.0-6, whose start-up objects and libgcc parts are linked into each one under the GCC Runtime Library Exception: gcc-8-8.3.0-6/debian-copyright."
+  },
+  "libraries": {
+    "cairo-1.16.0": {
+      "project": "cairo",
+      "version": "1.16.0",
+      "built_by": "the recipe, from the source archive below, unpatched",
+      "licences": [
+        "LGPL-2.1-only OR MPL-1.1",
+        "MIT-style terms of the files in embedded-notices.txt"
+      ],
+      "source": [
+        {
+          "url": "https://cairographics.org/releases/cairo-1.16.0.tar.xz",
+          "sha256": "5e7b29b3f113ef870d1e3ecf8adf21f923396401604bda16d44be45e66052331",
+          "checked": "byte for byte the archive the recipe downloads, in both builder images; the publisher's .sha1 file agrees"
+        }
+      ],
+      "recipe": "prebuild/Linux/Dockerfile: cairo-1.16.0, ./configure; make; make install",
+      "notices": [
+        "COPYING",
+        "COPYING-LGPL-2.1",
+        "COPYING-MPL-1.1",
+        "AUTHORS",
+        "embedded-notices.txt"
+      ],
+      "common_licences": [],
+      "embedded": [
+        "twelve files of src/ under MIT-style terms (glitter-paths scan converters, freelist, spans, pattern, time): embedded-notices.txt"
+      ],
+      "unresolved": []
+    },
+    "glib-2.67.1": {
+      "project": "GLib",
+      "version": "2.67.1",
+      "built_by": "the recipe, from the source archive below, unpatched",
+      "licences": [
+        "LGPL-2.1-or-later",
+        "MIT (glib/gutils.c, from xdg-user-dirs)",
+        "BSD-style (glib/valgrind.h)",
+        "public domain (the MD5 code of glib/gchecksum.c)",
+        "AFL-2.0 OR LGPL-2.1-or-later (gio/xdgmime)",
+        "Unicode-DFS-2016 (tables generated from the Unicode Character Database 13.0.0)"
+      ],
+      "source": [
+        {
+          "url": "https://download.gnome.org/sources/glib/2.67/glib-2.67.1.tar.xz",
+          "sha256": "3b3409fe3a93f9e9f6f5dc9cd8405edfd7513b289589987e568369e627d3350c",
+          "checked": "byte for byte the archive the recipe downloads, in both builder images; the publisher's .sha256sum file at download.gnome.org agrees"
+        }
+      ],
+      "recipe": "prebuild/Linux/Dockerfile: glib-2.67.1, meson; ninja; ninja install",
+      "notices": [
+        "COPYING",
+        "AUTHORS",
+        "embedded-notices.txt"
+      ],
+      "common_licences": [
+        "AFL-2.0",
+        "Unicode-DFS-2016"
+      ],
+      "embedded": [
+        "xdg-user-dirs lookup, Valgrind's valgrind.h, Colin Plumb's MD5, xdgmime, Unicode data tables: embedded-notices.txt",
+        "GLib's internal copy of PCRE is not compiled in: libglib-2.0.so.0 links PCRE 8.44 (libpcre.so.1)"
+      ],
+      "unresolved": []
+    },
+    "pango-1.48.0": {
+      "project": "Pango",
+      "version": "1.48.0",
+      "built_by": "the recipe, from the source archive below, unpatched",
+      "licences": [
+        "LGPL-2.0-or-later",
+        "ICU (pango/pango-script.c, derived from ICU's usc_impl.c)",
+        "Unicode-DFS-2016 (the emoji and break tables)"
+      ],
+      "source": [
+        {
+          "url": "https://download.gnome.org/sources/pango/1.48/pango-1.48.0.tar.xz",
+          "sha256": "391f26f3341c2d7053e0fb26a956bd42360dadd825efe7088b1e9340a65e74e6",
+          "checked": "byte for byte the archive the recipe downloads, in both builder images; the publisher's .sha256sum file at download.gnome.org agrees"
+        }
+      ],
+      "recipe": "prebuild/Linux/Dockerfile: pango-1.48.0, meson -Dharfbuzz:docs=disabled -Dgtk_doc=false; ninja; ninja install",
+      "notices": [
+        "COPYING",
+        "embedded-notices.txt"
+      ],
+      "common_licences": [
+        "Unicode-DFS-2016"
+      ],
+      "embedded": [
+        "ICU's script iterator, Unicode emoji and break tables: embedded-notices.txt"
+      ],
+      "unresolved": []
+    },
+    "gdk-pixbuf-2.42.2": {
+      "project": "GdkPixbuf",
+      "version": "2.42.2",
+      "built_by": "the recipe, from the source archive below, unpatched",
+      "licences": [
+        "LGPL-2.1-or-later",
+        "LGPL-2.0-or-later (the grant in some file headers)"
+      ],
+      "source": [
+        {
+          "url": "https://download.gnome.org/sources/gdk-pixbuf/2.42/gdk-pixbuf-2.42.2.tar.xz",
+          "sha256": "83c66a1cfd591d7680c144d2922c5955d38b4db336d7cd3ee109f7bcf9afef15",
+          "checked": "byte for byte the archive the recipe downloads, in both builder images; the publisher's .sha256sum file at download.gnome.org agrees"
+        }
+      ],
+      "recipe": "prebuild/Linux/Dockerfile: gdk-pixbuf-2.42.2, meson; ninja install",
+      "notices": [
+        "COPYING"
+      ],
+      "common_licences": [],
+      "embedded": [
+        "none found beyond GdkPixbuf's own LGPL files; no loader is built in (builtin_loaders defaults to none), and the loader modules are not bundled"
+      ],
+      "unresolved": []
+    },
+    "fribidi-1.0.10": {
+      "project": "GNU FriBidi",
+      "version": "1.0.10",
+      "built_by": "the recipe, from the source archive below, unpatched",
+      "licences": [
+        "LGPL-2.1-or-later",
+        "Unicode-DFS-2016 (tables generated from the Unicode Character Database in gen.tab/unidata)"
+      ],
+      "source": [
+        {
+          "url": "https://github.com/fribidi/fribidi/releases/download/v1.0.10/fribidi-1.0.10.tar.xz",
+          "sha256": "7f1c687c7831499bcacae5e8675945a39bacbad16ecaa945e9454a32df653c01",
+          "checked": "byte for byte the archive the recipe downloads, in both builder images"
+        }
+      ],
+      "recipe": "prebuild/Linux/Dockerfile: fribidi-1.0.10, ./configure; make; make install",
+      "notices": [
+        "COPYING",
+        "AUTHORS",
+        "gen.tab/unidata/ReadMe.txt"
+      ],
+      "common_licences": [
+        "Unicode-DFS-2016"
+      ],
+      "embedded": [
+        "tables generated from the Unicode data files whose notice is gen.tab/unidata/ReadMe.txt"
+      ],
+      "unresolved": []
+    },
+    "librsvg-2.52.8": {
+      "project": "librsvg",
+      "version": "2.52.8",
+      "built_by": "the recipe, from the source archive below, unpatched",
+      "licences": [
+        "LGPL-2.1-or-later",
+        "the licences of the Rust crates in vendor/, listed in vendor/crates.tsv",
+        "MIT OR Apache-2.0 (the Rust standard library)"
+      ],
+      "source": [
+        {
+          "url": "https://download.gnome.org/sources/librsvg/2.52/librsvg-2.52.8.tar.xz",
+          "sha256": "bade8eda74f2d7efb414e9bae53004806e1fa7dc05f04cad59b74eb1a5756962",
+          "checked": "byte for byte the archive the recipe downloads, in both builder images; the publisher's .sha256sum file at download.gnome.org agrees"
+        }
+      ],
+      "recipe": "prebuild/Linux/Dockerfile: librsvg-2.52.8, ./configure --enable-introspection=no; make; make install, with the Rust toolchain rustup installed",
+      "notices": [
+        "COPYING.LIB",
+        "AUTHORS",
+        "Cargo.lock",
+        "vendor/crates.tsv",
+        "rust-1.79.0/COPYRIGHT",
+        "rust-1.79.0/LICENSE-APACHE",
+        "rust-1.79.0/LICENSE-MIT",
+        "rust-1.87.0/COPYRIGHT-library.html"
+      ],
+      "common_licences": [
+        "MIT",
+        "Apache-2.0",
+        "CC0-1.0",
+        "MPL-2.0"
+      ],
+      "embedded": [
+        "the 263 Rust crates vendored in the archive's vendor/ (Cargo.lock), statically linked: their licence files are in vendor/<crate>/, and vendor/crates.tsv gives each crate's version and declared licence, with the full texts for crates that carry no licence file in ../common-licenses/",
+        "the Rust standard library, statically linked: Rust 1.79.0 on amd64 (rust-1.79.0/) and Rust 1.87.0 on arm64 (rust-1.87.0/, with its licences/ folder), copied from each builder image's toolchain"
+      ],
+      "unresolved": [
+        "Which of the 263 vendored crates are linked into librsvg-2.so.2 is not worked out: the notices of all of them are here, including build-time and other platforms' crates.",
+        "Rust 1.79.0 (amd64) ships no list of the crates its standard library links, as 1.87.0's COPYRIGHT-library.html is: the notices of the standard library's own dependencies on amd64 (such as hashbrown, gimli, addr2line, miniz_oxide, and compiler_builtins with LLVM's compiler-rt) are not reproduced here."
+      ]
+    },
+    "expat-2.2.10": {
+      "project": "Expat",
+      "version": "2.2.10",
+      "built_by": "the recipe, from the source archive below, unpatched",
+      "licences": [
+        "MIT",
+        "CC0-1.0 (lib/siphash.h)"
+      ],
+      "source": [
+        {
+          "url": "https://github.com/libexpat/libexpat/releases/download/R_2_2_10/expat-2.2.10.tar.gz",
+          "sha256": "bf42d1f52371d23684de36cc6d2f0f1acd02de264d1105bdc17792bbeb7e7ceb",
+          "checked": "byte for byte the archive the recipe downloads, in both builder images"
+        }
+      ],
+      "recipe": "prebuild/Linux/Dockerfile: expat-2.2.10, ./configure; make; make install",
+      "notices": [
+        "COPYING",
+        "AUTHORS",
+        "embedded-notices.txt"
+      ],
+      "common_licences": [
+        "CC0-1.0"
+      ],
+      "embedded": [
+        "SipHash: embedded-notices.txt"
+      ],
+      "unresolved": []
+    },
+    "libffi-3.3": {
+      "project": "libffi",
+      "version": "3.3",
+      "built_by": "the recipe, from the source archive below, unpatched",
+      "licences": [
+        "MIT",
+        "public domain (src/dlmalloc.c)"
+      ],
+      "source": [
+        {
+          "url": "https://github.com/libffi/libffi/releases/download/v3.3/libffi-3.3.tar.gz",
+          "sha256": "72fba7922703ddfa7a028d513ac15a85c8d54c8d67f55fa5a4802885dc652056",
+          "checked": "byte for byte the archive the recipe downloads, in both builder images"
+        }
+      ],
+      "recipe": "prebuild/Linux/Dockerfile: libffi-3.3, ./configure; make; make install",
+      "notices": [
+        "LICENSE",
+        "embedded-notices.txt"
+      ],
+      "common_licences": [],
+      "embedded": [
+        "Doug Lea's malloc: embedded-notices.txt"
+      ],
+      "unresolved": []
+    },
+    "fontconfig-2.13.1": {
+      "project": "Fontconfig",
+      "version": "2.13.1",
+      "built_by": "the recipe, from the source archive below, unpatched",
+      "licences": [
+        "HPND-sell-variant (COPYING)",
+        "public domain (src/ftglue.c)"
+      ],
+      "source": [
+        {
+          "url": "https://www.freedesktop.org/software/fontconfig/release/fontconfig-2.13.1.tar.bz2",
+          "sha256": "f655dd2a986d7aa97e052261b36aa67b0a64989496361eca8d604e6414006741",
+          "checked": "byte for byte the archive the recipe downloads, in both builder images"
+        }
+      ],
+      "recipe": "prebuild/Linux/Dockerfile: fontconfig-2.13.1, ./configure --enable-static --sysconfdir=/etc --localstatedir=/var; make; make install",
+      "notices": [
+        "COPYING",
+        "AUTHORS",
+        "embedded-notices.txt"
+      ],
+      "common_licences": [],
+      "embedded": [
+        "FreeType glue code: embedded-notices.txt"
+      ],
+      "unresolved": []
+    },
+    "freetype-2.10.4": {
+      "project": "FreeType",
+      "version": "2.10.4",
+      "built_by": "the recipe, from the source archive below, unpatched",
+      "licences": [
+        "FTL OR GPL-2.0-or-later",
+        "MIT-style (the BDF and PCF drivers, and fthash)"
+      ],
+      "source": [
+        {
+          "url": "https://download.sourceforge.net/freetype/freetype-2.10.4.tar.gz",
+          "sha256": "5eab795ebb23ac77001cfb68b7d4d50b5d6c7469247b0b01b2c953269f658dac",
+          "checked": "byte for byte the archive the recipe downloads, in both builder images"
+        }
+      ],
+      "recipe": "prebuild/Linux/Dockerfile: freetype-2.10.4, ./configure; make; make install",
+      "notices": [
+        "docs/LICENSE.TXT",
+        "docs/FTL.TXT",
+        "docs/GPLv2.TXT",
+        "src/bdf/README",
+        "src/pcf/README",
+        "embedded-notices.txt"
+      ],
+      "common_licences": [],
+      "embedded": [
+        "the BDF and PCF drivers (src/bdf/README, src/pcf/README) and fthash: embedded-notices.txt",
+        "FreeType's own copy of zlib is not compiled in: libfreetype.so.6 links zlib"
+      ],
+      "unresolved": []
+    },
+    "giflib-5.2.1": {
+      "project": "GIFLIB",
+      "version": "5.2.1",
+      "built_by": "the recipe, from the source archive below, unpatched",
+      "licences": [
+        "MIT"
+      ],
+      "source": [
+        {
+          "url": "https://download.sourceforge.net/giflib/giflib-5.2.1.tar.gz",
+          "sha256": "31da5562f44c5f15d63340a09a4fd62b48c45620cd302f77a6d9acf0077879bd",
+          "checked": "byte for byte the archive the recipe downloads, in both builder images"
+        }
+      ],
+      "recipe": "prebuild/Linux/Dockerfile: giflib-5.2.1, ./configure; make; make install",
+      "notices": [
+        "COPYING"
+      ],
+      "common_licences": [],
+      "embedded": [],
+      "unresolved": []
+    },
+    "harfbuzz-2.7.4": {
+      "project": "HarfBuzz",
+      "version": "2.7.4",
+      "built_by": "the recipe, from the source archive below, unpatched",
+      "licences": [
+        "HarfBuzz's \"Old MIT\" licence (COPYING)",
+        "ISC (src/hb-ucd.cc)",
+        "Unicode-DFS-2016 (its Unicode tables)"
+      ],
+      "source": [
+        {
+          "url": "https://github.com/harfbuzz/harfbuzz/releases/download/2.7.4/harfbuzz-2.7.4.tar.xz",
+          "sha256": "6ad11d653347bd25d8317589df4e431a2de372c0cf9be3543368e07ec23bb8e7",
+          "checked": "byte for byte the archive the recipe downloads, in both builder images"
+        }
+      ],
+      "recipe": "prebuild/Linux/Dockerfile: harfbuzz-2.7.4, ./configure; make; make install",
+      "notices": [
+        "COPYING",
+        "AUTHORS",
+        "embedded-notices.txt"
+      ],
+      "common_licences": [
+        "Unicode-DFS-2016"
+      ],
+      "embedded": [
+        "UCD code and Unicode tables: embedded-notices.txt"
+      ],
+      "unresolved": []
+    },
+    "libjpeg-turbo-2.0.6": {
+      "project": "libjpeg-turbo",
+      "version": "2.0.6",
+      "built_by": "the recipe, from the source archive below, unpatched",
+      "licences": [
+        "IJG AND BSD-3-Clause AND Zlib (LICENSE.md)"
+      ],
+      "source": [
+        {
+          "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/archive/2.0.6.tar.gz",
+          "sha256": "005aee2fcdca252cee42271f7f90574dda64ca6505d9f8b86ae61abc2b426371",
+          "checked": "byte for byte the archive the recipe downloads, in both builder images"
+        }
+      ],
+      "recipe": "prebuild/Linux/Dockerfile: libjpeg-turbo-2.0.6, cmake -DCMAKE_INSTALL_PREFIX=/usr/local; make; make install",
+      "notices": [
+        "LICENSE.md",
+        "README.ijg"
+      ],
+      "common_licences": [],
+      "embedded": [],
+      "unresolved": [
+        "The archive is GitHub's archive of the tag 2.0.6, which GitHub generates on request and does not promise to keep byte for byte. Its checksum here is the builder images' copy's. libjpeg-turbo's own release archive of 2.0.6 is a different file."
+      ]
+    },
+    "pcre-8.44": {
+      "project": "PCRE",
+      "version": "8.44",
+      "built_by": "the recipe, from the source archive below, unpatched",
+      "licences": [
+        "BSD-3-Clause (LICENCE)"
+      ],
+      "source": [
+        {
+          "url": "https://downloads.sourceforge.net/project/pcre/pcre/8.44/pcre-8.44.tar.bz2",
+          "sha256": "19108658b23b3ec5058edc9f66ac545ea19f9537234be1ec62b714c84399366d",
+          "checked": "byte for byte the archive the recipe downloads, in both builder images"
+        }
+      ],
+      "recipe": "prebuild/Linux/Dockerfile: pcre-8.44, ./configure --enable-pcre16 --enable-pcre32 --enable-utf --enable-unicode-properties; make; make install",
+      "notices": [
+        "LICENCE",
+        "AUTHORS"
+      ],
+      "common_licences": [],
+      "embedded": [
+        "the JIT compiler (sljit) is covered by LICENCE and is not enabled (no --enable-jit)"
+      ],
+      "unresolved": []
+    },
+    "pixman-0.40.0": {
+      "project": "pixman",
+      "version": "0.40.0",
+      "built_by": "the recipe, from the source archive below, unpatched",
+      "licences": [
+        "MIT (COPYING)"
+      ],
+      "source": [
+        {
+          "url": "https://www.cairographics.org/releases/pixman-0.40.0.tar.gz",
+          "sha256": "6d200dec3740d9ec4ec8d1180e25779c00bc749f94278c8b9021f5534db223fc",
+          "checked": "byte for byte the archive the recipe downloads, in both builder images; the publisher's .sha512 file agrees"
+        }
+      ],
+      "recipe": "prebuild/Linux/Dockerfile: pixman-0.40.0, ./configure; make; make install",
+      "notices": [
+        "COPYING"
+      ],
+      "common_licences": [],
+      "embedded": [],
+      "unresolved": []
+    },
+    "libpng-1.6.37": {
+      "project": "libpng",
+      "version": "1.6.37",
+      "built_by": "the recipe, from the source archive below, unpatched",
+      "licences": [
+        "libpng-2.0 (LICENSE)"
+      ],
+      "source": [
+        {
+          "url": "https://download.sourceforge.net/libpng/libpng-1.6.37.tar.gz",
+          "sha256": "daeb2620d829575513e35fecc83f0d3791a620b9b93d800b763542ece9390fb4",
+          "checked": "byte for byte the archive the recipe downloads, in both builder images"
+        }
+      ],
+      "recipe": "prebuild/Linux/Dockerfile: libpng-1.6.37, ./configure; make; make install",
+      "notices": [
+        "LICENSE",
+        "AUTHORS"
+      ],
+      "common_licences": [],
+      "embedded": [],
+      "unresolved": []
+    },
+    "zlib-1.2.11": {
+      "project": "zlib",
+      "version": "1.2.11",
+      "built_by": "the recipe, from the source archive below, unpatched",
+      "licences": [
+        "Zlib (README)"
+      ],
+      "source": [
+        {
+          "url": "https://zlib.net/fossils/zlib-1.2.11.tar.gz",
+          "sha256": "c3e5e9fdd5004dcb542feda5ee4f0ff0744628baf8ed2dd5d66f8ca1197cb1a1",
+          "checked": "byte for byte the archive the recipe downloads, in both builder images"
+        }
+      ],
+      "recipe": "prebuild/Linux/Dockerfile: zlib-1.2.11, ./configure; make; make install",
+      "notices": [
+        "README"
+      ],
+      "common_licences": [],
+      "embedded": [],
+      "unresolved": []
+    },
+    "libxml2-2.9.10": {
+      "project": "libxml2",
+      "version": "2.9.10",
+      "built_by": "the recipe, from the source archive below, unpatched",
+      "licences": [
+        "MIT (Copyright)",
+        "MIT-style (hash.c, list.c, dict.c, the trio files, timsort.h)"
+      ],
+      "source": [
+        {
+          "url": "http://xmlsoft.org/sources/libxml2-2.9.10.tar.gz",
+          "sha256": "aafee193ffb8fe0c82d4afef6ef91972cbaf5feea100edc2f262750611b4be1f",
+          "checked": "byte for byte the archive the recipe downloads, in both builder images"
+        }
+      ],
+      "recipe": "prebuild/Linux/Dockerfile: libxml2-2.9.10, ./configure --without-python; make; make install (downloaded to / rather than /root)",
+      "notices": [
+        "Copyright",
+        "AUTHORS",
+        "embedded-notices.txt"
+      ],
+      "common_licences": [],
+      "embedded": [
+        "hash.c, list.c, dict.c, trio, Timsort: embedded-notices.txt"
+      ],
+      "unresolved": []
+    },
+    "libxml2-2.9.4+dfsg1-7+deb10u6": {
+      "project": "libxml2",
+      "version": "2.9.4 (Debian 10 source package libxml2 2.9.4+dfsg1-7+deb10u6)",
+      "built_by": "Debian, as the binary package libxml2 2.9.4+dfsg1-7+deb10u6 (arm64), which the arm64 builder image has installed as a dependency of the recipe's cmake package",
+      "licences": [
+        "MIT (Copyright)",
+        "MIT-style (hash.c, list.c, dict.c, the trio files)"
+      ],
+      "source": [
+        {
+          "url": "https://snapshot.debian.org/file/9d78d5449660f0fd7e0a80ad7ec676759e6d903e",
+          "sha256": "e89bdec872e1236bbc1b2ecb87a82a199a5dc36a4ddfe387d8b8324da8ba86c0",
+          "checked": "libxml2_2.9.4+dfsg1-7+deb10u6.dsc, from snapshot.debian.org"
+        },
+        {
+          "url": "https://snapshot.debian.org/file/ca9a4f7f1eab2b69ead6174885a5e6b1629ec956",
+          "sha256": "a74ad55e346aa0b2b41903e66d21f8f3d2a736b3f41e32496376861ab484184e",
+          "checked": "libxml2_2.9.4+dfsg1.orig.tar.xz; the .dsc's checksum agrees"
+        },
+        {
+          "url": "https://snapshot.debian.org/file/91592684437e477e4e4f33fe4c7abd0b3c15fd20",
+          "sha256": "39fc9c3e5949c175ac6ecc8016d641978c3edcebf5cb6c9512b0b61e449cd8c1",
+          "checked": "libxml2_2.9.4+dfsg1-7+deb10u6.debian.tar.xz, Debian's packaging and patches; the .dsc's checksum agrees"
+        }
+      ],
+      "recipe": "not built by the recipe: prebuild/Linux/bundle.sh copies the libxml2.so.2 that the arm64 builder's loader resolves, /usr/lib/aarch64-linux-gnu/libxml2.so.2 from Debian's package, not the recipe's /usr/local build of 2.9.10",
+      "notices": [
+        "Copyright",
+        "AUTHORS",
+        "debian-copyright",
+        "debian-patches.txt",
+        "embedded-notices.txt"
+      ],
+      "common_licences": [],
+      "embedded": [
+        "hash.c, list.c, dict.c, trio: embedded-notices.txt"
+      ],
+      "unresolved": []
+    },
+    "icu-63.1-6+deb10u3": {
+      "project": "ICU",
+      "version": "63.1 (Debian 10 source package icu 63.1-6+deb10u3)",
+      "built_by": "Debian, as the binary package libicu63 63.1-6+deb10u3 (arm64), which the arm64 builder image has installed as a dependency of the recipe's cmake package; Debian's libxml2 links it",
+      "licences": [
+        "Unicode-DFS-2016 AND ICU (LICENSE, sections 1 and the notice above them)",
+        "the terms of LICENSE sections 2 to 6: the Chinese/Japanese, Lao and Burmese word break dictionaries, the Time Zone Database, Google double-conversion"
+      ],
+      "source": [
+        {
+          "url": "https://snapshot.debian.org/file/aa54a86d0fc563d1ebd2e90c581e2191169ec12c",
+          "sha256": "241ae5e80921ae8493f6ed741127a445337e6bfd0e8d555cd6dac01b330741be",
+          "checked": "icu_63.1-6+deb10u3.dsc, from snapshot.debian.org"
+        },
+        {
+          "url": "https://snapshot.debian.org/file/405064370baf3922528eda82cb5673fb6ef401b8",
+          "sha256": "347d0e6c39c3538b812c10c6c83815d4a089d578380387ae7d94c5b820948e82",
+          "checked": "icu_63.1.orig.tar.xz; the .dsc's checksum agrees"
+        },
+        {
+          "url": "https://snapshot.debian.org/file/ccc08641dc9a959fced93abeeb8e6301f78f45e2",
+          "sha256": "013afc449fd4b3fe86d33ef0e8335f077c3e9514206d768aadd830f1eae527f1",
+          "checked": "icu_63.1-6+deb10u3.debian.tar.xz, Debian's packaging and patches; the .dsc's checksum agrees"
+        }
+      ],
+      "recipe": "not built by the recipe: prebuild/Linux/bundle.sh copies every library outside /lib that canvas.node needs, and on arm64 Debian's libxml2 brings ICU",
+      "notices": [
+        "LICENSE",
+        "debian-copyright",
+        "debian-patches.txt"
+      ],
+      "common_licences": [],
+      "embedded": [
+        "ICU's own third-party data and code: LICENSE sections 2 to 6"
+      ],
+      "unresolved": []
+    },
+    "gcc-8-8.3.0-6": {
+      "project": "GCC's libstdc++",
+      "version": "8.3.0 (Debian 10 source package gcc-8 8.3.0-6)",
+      "built_by": "Debian, as the binary package libstdc++6 8.3.0-6, installed in both builder images with the recipe's g++",
+      "licences": [
+        "GPL-3.0-or-later WITH GCC-exception-3.1 (debian-copyright, which includes the exception)"
+      ],
+      "source": [
+        {
+          "url": "https://snapshot.debian.org/file/43610f59fc5d34d763aa726f5ee341295b0e1f76",
+          "sha256": "3b380579af74f1a325a07cc5798f8bff5206f0820fcac5bf64ff2bbd0466867d",
+          "checked": "gcc-8_8.3.0-6.dsc, from snapshot.debian.org"
+        },
+        {
+          "url": "https://snapshot.debian.org/file/6630480075f371093003ecd57b020db45bb343e6",
+          "sha256": "ee3fd608f66e5737f20cf71b176cfbf58f7c1d190ad6def33d57610cdae8eac2",
+          "checked": "gcc-8_8.3.0.orig.tar.gz: the checksum is the .dsc's; the 84 MiB archive was not downloaded"
+        },
+        {
+          "url": "https://snapshot.debian.org/file/daf823f22e1f1df5b362decd6a11cf6ca8dff500",
+          "sha256": "211e5e1022e115abbcb9eeb39cf4bf84958c4e8469c0cbe430569947a04c5415",
+          "checked": "gcc-8_8.3.0-6.diff.gz, Debian's packaging and patches; the .dsc's checksum agrees"
+        }
+      ],
+      "recipe": "not built by the recipe: the Dockerfile installs g++ from Debian 10, and prebuild/Linux/bundle.sh copies /usr/lib/<arch>-linux-gnu/libstdc++.so.6",
+      "notices": [
+        "debian-copyright"
+      ],
+      "common_licences": [
+        "GPL-3",
+        "GPL-2",
+        "Artistic",
+        "GFDL-1.2",
+        "LGPL-3"
+      ],
+      "embedded": [],
+      "unresolved": [
+        "GCC's orig archive was not downloaded, so its checksum is taken from Debian's .dsc and its licence files were not read beyond Debian's copyright file."
+      ]
+    },
+    "canvas-3.2.3": {
+      "project": "node-canvas (canvas.node)",
+      "version": "3.2.3",
+      "built_by": "the recipe's workflow: node-gyp rebuild of canvas's tag v3.2.3 with prebuild/Linux/binding.gyp, in each builder image",
+      "licences": [
+        "MIT (node-canvas, its Readme.md)",
+        "MIT (node-addon-api's headers, compiled in)"
+      ],
+      "source": [
+        {
+          "url": "https://registry.npmjs.org/canvas/-/canvas-3.2.3.tgz",
+          "sha256": "8b0e958df3511566da8e797da68035d0b2425f13a4b6879b5b3e39bca2f96217",
+          "checked": "the npm package the sidecar's deno.lock pins (its sha512 integrity agrees); it holds canvas's source in src/"
+        },
+        {
+          "url": "https://github.com/Automattic/node-canvas/archive/refs/tags/v3.2.3.tar.gz",
+          "sha256": "22c456e461731d2acdb2f8261ce889127d3430688cd9ff654c4ef4667bd85580",
+          "checked": "GitHub's archive of the tag v3.2.3 (commit f91598e8c7186dbbce3733878d55aad33af29635), which the workflow checks out"
+        },
+        {
+          "url": "https://registry.npmjs.org/node-addon-api/-/node-addon-api-7.1.1.tgz",
+          "sha256": "b10455d15a977c0cd17a1cb0eb679e03d939f8ef8d4302eb33e1f78dacc71f82",
+          "checked": "node-addon-api 7.1.1, the newest release that canvas's ^7.0.0 allowed when 3.2.3 was built"
+        }
+      ],
+      "recipe": "prebuild.yaml at the recipe commit: npm install --ignore-scripts; cp prebuild/Linux/binding.gyp binding.gyp; node-gyp rebuild -j 2; . prebuild/Linux/bundle.sh; . prebuild/tarball.sh",
+      "notices_in_place": [
+        "node_modules/canvas/Readme.md",
+        "node_modules/node-addon-api/LICENSE.md"
+      ],
+      "notices": [],
+      "common_licences": [],
+      "embedded": [
+        "node-addon-api's header-only C++ wrapper, MIT, whose LICENSE.md is in place in the sidecar's node_modules"
+      ],
+      "unresolved": [
+        "Which node-addon-api release was compiled into canvas.node is not recorded: canvas 3.2.3 has no lockfile, and the workflow's log has expired. 7.1.1 was the newest that ^7.0.0 allowed on 2026-03-31."
+      ]
+    }
+  },
+  "files": {
+    "amd64": {
+      "canvas.node": {
+        "library": "canvas-3.2.3",
+        "sha256": "c7c6d947ab98b1e33e9618b1d00951da720bd9d69b981b34b46b9e7ca3c0aa8b",
+        "evidence": "canvas's own addon: node_modules/canvas/package.json is 3.2.3, and canvas.version is 3.2.3 when Deno loads it"
+      },
+      "libcairo-gobject.so.2": {
+        "library": "cairo-1.16.0",
+        "sha256": "66ecc066d78b8c5cb5661946ee2c43246b013e294dbbb2d2ae1328be304b1ecb",
+        "evidence": "part of cairo 1.16.0, beside libcairo.so.2; its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      },
+      "libcairo.so.2": {
+        "library": "cairo-1.16.0",
+        "sha256": "7d9eaea3a091ee4de49a5fc2831fc60d0222b207fa35da9ae7cae15b1a9b8f26",
+        "evidence": "cairo_version_string() returns 1.16.0; its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      },
+      "libexpat.so.1": {
+        "library": "expat-2.2.10",
+        "sha256": "c1713793be20b4fd200af782edc543279757750a22740dc13ee45b78624046fc",
+        "evidence": "XML_ExpatVersion() returns expat_2.2.10; its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      },
+      "libffi.so.7": {
+        "library": "libffi-3.3",
+        "sha256": "3870efb30ca3cfc0c75ee99f5025effb48ec69dc6a858389784e7a689ee6930b",
+        "evidence": "soname libffi.so.7, which only libffi 3.3 has (3.2 is .so.6, 3.4 is .so.8); its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      },
+      "libfontconfig.so.1": {
+        "library": "fontconfig-2.13.1",
+        "sha256": "976981a113969b7e1a663aa650de950e96d87f87ea9476ef1be3ddc0ca206b99",
+        "evidence": "FcGetVersion() returns 21301; its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      },
+      "libfreetype.so.6": {
+        "library": "freetype-2.10.4",
+        "sha256": "dcf22e30bf1559943a56f0495f40910f6bd47735f2454e093afecec2292652df",
+        "evidence": "FT_Library_Version() gives 2.10.4; its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      },
+      "libfribidi.so.0": {
+        "library": "fribidi-1.0.10",
+        "sha256": "8d08bbfea4786e15a47faf8f158886aa42c4a7a573e7b36a09e806c4d4a1ac01",
+        "evidence": "fribidi_version_info begins (GNU FriBidi) 1.0.10; its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      },
+      "libgdk_pixbuf-2.0.so.0": {
+        "library": "gdk-pixbuf-2.42.2",
+        "sha256": "5ac2c46a8ace8643d7ba09842e148bbe3f05adaccc8747fc5a273a9208d60053",
+        "evidence": "gdk_pixbuf_version is 2.42.2; its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      },
+      "libgif.so.7": {
+        "library": "giflib-5.2.1",
+        "sha256": "31eab479561751e9db27b68cb9f91cc08c21a9832ec76ac832794f721eac3448",
+        "evidence": "canvas.gifVersion, from GIFLIB's header at build time, is 5.2.1; GifQuantizeBuffer is not exported, as from 5.2.0; its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      },
+      "libgio-2.0.so.0": {
+        "library": "glib-2.67.1",
+        "sha256": "4d673bbf01681cdc38b5a1d7ef009595baf9a2babea4a02e253e6aa543ef9a45",
+        "evidence": "part of GLib; contains <!-- GDBus 2.67.1 -->; its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      },
+      "libglib-2.0.so.0": {
+        "library": "glib-2.67.1",
+        "sha256": "757b492a069a5d9ce8bf872259b3261c7ca8881c54d501c9d5f6d6f5bcf49c56",
+        "evidence": "glib_major_version, glib_minor_version and glib_micro_version are 2, 67, 1; its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      },
+      "libgmodule-2.0.so.0": {
+        "library": "glib-2.67.1",
+        "sha256": "f8f555c7007cda9b4ac207123e44b93e090b81e20bf12077b291fbc3c263ccaf",
+        "evidence": "part of GLib, beside libglib-2.0.so.0; its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      },
+      "libgobject-2.0.so.0": {
+        "library": "glib-2.67.1",
+        "sha256": "48040d686365fc5db454127be06d2ef9b8eab622caec1ee61a8a994d0d2d71c9",
+        "evidence": "part of GLib, beside libglib-2.0.so.0; its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      },
+      "libharfbuzz.so.0": {
+        "library": "harfbuzz-2.7.4",
+        "sha256": "dfd799d31ea158a2523260719be6611eda4c2b9093c879e61d9126d505a6c321",
+        "evidence": "hb_version_string() returns 2.7.4; its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      },
+      "libjpeg.so.62": {
+        "library": "libjpeg-turbo-2.0.6",
+        "sha256": "4cbfdd4bb21716a6b0edd9857902e72818ec7c935615ba2e1e1cc541f63233e0",
+        "evidence": "contains libjpeg-turbo version 2.0.6 (build 20240619); its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      },
+      "libpango-1.0.so.0": {
+        "library": "pango-1.48.0",
+        "sha256": "16ed14b553429c6cd525c2ad9eec28ab277b62d8b2f8a81822d9fa450ba5f0f3",
+        "evidence": "pango_version_string() returns 1.48.0; its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      },
+      "libpangocairo-1.0.so.0": {
+        "library": "pango-1.48.0",
+        "sha256": "1baef52af372ecc33936a8657a8753a59f404545b8e341679fcf0219f75147ac",
+        "evidence": "part of Pango, beside libpango-1.0.so.0; its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      },
+      "libpangoft2-1.0.so.0": {
+        "library": "pango-1.48.0",
+        "sha256": "1c4068a5012bac06325ca93e0986fa2cae83764d11bd2fd2fe82a40432ba5e7c",
+        "evidence": "part of Pango, beside libpango-1.0.so.0; its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      },
+      "libpcre.so.1": {
+        "library": "pcre-8.44",
+        "sha256": "3eedb5be4036f5a312269c883ee150750b926159063ce73da1c3cae67c35821e",
+        "evidence": "pcre_version() returns 8.44 2020-02-12; its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      },
+      "libpixman-1.so.0": {
+        "library": "pixman-0.40.0",
+        "sha256": "104443eda3694914fdd36f487cbe6dbb5c2e954faacf4fa1102f03e5ffe2a2f5",
+        "evidence": "pixman_version_string() returns 0.40.0; its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      },
+      "libpng16.so.16": {
+        "library": "libpng-1.6.37",
+        "sha256": "6fa30a8559bfcdf216403026928af443883b53a295700e44d069bc5954114c18",
+        "evidence": "png_access_version_number() returns 10637; its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      },
+      "librsvg-2.so.2": {
+        "library": "librsvg-2.52.8",
+        "sha256": "6335c9030aed066641b5d65d921834e180eda216382a0df44fc9c3a276fe6357",
+        "evidence": "rsvg_major_version, rsvg_minor_version and rsvg_micro_version are 2, 52, 8; built with Rust 1.79.0 (its rustc commit 129f3b99); its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      },
+      "libstdc++.so.6": {
+        "library": "gcc-8-8.3.0-6",
+        "sha256": "e3c68d010a7b3dd73dcc98e8a3b4e0336538896648602269b1111825f2ed7563",
+        "evidence": "its code and data sections equal libstdc++.so.6.0.25 in Debian 10's libstdc++6_8.3.0-6_amd64.deb; its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      },
+      "libxml2.so.2": {
+        "library": "libxml2-2.9.10",
+        "sha256": "ec28ed78bf4db969e6ab29785cc301d49689e6140e6f681694505b1af2bd5548",
+        "evidence": "xmlParserVersion is 20910; its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      },
+      "libz.so.1": {
+        "library": "zlib-1.2.11",
+        "sha256": "b5d454cf4d16dc749038fbd3a82e07c7ecdecc1c72497d834016ac47bda0a772",
+        "evidence": "zlibVersion() returns 1.2.11; its code and data sections equal the library the builder image's loader resolves, zbbjornson/canvas-prebuilt"
+      }
+    },
+    "arm64": {
+      "canvas.node": {
+        "library": "canvas-3.2.3",
+        "sha256": "cc580bb1183d0a0af2d56ca23d265cad127def476e9d5950e1835131eafa5371",
+        "evidence": "canvas's own addon: node_modules/canvas/package.json is 3.2.3 (it does not load on arm64: libexpat.so.1 is missing)"
+      },
+      "libcairo-gobject.so.2": {
+        "library": "cairo-1.16.0",
+        "sha256": "2f730dbec2007faeb345f32b09de38af3882335ee0a8dc06e569a59d2fedaa78",
+        "evidence": "part of cairo 1.16.0, beside libcairo.so.2; its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "libcairo.so.2": {
+        "library": "cairo-1.16.0",
+        "sha256": "5ebead209360c417a1ff499e3a2080d33778d05104bfd48baa8f434a6469463b",
+        "evidence": "contains the string 1.16.0 (it does not load on arm64: libfontconfig.so.1 needs libexpat.so.1); its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "libffi.so.7": {
+        "library": "libffi-3.3",
+        "sha256": "361cae4d0a5426c758da6c00a5560aa110ab395c9442555c292eb98db5ad65a5",
+        "evidence": "soname libffi.so.7, which only libffi 3.3 has (3.2 is .so.6, 3.4 is .so.8); its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "libfontconfig.so.1": {
+        "library": "fontconfig-2.13.1",
+        "sha256": "4c09f41b92ac828d1a5c1d16fd627496f848b5742cebd20b9650d08e26e70bcc",
+        "evidence": "names /usr/local/share/fontconfig/conf.avail, the recipe's prefix (it does not load on arm64: libexpat.so.1 is missing); its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "libfreetype.so.6": {
+        "library": "freetype-2.10.4",
+        "sha256": "84a5ebf2319a8d5c1527e812b4c7e0ba0ec60163899bce675f0d00cfe35a793d",
+        "evidence": "FT_Library_Version() gives 2.10.4; its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "libfribidi.so.0": {
+        "library": "fribidi-1.0.10",
+        "sha256": "67895cea7a4c442377ef628cc9b0918b8a118c64e34b42ad57011cfb3a0c1763",
+        "evidence": "fribidi_version_info begins (GNU FriBidi) 1.0.10; its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "libgdk_pixbuf-2.0.so.0": {
+        "library": "gdk-pixbuf-2.42.2",
+        "sha256": "d8b81fdb3de707d7121ccbb3cbf9886465bd1a6597bbf66dc511878e0d1130bc",
+        "evidence": "gdk_pixbuf_version is 2.42.2; its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "libgif.so.7": {
+        "library": "giflib-5.2.1",
+        "sha256": "c85c75ff51279bedfb134c7389ab87f5faaf33a51e5b3268c2dfa3bae774dc2a",
+        "evidence": "GifQuantizeBuffer is not exported, as from 5.2.0; its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "libgio-2.0.so.0": {
+        "library": "glib-2.67.1",
+        "sha256": "7fe7a6f8bbed90f89f4b584755f98d78f9d3afe8d32dd7743b8ed587d08a78a0",
+        "evidence": "part of GLib; contains <!-- GDBus 2.67.1 -->; its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "libglib-2.0.so.0": {
+        "library": "glib-2.67.1",
+        "sha256": "0c77303fd3d5b4e5ebee8d74d2e23ec545929121ef3cf17d2639b6aebef0bb73",
+        "evidence": "glib_major_version, glib_minor_version and glib_micro_version are 2, 67, 1; its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "libgmodule-2.0.so.0": {
+        "library": "glib-2.67.1",
+        "sha256": "7e6382abfc37d1fa895d57446b7377c900efe350708739dac60731cd784ecef2",
+        "evidence": "part of GLib, beside libglib-2.0.so.0; its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "libgobject-2.0.so.0": {
+        "library": "glib-2.67.1",
+        "sha256": "1b180b25cd5b4284cbf39a04fb1f1970ae710fd573bc773b50ca6ccbe7a06f59",
+        "evidence": "part of GLib, beside libglib-2.0.so.0; its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "libharfbuzz.so.0": {
+        "library": "harfbuzz-2.7.4",
+        "sha256": "1314b660930c96595b5d4c4ff93e6286b9b6d012f4c2c0623aea572a291f1983",
+        "evidence": "hb_version_string() returns 2.7.4; its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "libicudata.so.63": {
+        "library": "icu-63.1-6+deb10u3",
+        "sha256": "4253c8266526dd03bb29ca4f749b53ef66008be65ca3c7c9a07bce5c3338510e",
+        "evidence": "part of ICU 63, beside libicuuc.so.63; its code and data sections equal Debian 10's libicu63_63.1-6+deb10u3_arm64.deb; its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "libicui18n.so.63": {
+        "library": "icu-63.1-6+deb10u3",
+        "sha256": "62a6a868e1343ee965c22998c3dd1d0c5b2b00ccee53422402e0d0b80ad812d8",
+        "evidence": "part of ICU 63, beside libicuuc.so.63; its code and data sections equal Debian 10's libicu63_63.1-6+deb10u3_arm64.deb; its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "libicuuc.so.63": {
+        "library": "icu-63.1-6+deb10u3",
+        "sha256": "b042dfc8b0712db3e274949de5a5fc58f9905a35a65353b46d5afe6d4aa28be8",
+        "evidence": "u_getVersion() gives 63.1.0.0; its code and data sections equal Debian 10's libicu63_63.1-6+deb10u3_arm64.deb; its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "libjpeg.so.62": {
+        "library": "libjpeg-turbo-2.0.6",
+        "sha256": "09213675837cf6a3caf1984a0364ca7c92a0b58a3b5f032b53d0cf07b8037fcd",
+        "evidence": "contains libjpeg-turbo version 2.0.6 (build 20250618); its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "libpango-1.0.so.0": {
+        "library": "pango-1.48.0",
+        "sha256": "96e3b5fb9d8ba8c8433cf5ea4dd82c07fb91dd9f6d5a00c72611a3585f029778",
+        "evidence": "pango_version_string() returns 1.48.0; its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "libpangocairo-1.0.so.0": {
+        "library": "pango-1.48.0",
+        "sha256": "59084cd4f7b23de6d2fdf30a05fa1e28782ac099a80bb391c9126a5f34a61f55",
+        "evidence": "part of Pango, beside libpango-1.0.so.0; its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "libpangoft2-1.0.so.0": {
+        "library": "pango-1.48.0",
+        "sha256": "f7c87417715b50131a6e9489227421f5592bb3cbd7e0d4cce4895f1eb8d07bcd",
+        "evidence": "part of Pango, beside libpango-1.0.so.0; its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "libpcre.so.1": {
+        "library": "pcre-8.44",
+        "sha256": "2d72573eec713279eca245523757d74750c5051002c6ea6928080e4dbe224a99",
+        "evidence": "pcre_version() returns 8.44 2020-02-12; its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "libpixman-1.so.0": {
+        "library": "pixman-0.40.0",
+        "sha256": "a229863a04821341476ca8dee6121b29883a138ceae89fdb7e50aeb162a046ea",
+        "evidence": "pixman_version_string() returns 0.40.0; its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "libpng16.so.16": {
+        "library": "libpng-1.6.37",
+        "sha256": "86741fc48ccdb150fd89fee32a99ec23f44e871e12b5f63b3a045eb3653a2e97",
+        "evidence": "png_access_version_number() returns 10637; its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "librsvg-2.so.2": {
+        "library": "librsvg-2.52.8",
+        "sha256": "5d4cf15d77848238659c85d3e870ac2a472cda594253dac9127861345173beed",
+        "evidence": "contains paths under /root/librsvg-2.52.8/vendor; built with Rust 1.87.0 (its rustc commit 17067e9a) (it does not load on arm64: libfontconfig.so.1 needs libexpat.so.1); its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "libstdc++.so.6": {
+        "library": "gcc-8-8.3.0-6",
+        "sha256": "460ad9db40cdafd787921c25c04a9f31fead9a339f1f9f045116c3e5ef53ec1c",
+        "evidence": "its code and data sections equal libstdc++.so.6.0.25 in Debian 10's libstdc++6_8.3.0-6_arm64.deb; its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      },
+      "libxml2.so.2": {
+        "library": "libxml2-2.9.4+dfsg1-7+deb10u6",
+        "sha256": "eb6ddf87d880f1b07a3b6e7731d9a0d213f2d3b97228fd70995cfcf445e0e11b",
+        "evidence": "xmlParserVersion is 20904; its code and data sections equal libxml2.so.2.9.4 in Debian 10's libxml2_2.9.4+dfsg1-7+deb10u6_arm64.deb, and in no other buster revision; its code and data sections equal the library the builder image's loader resolves, chearon/canvas-prebuilt-arm"
+      }
+    }
+  },
+  "common_licences": {
+    "_comment": "Complete licence texts in common-licenses/ that the notices refer to, where a release does not ship the text itself.",
+    "AFL-2.0": "SPDX license-list-data v3.29.0, text/AFL-2.0.txt",
+    "Apache-2.0": "Debian 12's base-files, /usr/share/common-licenses/Apache-2.0",
+    "Artistic": "Debian 12's base-files, /usr/share/common-licenses/Artistic",
+    "CC0-1.0": "Debian 12's base-files, /usr/share/common-licenses/CC0-1.0",
+    "GFDL-1.2": "Debian 12's base-files, /usr/share/common-licenses/GFDL-1.2",
+    "GPL-2": "Debian 12's base-files, /usr/share/common-licenses/GPL-2",
+    "GPL-3": "Debian 12's base-files, /usr/share/common-licenses/GPL-3; Debian's /usr/share/common-licenses/GPL is a link to it",
+    "LGPL-2": "Debian 12's base-files, /usr/share/common-licenses/LGPL-2",
+    "LGPL-2.1": "Debian 12's base-files, /usr/share/common-licenses/LGPL-2.1",
+    "LGPL-3": "Debian 12's base-files, /usr/share/common-licenses/LGPL-3; Debian's /usr/share/common-licenses/LGPL is a link to it",
+    "MIT": "SPDX license-list-data v3.29.0, text/MIT.txt",
+    "MPL-1.1": "Debian 12's base-files, /usr/share/common-licenses/MPL-1.1",
+    "MPL-2.0": "Debian 12's base-files, /usr/share/common-licenses/MPL-2.0",
+    "Unicode-DFS-2016": "SPDX license-list-data v3.29.0, text/Unicode-DFS-2016.txt"
+  },
+  "not_loaded_on_arm64": "On arm64, canvas.node cannot be loaded, in the sidecar's own image or the app's: libfontconfig.so.1 and librsvg-2.so.2 need libexpat.so.1, which neither image has, and canvas's bundle leaves it out because the arm64 builder resolves it under /lib. The sidecar runs without canvas there. The files are still copied into the app, so their records and notices are here.",
+  "unresolved": [
+    "The workflow run that built the 3.2.3 assets (2026-03-31) is no longer kept by GitHub, so its log is not available. The build is not reproduced here: what ties the bundled files to the builder images is the comparison of their code and data sections.",
+    "Each builder image's Debian 10 base is shown only by its layer (ADD file:82f06126… on amd64, file:fab836e3… on arm64), not by an image digest."
+  ]
 }
