@@ -1,0 +1,264 @@
+crate	version	licence declared in its Cargo.toml	licence files copied beside this file
+adler	1.0.2	0BSD OR MIT OR Apache-2.0	LICENSE-0BSD LICENSE-APACHE LICENSE-MIT
+adler32	1.2.0	Zlib	LICENSE
+aho-corasick	0.7.18	Unlicense/MIT	COPYING LICENSE-MIT UNLICENSE
+ansi_term	0.12.1	MIT	LICENCE
+anyhow	1.0.56	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+approx	0.5.1	Apache-2.0	LICENSE
+assert_cmd	2.0.4	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+atty	0.2.14	MIT	LICENSE
+autocfg	1.1.0	Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-MIT
+base-x	0.2.8	MIT	LICENSE.md
+bit-set	0.5.2	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+bit-vec	0.6.3	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+bitflags	1.3.2	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+block	0.1.6	MIT	(no licence file in the crate)
+bstr	0.2.17	MIT OR Apache-2.0	COPYING LICENSE-APACHE LICENSE-MIT
+bumpalo	3.9.1	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+bytemuck	1.8.0	Zlib OR Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-MIT LICENSE-ZLIB
+byteorder	1.4.3	Unlicense OR MIT	COPYING LICENSE-MIT UNLICENSE
+cairo-rs	0.14.9	MIT	COPYRIGHT LICENSE
+cairo-sys-rs	0.14.9	MIT	LICENSE
+cast	0.3.0	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+cast	0.2.7	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+cfg-expr	0.10.2	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+cfg-expr	0.8.1	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+cfg-if	1.0.0	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+chrono	0.4.19	MIT/Apache-2.0	LICENSE.txt
+clap	2.34.0	MIT	LICENSE-MIT
+const-cstr	0.3.0	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+const_fn	0.4.9	Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-MIT
+convert_case	0.4.0	MIT	(no licence file in the crate)
+crc32fast	1.3.2	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+criterion	0.3.5	Apache-2.0/MIT	LICENSE-APACHE LICENSE-MIT
+criterion-plot	0.4.4	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+crossbeam-channel	0.5.3	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT LICENSE-THIRD-PARTY
+crossbeam-deque	0.8.1	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+crossbeam-epoch	0.9.8	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+crossbeam-utils	0.8.8	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+cssparser	0.28.1	MPL-2.0	LICENSE
+cssparser-macros	0.6.0	MPL-2.0	LICENSE
+csv	1.1.6	Unlicense/MIT	COPYING LICENSE-MIT UNLICENSE
+csv-core	0.1.10	Unlicense/MIT	COPYING LICENSE-MIT UNLICENSE
+data-url	0.1.1	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+deflate	1.0.0	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+derive_more	0.99.17	MIT	LICENSE
+difflib	0.4.0	MIT	(no licence file in the crate)
+discard	1.0.4	MIT	LICENSE
+doc-comment	0.3.3	MIT	LICENSE
+dtoa	0.4.8	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+dtoa-short	0.3.3	MPL-2.0	LICENSE
+either	1.6.1	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+encoding	0.2.33	MIT	LICENSE.txt
+encoding-index-japanese	1.20141219.5	CC0-1.0	(no licence file in the crate)
+encoding-index-korean	1.20141219.5	CC0-1.0	(no licence file in the crate)
+encoding-index-simpchinese	1.20141219.5	CC0-1.0	(no licence file in the crate)
+encoding-index-singlebyte	1.20141219.5	CC0-1.0	(no licence file in the crate)
+encoding-index-tradchinese	1.20141219.5	CC0-1.0	(no licence file in the crate)
+encoding_index_tests	0.1.4	CC0-1.0	(no licence file in the crate)
+fastrand	1.7.0	Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-MIT
+flate2	1.0.22	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+float-cmp	0.9.0	MIT	LICENSE
+fnv	1.0.7	Apache-2.0 / MIT	LICENSE-APACHE LICENSE-MIT
+form_urlencoded	1.0.1	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+futf	0.1.5	MIT / Apache-2.0	LICENSE-APACHE LICENSE-MIT
+futures-channel	0.3.21	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+futures-core	0.3.21	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+futures-executor	0.3.21	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+futures-io	0.3.21	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+futures-task	0.3.21	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+futures-util	0.3.21	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+fxhash	0.2.1	Apache-2.0/MIT	(no licence file in the crate)
+gdk-pixbuf	0.14.0	MIT	COPYRIGHT LICENSE
+gdk-pixbuf-sys	0.14.0	MIT	(no licence file in the crate)
+getrandom	0.2.5	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+getrandom	0.1.16	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+gio	0.14.8	MIT	COPYRIGHT LICENSE
+gio-sys	0.14.0	MIT	(no licence file in the crate)
+glib	0.14.8	MIT	COPYRIGHT LICENSE
+glib-macros	0.14.1	MIT	COPYRIGHT LICENSE
+glib-sys	0.14.0	MIT	(no licence file in the crate)
+glob	0.3.0	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+gobject-sys	0.14.0	MIT	(no licence file in the crate)
+half	1.8.2	MIT OR Apache-2.0	LICENSE
+heck	0.4.0	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+heck	0.3.3	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+hermit-abi	0.1.19	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+idna	0.2.3	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+instant	0.1.12	BSD-3-Clause	LICENSE
+itertools	0.10.3	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+itoa	1.0.1	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+itoa	0.4.8	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+js-sys	0.3.56	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+language-tags	0.3.2	MIT/Apache-2.0	LICENSE
+lazy_static	1.4.0	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+libc	0.2.120	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+linked-hash-map	0.5.4	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+locale_config	0.3.0	MIT	LICENSE
+lock_api	0.4.6	Apache-2.0/MIT	LICENSE-APACHE LICENSE-MIT
+log	0.4.14	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+lopdf	0.26.0	MIT	LICENSE
+lzw	0.10.0	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+mac	0.1.1	MIT/Apache-2.0	(no licence file in the crate)
+malloc_buf	0.0.6	MIT	(no licence file in the crate)
+markup5ever	0.10.1	MIT / Apache-2.0	LICENSE-APACHE LICENSE-MIT
+matches	0.1.9	MIT	LICENSE
+matrixmultiply	0.3.2	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+memchr	2.4.1	Unlicense/MIT	COPYING LICENSE-MIT UNLICENSE
+memoffset	0.6.5	MIT	LICENSE
+miniz_oxide	0.5.1	MIT OR Zlib OR Apache-2.0	LICENSE LICENSE-APACHE.md LICENSE-MIT.md LICENSE-ZLIB.md
+miniz_oxide	0.4.4	MIT OR Zlib OR Apache-2.0	LICENSE LICENSE-APACHE.md LICENSE-MIT.md LICENSE-ZLIB.md
+nalgebra	0.29.0	BSD-3-Clause	LICENSE
+nalgebra-macros	0.1.0	Apache-2.0	(no licence file in the crate)
+new_debug_unreachable	1.0.4	MIT	LICENSE-MIT
+nodrop	0.1.14	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+normalize-line-endings	0.3.0	Apache-2.0	LICENSE
+num-complex	0.4.0	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+num-integer	0.1.44	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+num-rational	0.4.0	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+num-traits	0.2.14	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+num_cpus	1.13.1	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+objc	0.2.7	MIT	LICENSE.txt
+objc-foundation	0.1.1	MIT	(no licence file in the crate)
+objc_id	0.1.1	MIT	(no licence file in the crate)
+once_cell	1.10.0	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+oorandom	11.1.3	MIT	LICENSE-MIT
+pango	0.14.8	MIT	COPYRIGHT LICENSE
+pango-sys	0.14.0	MIT	(no licence file in the crate)
+pangocairo	0.14.0	MIT	COPYRIGHT LICENSE
+pangocairo-sys	0.14.0	MIT	(no licence file in the crate)
+parking_lot	0.11.2	Apache-2.0/MIT	LICENSE-APACHE LICENSE-MIT
+parking_lot_core	0.8.5	Apache-2.0/MIT	LICENSE-APACHE LICENSE-MIT
+paste	1.0.6	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+percent-encoding	2.1.0	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+phf	0.8.0	MIT	(no licence file in the crate)
+phf_codegen	0.8.0	MIT	(no licence file in the crate)
+phf_generator	0.8.0	MIT	(no licence file in the crate)
+phf_macros	0.8.0	MIT	(no licence file in the crate)
+phf_shared	0.10.0	MIT	(no licence file in the crate)
+phf_shared	0.8.0	MIT	(no licence file in the crate)
+pin-project-lite	0.2.8	Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-MIT
+pin-utils	0.1.0	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+pkg-config	0.3.24	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+plotters	0.3.1	MIT	LICENSE
+plotters-backend	0.3.2	MIT	LICENSE
+plotters-svg	0.3.1	MIT	LICENSE
+png	0.17.5	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+pom	3.2.0	MIT	LICENSE
+ppv-lite86	0.2.16	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+precomputed-hash	0.1.1	MIT	LICENSE
+predicates	2.1.1	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+predicates-core	1.0.3	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+predicates-tree	1.0.5	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+proc-macro-crate	1.1.3	Apache-2.0/MIT	LICENSE-APACHE LICENSE-MIT
+proc-macro-error	1.0.4	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+proc-macro-error-attr	1.0.4	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+proc-macro-hack	0.5.19	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+proc-macro2	1.0.36	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+proc-macro2	0.4.30	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+proptest	1.0.0	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+quick-error	2.0.1	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+quick-error	1.2.3	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+quote	1.0.15	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+quote	0.6.13	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+rand	0.8.5	MIT OR Apache-2.0	COPYRIGHT LICENSE-APACHE LICENSE-MIT
+rand	0.7.3	MIT OR Apache-2.0	COPYRIGHT LICENSE-APACHE LICENSE-MIT
+rand_chacha	0.3.1	MIT OR Apache-2.0	COPYRIGHT LICENSE-APACHE LICENSE-MIT
+rand_chacha	0.2.2	MIT OR Apache-2.0	COPYRIGHT LICENSE-APACHE LICENSE-MIT
+rand_core	0.6.3	MIT OR Apache-2.0	COPYRIGHT LICENSE-APACHE LICENSE-MIT
+rand_core	0.5.1	MIT OR Apache-2.0	COPYRIGHT LICENSE-APACHE LICENSE-MIT
+rand_hc	0.2.0	MIT/Apache-2.0	COPYRIGHT LICENSE-APACHE LICENSE-MIT
+rand_pcg	0.2.1	MIT OR Apache-2.0	COPYRIGHT LICENSE-APACHE LICENSE-MIT
+rand_xorshift	0.3.0	MIT OR Apache-2.0	COPYRIGHT LICENSE-APACHE LICENSE-MIT
+rawpointer	0.2.1	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+rayon	1.5.1	Apache-2.0/MIT	LICENSE-APACHE LICENSE-MIT
+rayon-core	1.9.1	Apache-2.0/MIT	LICENSE-APACHE LICENSE-MIT
+rctree	0.4.0	MIT	LICENSE
+redox_syscall	0.2.11	MIT	LICENSE
+regex	1.5.5	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+regex-automata	0.1.10	Unlicense/MIT	COPYING LICENSE-MIT UNLICENSE
+regex-syntax	0.6.25	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+remove_dir_all	0.5.3	MIT/Apache-2.0	LICENCE-APACHE LICENCE-MIT
+rgb	0.8.32	MIT	LICENSE
+rustc_version	0.4.0	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+rustc_version	0.2.3	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+rusty-fork	0.3.0	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+ryu	1.0.9	Apache-2.0 OR BSL-1.0	LICENSE-APACHE LICENSE-BOOST
+safe_arch	0.6.0	Zlib OR Apache-2.0 OR MIT	LICENSE-ZLIB.md
+same-file	1.0.6	Unlicense/MIT	COPYING LICENSE-MIT UNLICENSE
+scopeguard	1.1.0	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+selectors	0.23.0	MPL-2.0	(no licence file in the crate)
+semver	1.0.6	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+semver	0.9.0	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+semver-parser	0.7.0	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+serde	1.0.136	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+serde_cbor	0.11.2	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+serde_derive	1.0.136	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+serde_json	1.0.79	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+servo_arc	0.1.1	MIT/Apache-2.0	(no licence file in the crate)
+sha1	0.6.1	BSD-3-Clause	LICENSE
+sha1_smol	1.0.0	BSD-3-Clause	LICENSE
+simba	0.6.0	Apache-2.0	LICENSE
+siphasher	0.3.10	MIT/Apache-2.0	COPYING
+slab	0.4.5	MIT	LICENSE
+smallvec	1.8.0	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+stable_deref_trait	1.2.0	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+standback	0.2.17	MIT OR Apache-2.0	LICENSE-Apache LICENSE-MIT
+stdweb	0.4.20	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+stdweb-derive	0.5.3	MIT/Apache-2.0	(no licence file in the crate)
+stdweb-internal-macros	0.2.9	MIT/Apache-2.0	(no licence file in the crate)
+stdweb-internal-runtime	0.1.5	MIT/Apache-2.0	(no licence file in the crate)
+string_cache	0.8.3	MIT / Apache-2.0	LICENSE-APACHE LICENSE-MIT
+string_cache_codegen	0.5.1	MIT / Apache-2.0	LICENSE-APACHE LICENSE-MIT
+strsim	0.8.0	MIT	LICENSE
+strum	0.21.0	MIT	LICENSE
+strum_macros	0.21.1	MIT	LICENSE
+syn	1.0.89	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+syn	0.15.44	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+system-deps	6.0.2	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+system-deps	3.2.0	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+tempfile	3.3.0	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+tendril	0.4.2	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+termtree	0.2.4	MIT	LICENSE
+test-generator	0.3.0	Apache-2.0	(no licence file in the crate)
+textwrap	0.11.0	MIT	LICENSE
+thiserror	1.0.30	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+thiserror-impl	1.0.30	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+time	0.2.27	MIT OR Apache-2.0	LICENSE-Apache LICENSE-MIT
+time	0.1.43	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+time-macros	0.1.1	MIT OR Apache-2.0	LICENSE-Apache LICENSE-MIT
+time-macros-impl	0.1.2	MIT OR Apache-2.0	LICENSE-Apache LICENSE-MIT
+tinytemplate	1.2.1	Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-MIT
+tinyvec	1.5.1	Zlib OR Apache-2.0 OR MIT	LICENSE-APACHE.md LICENSE-MIT.md LICENSE-ZLIB.md
+tinyvec_macros	0.1.0	MIT OR Apache-2.0 OR Zlib	LICENSE
+toml	0.5.8	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+typenum	1.15.0	MIT OR Apache-2.0	LICENSE LICENSE-APACHE LICENSE-MIT
+unicode-bidi	0.3.7	MIT / Apache-2.0	COPYRIGHT LICENSE-APACHE LICENSE-MIT
+unicode-normalization	0.1.19	MIT/Apache-2.0	COPYRIGHT LICENSE-APACHE LICENSE-MIT
+unicode-segmentation	1.9.0	MIT/Apache-2.0	COPYRIGHT LICENSE-APACHE LICENSE-MIT
+unicode-width	0.1.9	MIT/Apache-2.0	COPYRIGHT LICENSE-APACHE LICENSE-MIT
+unicode-xid	0.2.2	MIT OR Apache-2.0	COPYRIGHT LICENSE-APACHE LICENSE-MIT
+unicode-xid	0.1.0	MIT/Apache-2.0	COPYRIGHT LICENSE-APACHE LICENSE-MIT
+url	2.2.2	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+utf-8	0.7.6	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT
+vec_map	0.8.2	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+version-compare	0.1.0	MIT	LICENSE
+version-compare	0.0.11	MIT	LICENSE
+version_check	0.9.4	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+wait-timeout	0.2.0	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+walkdir	2.3.2	Unlicense/MIT	COPYING LICENSE-MIT UNLICENSE
+wasi	0.10.2+wasi-snapshot-preview1	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-Apache-2.0_WITH_LLVM-exception LICENSE-MIT
+wasi	0.9.0+wasi-snapshot-preview1	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-Apache-2.0_WITH_LLVM-exception LICENSE-MIT
+wasm-bindgen	0.2.79	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+wasm-bindgen-backend	0.2.79	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+wasm-bindgen-macro	0.2.79	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+wasm-bindgen-macro-support	0.2.79	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+wasm-bindgen-shared	0.2.79	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+web-sys	0.3.56	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+wide	0.7.4	Zlib OR Apache-2.0 OR MIT	LICENSE-ZLIB.md
+winapi	0.3.9	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT
+winapi-i686-pc-windows-gnu	0.4.0	MIT/Apache-2.0	(no licence file in the crate)
+winapi-util	0.1.5	Unlicense/MIT	COPYING LICENSE-MIT UNLICENSE
+winapi-x86_64-pc-windows-gnu	0.4.0	MIT/Apache-2.0	(no licence file in the crate)
+xml5ever	0.16.2	MIT / Apache-2.0	LICENSE-APACHE LICENSE-MIT
+yeslogic-fontconfig-sys	2.11.2	MIT	(no licence file in the crate)

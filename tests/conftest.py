@@ -38,6 +38,7 @@ class App:
 
     name: str = field(default_factory=lambda: f"bt-app-test-{uuid.uuid4().hex[:10]}")
     started: bool = False
+    image: str = IMAGE
 
     @property
     def data(self) -> str:
@@ -69,7 +70,7 @@ class App:
             "--entrypoint",
             "sh",
             *self.mounts(),
-            IMAGE,
+            self.image,
             "-c",
             script,
         )
@@ -89,18 +90,20 @@ class App:
             "--name",
             self.name,
             *self.mounts(),
-            IMAGE,
+            self.image,
             *command,
             check=False,
         )
 
     def start(self) -> None:
-        docker("run", "-d", "--network", "none", "--name", self.name, *self.mounts(), IMAGE)
+        docker("run", "-d", "--network", "none", "--name", self.name, *self.mounts(), self.image)
         self.started = True
 
-    def exec(self, script: str, check: bool = True) -> subprocess.CompletedProcess[str]:
-        """Run a shell script in the running app, as root."""
-        return docker("exec", self.name, "sh", "-c", script, check=check)
+    def exec(
+        self, script: str, check: bool = True, user: str = "0"
+    ) -> subprocess.CompletedProcess[str]:
+        """Run a shell script in the running app, as root unless ``user`` is given."""
+        return docker("exec", "-u", user, self.name, "sh", "-c", script, check=check)
 
     def wait_healthy(self, timeout: float = 90) -> None:
         probe = (

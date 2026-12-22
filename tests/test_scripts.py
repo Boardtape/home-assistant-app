@@ -12,6 +12,7 @@ import check_docs
 import check_licences
 import check_pins
 import options
+import test_canvas_replacement
 
 ROOT = Path(__file__).resolve().parent.parent
 DIGEST = "sha256:" + "a" * 64
@@ -99,6 +100,63 @@ def test_the_sidecar_must_be_boardtapes_pin(tmp_path: Path) -> None:
 # --- check_licences.py --------------------------------------------------------
 
 
+def records(release: Path) -> dict:
+    """libraries.json for one synthetic library bundled on both architectures."""
+    library = {
+        "project": "Synthetic",
+        "version": "1.0",
+        "built_by": "the recipe",
+        "licences": ["MIT"],
+        "source": [
+            {
+                "url": "https://example.invalid/synthetic-1.0.tar.gz",
+                "sha256": "c" * 64,
+                "checked": "synthetic",
+            }
+        ],
+        "recipe": "prebuild/Linux/Dockerfile: synthetic",
+        "notices": ["COPYING"],
+        "common_licences": ["MIT"],
+        "embedded": [],
+        "unresolved": [],
+    }
+    canvas = dict(
+        library, notices=[], common_licences=[], notices_in_place=["node_modules/canvas/LICENSE"]
+    )
+    files = {
+        name: {
+            "library": "canvas-1.0" if name == "canvas.node" else "synthetic-1.0",
+            "sha256": check_licences.sha256(release / name),
+            "evidence": "synthetic",
+        }
+        for name in ("canvas.node", "libsynthetic.so.1")
+    }
+    return {
+        "canvas": {
+            "version": "1.0",
+            "evidence": "synthetic",
+            "release_assets": {
+                arch: {"url": f"https://example.invalid/{arch}.tar.gz", "sha256": "d" * 64}
+                for arch in check_licences.ARCHES
+            },
+        },
+        "recipe": {
+            "commit": "e" * 40,
+            "files": {
+                "Dockerfile": {"url": "https://example.invalid/Dockerfile", "sha256": "f" * 64}
+            },
+            "builders": {
+                arch: {"image": f"example/{arch}:1", "digest": DIGEST}
+                for arch in check_licences.ARCHES
+            },
+        },
+        "libraries": {"canvas-1.0": canvas, "synthetic-1.0": library},
+        "files": {arch: json.loads(json.dumps(files)) for arch in check_licences.ARCHES},
+        "common_licences": {"MIT": "synthetic"},
+        "unresolved": [],
+    }
+
+
 def sidecar(tmp_path: Path) -> tuple[Path, Path, Path]:
     """A sidecar folder, this repository's licence folder, and the upstream licence."""
     app_dir = tmp_path / "app"
@@ -122,7 +180,9 @@ def sidecar(tmp_path: Path) -> tuple[Path, Path, Path]:
     (example / "package.json").write_text(json.dumps({"name": "not-a-package"}))
     release = modules / "canvas" / "build" / "Release"
     release.mkdir(parents=True)
-    (modules / "canvas" / "package.json").write_text(json.dumps({"name": "canvas"}))
+    (modules / "canvas" / "package.json").write_text(
+        json.dumps({"name": "canvas", "version": "1.0"})
+    )
     (modules / "canvas" / "LICENSE").write_text("synthetic")
     (release / "canvas.node").write_text("synthetic")
     (release / "libsynthetic.so.1").write_text("synthetic")
@@ -139,18 +199,28 @@ def sidecar(tmp_path: Path) -> tuple[Path, Path, Path]:
             }
         )
     )
-    (here / "canvas-libraries" / "libsynthetic1").mkdir(parents=True)
-    (here / "canvas-libraries" / "libsynthetic1" / "copyright").write_text("synthetic")
-    (here / "canvas-libraries" / "libraries.json").write_text(
-        json.dumps({"canvas.node": {"here": None}, "libsynthetic.so.1": {"here": "libsynthetic1"}})
-    )
+    libraries = here / "canvas-libraries"
+    (libraries / "synthetic-1.0").mkdir(parents=True)
+    (libraries / "synthetic-1.0" / "COPYING").write_text("synthetic")
+    (libraries / "common-licenses").mkdir()
+    (libraries / "common-licenses" / "MIT").write_text("synthetic")
+    write_records(here, records(release))
     upstream = tmp_path / "LICENSE"
     upstream.write_text("synthetic")
     return app_dir, here, upstream
 
 
+def write_records(here: Path, data: dict) -> None:
+    (here / "canvas-libraries" / "libraries.json").write_text(json.dumps(data))
+
+
+def read_records(here: Path) -> dict:
+    return json.loads((here / "canvas-libraries" / "libraries.json").read_text())
+
+
 def test_everything_has_its_licence(tmp_path: Path) -> None:
-    assert check_licences.check(*sidecar(tmp_path)) == []
+    for arch in check_licences.ARCHES:
+        assert check_licences.check(*sidecar(tmp_path / arch), arch=arch) == []
 
 
 def test_a_package_with_no_licence_fails(tmp_path: Path) -> None:
@@ -158,7 +228,7 @@ def test_a_package_with_no_licence_fails(tmp_path: Path) -> None:
     folder = app_dir / "node_modules" / "with-licence" / "node_modules" / "unlicensed"
     folder.mkdir()
     (folder / "package.json").write_text(json.dumps({"name": "unlicensed"}))
-    assert check_licences.check(app_dir, here, upstream) == [
+    assert check_licences.check(app_dir, here, upstream, arch="amd64") == [
         "npm package unlicensed has no licence file, in place or in npm/"
     ]
 
@@ -166,7 +236,7 @@ def test_a_package_with_no_licence_fails(tmp_path: Path) -> None:
 def test_a_listed_package_that_is_gone_fails(tmp_path: Path) -> None:
     app_dir, here, upstream = sidecar(tmp_path)
     shutil.rmtree(app_dir / "node_modules" / "readme-only")
-    assert check_licences.check(app_dir, here, upstream) == [
+    assert check_licences.check(app_dir, here, upstream, arch="amd64") == [
         "npm/packages.json lists readme-only, which is not in the image"
     ]
 
@@ -174,15 +244,108 @@ def test_a_listed_package_that_is_gone_fails(tmp_path: Path) -> None:
 def test_a_new_canvas_library_fails(tmp_path: Path) -> None:
     app_dir, here, upstream = sidecar(tmp_path)
     (app_dir / "node_modules" / "canvas" / "build" / "Release" / "libnew.so.2").write_text("x")
-    (problem,) = check_licences.check(app_dir, here, upstream)
-    assert "libnew.so.2" in problem
+    (problem,) = check_licences.check(app_dir, here, upstream, arch="arm64")
+    assert (
+        problem
+        == "canvas bundles libnew.so.2 on arm64, which canvas-libraries/libraries.json lacks"
+    )
+
+
+def test_a_changed_canvas_library_fails(tmp_path: Path) -> None:
+    app_dir, here, upstream = sidecar(tmp_path)
+    (app_dir / "node_modules" / "canvas" / "build" / "Release" / "libsynthetic.so.1").write_text(
+        "y"
+    )
+    (problem,) = check_licences.check(app_dir, here, upstream, arch="amd64")
+    assert "libsynthetic.so.1 on amd64 is not the file libraries.json records" in problem
+
+
+def test_a_recorded_library_that_is_gone_fails(tmp_path: Path) -> None:
+    app_dir, here, upstream = sidecar(tmp_path)
+    (app_dir / "node_modules" / "canvas" / "build" / "Release" / "libsynthetic.so.1").unlink()
+    (problem,) = check_licences.check(app_dir, here, upstream, arch="amd64")
+    assert problem == "libraries.json records libsynthetic.so.1 on amd64, which the image lacks"
+
+
+def test_another_canvas_release_fails(tmp_path: Path) -> None:
+    app_dir, here, upstream = sidecar(tmp_path)
+    (app_dir / "node_modules" / "canvas" / "package.json").write_text(
+        json.dumps({"name": "canvas", "version": "1.1"})
+    )
+    (problem,) = check_licences.check(app_dir, here, upstream, arch="amd64")
+    assert problem == "canvas is 1.1 in the image, but libraries.json records 1.0"
+
+
+def test_records_are_checked_for_the_other_architecture_too(tmp_path: Path) -> None:
+    app_dir, here, upstream = sidecar(tmp_path)
+    data = read_records(here)
+    data["files"]["arm64"]["libsynthetic.so.1"]["evidence"] = ""
+    del data["recipe"]["builders"]["arm64"]["digest"]
+    write_records(here, data)
+    assert check_licences.check(app_dir, here, upstream, arch="amd64") == [
+        "libraries.json: the arm64 builder image needs its image and digest",
+        "libraries.json: arm64 libsynthetic.so.1 gives no evidence for its release",
+    ]
+
+
+def test_a_library_record_needs_its_grants_source_and_notices(tmp_path: Path) -> None:
+    _, here, _ = sidecar(tmp_path)
+    data = read_records(here)
+    library = data["libraries"]["synthetic-1.0"]
+    library["licences"] = []
+    library["source"][0]["sha256"] = "not a checksum"
+    library["notices"].append("NOTICE")
+    del library["unresolved"]
+    write_records(here, data)
+    where = "libraries.json: library synthetic-1.0"
+    assert check_licences.check_records(here) == [
+        f"{where} names no licence grants",
+        f"{where}: a source needs a url, a sha256 and how it was checked",
+        f"{where}: unresolved must be a list of text (it may be empty)",
+        f"{where}: canvas-libraries/synthetic-1.0/NOTICE is missing or empty",
+    ]
+
+
+def test_unrecorded_folders_and_unused_libraries_fail(tmp_path: Path) -> None:
+    _, here, _ = sidecar(tmp_path)
+    (here / "canvas-libraries" / "stale-0.9").mkdir()
+    data = read_records(here)
+    data["libraries"]["unused-2.0"] = data["libraries"]["synthetic-1.0"]
+    write_records(here, data)
+    (here / "canvas-libraries" / "unused-2.0").mkdir()
+    (here / "canvas-libraries" / "unused-2.0" / "COPYING").write_text("synthetic")
+    assert check_licences.check_records(here) == [
+        "libraries.json: library unused-2.0 is recorded but no file is",
+        "canvas-libraries/stale-0.9 is not a recorded library's folder",
+    ]
+
+
+def test_a_notice_in_place_must_be_in_the_image(tmp_path: Path) -> None:
+    app_dir, here, upstream = sidecar(tmp_path)
+    data = read_records(here)
+    data["libraries"]["canvas-1.0"]["notices_in_place"] = ["node_modules/canvas/Readme.md"]
+    write_records(here, data)
+    (problem,) = check_licences.check(app_dir, here, upstream, arch="amd64")
+    assert (
+        problem
+        == "library canvas-1.0: its notice node_modules/canvas/Readme.md is not in the image"
+    )
 
 
 def test_a_missing_upstream_licence_fails(tmp_path: Path) -> None:
     app_dir, here, upstream = sidecar(tmp_path)
     upstream.unlink()
-    (problem,) = check_licences.check(app_dir, here, upstream)
+    (problem,) = check_licences.check(app_dir, here, upstream, arch="amd64")
     assert "the sidecar's licence is missing" in problem
+
+
+def test_the_repositorys_canvas_records_are_complete() -> None:
+    assert check_licences.check_records(ROOT / "boardtape" / "licenses") == []
+
+
+def test_the_licence_readme_gives_the_replacement_line() -> None:
+    readme = (ROOT / "boardtape" / "licenses" / "README.md").read_text("utf-8")
+    assert test_canvas_replacement.REPLACEMENT_LINE in readme
 
 
 # --- check_docs.py ------------------------------------------------------------
