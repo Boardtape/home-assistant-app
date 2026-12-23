@@ -114,7 +114,7 @@ You can build the app on your own Home Assistant with a library of your own, suc
 
 4. **Install it.** In Home Assistant, open the app store, choose **Check for updates** from its menu, and install **Boardtape (local)** from **Local apps**. The Supervisor builds it on your device with your library in place.
 
-The local app has its own data: it does not share the library, settings or backups of the app you installed from the repository. A rebuild, such as **Rebuild** on the app's page, builds it again from the folder.
+The local app has its own data: it does not share the settings, database or backups of the app you installed from the repository. It does make `/media/boardtape`, and its first library's form offers that folder, which the repository app's library already uses. Boardtape refuses a folder that another installation's library has marked, so give the local app's library a folder of its own. For example, in the SSH app's terminal, run `mkdir /media/boardtape-local && chown 1000:1000 /media/boardtape-local`, and enter `/media/boardtape-local` as the folder. A rebuild, such as **Rebuild** on the app's page, builds it again from the folder.
 
 Your file is in the image at `/opt/bgutil-ytdlp-pot-provider/app/node_modules/canvas/build/Release/`. On amd64 the sidecar loads canvas when it starts, and so your library. On arm64 the sidecar cannot load canvas at all (see above), so a replacement there changes nothing that runs.
 
