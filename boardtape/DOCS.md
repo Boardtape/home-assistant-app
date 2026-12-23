@@ -71,7 +71,7 @@ On the app's **Configuration** tab:
 
 Boardtape's database, settings and secrets are in the app's own data, which Home Assistant's backups include. Boardtape stops while a backup is taken and starts again afterwards, so the backup never catches its database half-written; a download that was running starts again. Restoring the backup restores Boardtape's sets, settings and library as they were.
 
-The backup leaves out the audio Boardtape downloaded, which it keeps to make a set's files again. So after a restore, the first change to a set, such as a new performer, fails until you choose **Download again** on its page in Boardtape. Boardtape is to download it again by itself in a later version ([Boardtape/boardtape#399](https://github.com/Boardtape/boardtape/issues/399)).
+The backup leaves out the audio Boardtape downloaded, which it keeps to make a set's files again. After a restore, Boardtape gets it back when it needs it: the first change to a restored set, such as a new performer or a new tracklist, downloads the recording again from its source first, then publishes the change. **Activity** shows the download as an ordinary step. Only a set you change is downloaded, one at a time, so a restore starts no downloads by itself. A set that was imported from the `share` folder, or whose source was deleted from Boardtape, cannot be downloaded again: it shows **Needs attention**, and you can import its file again. **Republish** on a set's page, after a library check found a file missing, asks first and offers **Download again**.
 
 Your recordings are in the media folder, not in the app's data. Include **Media** in a backup to keep them too.
 
