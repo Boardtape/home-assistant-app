@@ -2,10 +2,22 @@
 
 All notable changes to the Boardtape app for Home Assistant are recorded here; Home Assistant shows this file when an update is offered. Boardtape's own changes are in [its changelog](https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md). The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.1.0rc1] - 2026-12-23
+
+The app on Boardtape `0.1.0rc1`, the release candidate for `0.1.0`, for testing on a network you trust. Boardtape's own changes are in [its release notes](https://github.com/Boardtape/boardtape/releases/tag/v0.1.0rc1). An update from the `0.1.0b1` app keeps all its data.
+
+### Known limitations
+
+- **The app is experimental** until its `0.1.0`.
+- **On arm64, such as a Raspberry Pi, the PO-token sidecar runs without its `canvas` library**, which cannot load there, in the sidecar's own upstream image too. It still starts and answers; whether YouTube accepts the tokens it makes without it is being checked in [Boardtape/boardtape#433](https://github.com/Boardtape/boardtape/issues/433).
+
+### Fixed
+
+- After you restore a backup, a set no longer needs **Download again** before you can change it: Boardtape downloads it again by itself the first time a change needs it ([Boardtape/boardtape#399](https://github.com/Boardtape/boardtape/issues/399)).
 
 ### Changed
 
+- The app is built on Boardtape `0.1.0rc1`.
 - The documentation page covers subscriptions, where Boardtape keeps the audio it downloaded, correcting details in Boardtape rather than in Music Assistant, what it means to trust Boardtape inside Home Assistant, and where to look up an error code.
 - The licences of the libraries that the PO-token sidecar's `canvas` package bundles now name each file's exact release, its notices, its source and the recipe that built it, on amd64 and arm64. The app's licence folder says how to build the app on your own Home Assistant with a modified library in place of a bundled one ([Boardtape/boardtape#383](https://github.com/Boardtape/boardtape/issues/383)).
 - The licences in the app now include those of the code compiled into the sidecar's `quickjs-wasi` package: wasi-libc and LLVM's compiler-rt and libc++, from wasi-sdk 32; Mbed TLS 4.0.0 and TF-PSA-Crypto 1.0.0, with Project Everest's Curve25519; and ada 3.4.3. The licence check fails when the sidecar brings another `quickjs-wasi`, until its record is brought up to date.
