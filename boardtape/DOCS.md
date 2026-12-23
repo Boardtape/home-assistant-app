@@ -22,17 +22,19 @@ Open **Boardtape** from the sidebar. Home Assistant signs you in: there is no se
 
 ## Your first library
 
-Boardtape asks for a library first: the folder it publishes recordings to. Inside Home Assistant it offers `/media/boardtape`, a folder in your media folder that the app prepares at every start. Keep it: it is the only folder in the media folder that Boardtape can write. A library in any other folder of `/media` cannot be created, because Boardtape cannot write its marker file there.
+A library is the folder Boardtape publishes recordings to. Boardtape opens on an empty **Archive**: to make the first library, open **Settings**, **Libraries**, and choose **Create the first library** (the **Ingest** screen links there too). Inside Home Assistant the form offers `/media/boardtape`, a folder in your media folder that the app prepares at every start. Keep it: it is the only folder in the media folder that Boardtape can write. A library in any other folder of `/media` cannot be created, because Boardtape cannot write its marker file there.
 
 ## Listen in Music Assistant
 
 1. In Music Assistant's settings, add a **Filesystem (local disk)** music provider with the path `/media/boardtape`. Leave its content type at **Music**: a set with a tracklist then appears as an album, with one track per tracklist entry, so you can see what is playing and skip. If you would rather have each set as one item with a chapter list, choose **Audiobooks** instead.
 2. In Music Assistant's own interface, signed in as an administrator, create a token under **Profile**, **Security**, **Long-lived access tokens**. A Home Assistant token is not a Music Assistant token.
-3. In Boardtape, open **Settings**, **Players**, and choose **Music Assistant**. Boardtape finds Music Assistant in your Home Assistant and fills in its address. Paste the token and create the player, then choose the library source you added in step 1.
+3. In Boardtape, open **Settings**, **Players**, and choose **Music Assistant**. Boardtape finds Music Assistant in your Home Assistant and fills in its address. If it is not found, start Music Assistant and open the page again, or enter its address yourself, as you open its interface. Paste the token and create the player, then choose the library source you added in step 1.
 
 From then on, Boardtape tells Music Assistant to rescan that source whenever it publishes something.
 
-**Correct titles and other details in Boardtape, not in Music Assistant.** Music Assistant keeps its own edits to a track or an album only until the file changes, and Boardtape changes the file whenever it publishes a set again, for a new tracklist or new artwork, for example. Edit the performance in Boardtape, and the change reaches Music Assistant with the next rescan.
+To tell Jellyfin, Plex, Navidrome or a receiver of your own instead, use [the webhook player](https://github.com/Boardtape/boardtape#the-webhook-player).
+
+**Correct titles and other details in Boardtape, not in Music Assistant.** Music Assistant keeps its own edits to a track or an album only until the file changes, and Boardtape changes the file whenever it publishes a set again, for a new tracklist or new artwork, for example. Edit the performance's details in Boardtape, and a track's title in the chapter editor on its page, and the change reaches Music Assistant with the next rescan.
 
 ## Add a recording
 
@@ -69,7 +71,7 @@ On the app's **Configuration** tab:
 
 ## Backups
 
-Boardtape's database, settings and secrets are in the app's own data, which Home Assistant's backups include. Boardtape stops while a backup is taken and starts again afterwards, so the backup never catches its database half-written; a download that was running starts again. Restoring the backup restores Boardtape's sets, settings and library as they were.
+Boardtape's database, settings and secrets are in the app's own data, which Home Assistant's backups include. Boardtape stops while a backup is taken and starts again afterwards, so the backup never catches its database half-written; a download that was running starts again. Restoring the backup restores Boardtape's sets and settings as they were. The recordings themselves come back only if the same backup includes **Media** (below).
 
 The backup leaves out the audio Boardtape downloaded, which it keeps to make a set's files again. After a restore, Boardtape gets it back when it needs it: the first change to a restored set, such as a new performer or a new tracklist, downloads the recording again from its source first, then publishes the change. **Activity** shows the download as an ordinary step. Only a set you change is downloaded, one at a time, so a restore starts no downloads by itself. A set that was imported from the `share` folder, or whose source was deleted from Boardtape, cannot be downloaded again: it shows **Needs attention**, and you can import its file again. **Republish** on a set's page, after a library check found a file missing, asks first and offers **Download again**.
 
@@ -77,9 +79,9 @@ Your recordings are in the media folder, not in the app's data. Include **Media*
 
 ## Updates
 
-Home Assistant offers each new version of the app. Updating keeps your data and settings, and Boardtape updates its database itself when it starts.
+Home Assistant offers each new version of the app. Take a backup that includes the app before you update: Home Assistant offers one when it updates. Updating keeps your data and settings, and Boardtape updates its database itself when it starts. An update from the `0.1.0b1` app keeps all its data.
 
-**The update from the `0.1.0a3` app keeps none of its data.** Boardtape `0.1.0b1` cannot open a database that an alpha wrote: after the update it stops when it starts, says that its database is from an alpha, and changes nothing. To go on:
+**The update from the `0.1.0a3` app keeps none of its data.** This version of Boardtape cannot open a database that an alpha wrote: after the update it stops when it starts, says that its database is from an alpha, and changes nothing. To go on:
 
 1. Before you update, take a Home Assistant backup that includes the Boardtape app. Only the `0.1.0a3` app can restore it.
 2. Uninstall the app, which deletes its data, then install it again and set it up as new.
