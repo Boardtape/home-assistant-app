@@ -2,6 +2,12 @@
 
 All notable changes to the Boardtape app for Home Assistant are recorded here; Home Assistant shows this file when an update is offered. Boardtape's own changes are in [its changelog](https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md). The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- The app's page says how much more memory Boardtape needs while it processes a recording, which grows with the recording's length: about 240 MiB for ten hours ([Boardtape/boardtape#432](https://github.com/Boardtape/boardtape/issues/432)).
+
 ## [0.1.0rc1] - 2026-12-23
 
 The app on Boardtape `0.1.0rc1`, the release candidate for `0.1.0`, for testing on a network you trust. Boardtape's own changes are in [its release notes](https://github.com/Boardtape/boardtape/releases/tag/v0.1.0rc1). An update from the `0.1.0b1` app keeps all its data.

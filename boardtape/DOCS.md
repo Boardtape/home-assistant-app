@@ -9,6 +9,7 @@ This page is for Home Assistant users. Boardtape's own documentation is in [its 
 - Home Assistant 2026.12.0 or later, on Home Assistant OS or a supervised installation.
 - A 64-bit machine: amd64 (x86-64) or arm64 (aarch64), such as a Raspberry Pi 4 or 5.
 - About 200 MiB of memory while Boardtape is idle, and room in your media folder for the recordings.
+- More memory while Boardtape processes a recording, the longer the recording is: about 45 MiB more for a one-hour set, 130 MiB for five hours and 240 MiB for ten. If a job in **Activity** says the system stopped `ffmpeg` or `ffprobe` because memory ran out, free some memory, then retry the job. [Memory](https://github.com/Boardtape/boardtape/blob/main/README.md#memory) in Boardtape's README has the details.
 - [Music Assistant](https://www.music-assistant.io/), version 2.10 or later, if you want to listen to your sets there.
 
 ## Install
