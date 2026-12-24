@@ -2,11 +2,32 @@
 
 All notable changes to the Boardtape app for Home Assistant are recorded here; Home Assistant shows this file when an update is offered. Boardtape's own changes are in [its changelog](https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md). The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.1.0rc2] - 2026-12-24
+
+The app on Boardtape `0.1.0rc2`, the second release candidate for `0.1.0`, for testing on a network you trust. It fixes what the `0.1.0rc1` release checks found. Boardtape's own changes are in [its release notes](https://github.com/Boardtape/boardtape/releases/tag/v0.1.0rc2). An update from the `0.1.0rc1` app keeps all its data.
+
+### Known limitations
+
+- **The app is experimental** until its `0.1.0`.
+- **On arm64, such as a Raspberry Pi, the PO-token sidecar runs without its `canvas` library**, which cannot load there, in the sidecar's own upstream image too. It still starts and makes tokens, and a YouTube download on arm64 worked with them in `0.1.0rc1`'s release checks ([Boardtape/boardtape#433](https://github.com/Boardtape/boardtape/issues/433)).
 
 ### Added
 
 - The app's page says how much more memory Boardtape needs while it processes a recording, which grows with the recording's length: about 240 MiB for ten hours ([Boardtape/boardtape#432](https://github.com/Boardtape/boardtape/issues/432)).
+
+### Fixed
+
+- Music Assistant shows each set's cover. Boardtape now embeds it in the `.m4a` as well as writing the `.jpg` beside it; a set published before this version gets it when it is next published ([Boardtape/boardtape#448](https://github.com/Boardtape/boardtape/issues/448)).
+- Signing in works when you also reach another Boardtape under the same host name, such as a Docker Compose install beside the app's own port ([Boardtape/boardtape#446](https://github.com/Boardtape/boardtape/issues/446)).
+- Inside Home Assistant, outlined buttons and their text are easier to see, in light and dark themes, and colours follow Home Assistant's theme even when Boardtape cannot read whether it is in dark mode ([Boardtape/boardtape#452](https://github.com/Boardtape/boardtape/issues/452), [#480](https://github.com/Boardtape/boardtape/issues/480), [#482](https://github.com/Boardtape/boardtape/issues/482)).
+- On a phone, a table's caption spans its table again ([Boardtape/boardtape#453](https://github.com/Boardtape/boardtape/issues/453)).
+- After you restore a backup, a set's page no longer says the source gave no thumbnail. It says the thumbnail went with the downloaded audio, and that downloading the recording again brings it back ([Boardtape/boardtape#451](https://github.com/Boardtape/boardtape/issues/451)).
+- A player can be deleted from its page under **Settings**, **Players** ([Boardtape/boardtape#454](https://github.com/Boardtape/boardtape/issues/454)).
+- When Boardtape runs out of memory while it processes a recording, the job says so, and about how much a recording that long needs ([Boardtape/boardtape#432](https://github.com/Boardtape/boardtape/issues/432)).
+
+### Changed
+
+- The app is built on Boardtape `0.1.0rc2`.
 
 ## [0.1.0rc1] - 2026-12-23
 

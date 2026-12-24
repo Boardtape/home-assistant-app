@@ -6,7 +6,7 @@
 # the Boardtape release that Dockerfile's BOARDTAPE_IMAGE pins
 # (scripts/check_pins.py keeps them equal).
 name: Boardtape
-version: "0.1.0rc1"
+version: "0.1.0rc2"
 slug: boardtape
 description: >-
   An archive for live performances: downloads recordings, attaches tracklists
