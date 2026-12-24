@@ -68,6 +68,9 @@ Boardtape can import `.m4a` files named as yt-dlp names them, `Title [id].m4a`. 
 On the app's **Configuration** tab:
 
 - **Boardtape's own port** (`own_port`), off by default. A second way into Boardtape, outside Home Assistant's sign-in, for the bookmarklet in a browser that is not signed in to Home Assistant and for API clients. Turn it on, then choose a port under **Network** on the same tab. Open Boardtape at that port followed by `/boardtape/`, for example `http://192.168.1.20:8099/boardtape/`, and sign in with the username and password you set in Boardtape's **Settings**, **Security**. Home Assistant's sign-in does not count there.
+
+  **Keep this password in a password manager.** In this version, a lost password for Boardtape's own port cannot be reset, because changing it needs the current one. Opening Boardtape through Home Assistant still works without it, your API keys keep working, and you can create new ones in Boardtape's **Settings**, **Security** inside Home Assistant.
+
 - **Host names for the own port** (`allowed_hosts`), empty by default. On the own port, Boardtape answers IP addresses and refuses any other name it does not know, which protects it from DNS rebinding. To open it by a name, such as `homeassistant.local`, list the name here.
 
 ## Backups
