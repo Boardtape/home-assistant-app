@@ -11,6 +11,7 @@ All notable changes to the Boardtape app for Home Assistant are recorded here; H
 
 ### Fixed
 
+- The app's page says to back up **Media** together with the app, and what to do after a restore without it. It said that a restored set could always be published again, which needs the library's folder to be there ([Boardtape/boardtape#516](https://github.com/Boardtape/boardtape/issues/516)).
 - The app's page gives Music Assistant 2.11's steps for adding Boardtape's folder, with 2.10's name beside them, and names the button that opens Home Assistant's app store, **Install app** ([Boardtape/boardtape#493](https://github.com/Boardtape/boardtape/issues/493)).
 
 ## [0.1.0rc2] - 2026-12-24
