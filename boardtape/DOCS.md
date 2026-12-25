@@ -77,11 +77,16 @@ On the app's **Configuration** tab:
 
 ## Backups
 
-Boardtape's database, settings and secrets are in the app's own data, which Home Assistant's backups include. Boardtape stops while a backup is taken and starts again afterwards, so the backup never catches its database half-written; a download that was running starts again. Restoring the backup restores Boardtape's sets and settings as they were. The recordings themselves come back only if the same backup includes **Media** (below).
+**Include both the Boardtape app and Media in your backups.** Boardtape needs both to go on publishing after a restore.
 
-The backup leaves out the audio Boardtape downloaded, which it keeps to make a set's files again. After a restore, Boardtape gets it back when it needs it: the first change to a restored set, such as a new performer or a new tracklist, downloads the recording again from its source first, then publishes the change. **Activity** shows the download as an ordinary step. Only a set you change is downloaded, one at a time, so a restore starts no downloads by itself. A set that was imported from the `share` folder, or whose source was deleted from Boardtape, cannot be downloaded again: it shows **Needs attention**, and you can import its file again. **Republish** on a set's page, after a library check found a file missing, asks first and offers **Download again**.
+Boardtape's database, settings and secrets are in the app's own data, which Home Assistant's backups include. Boardtape stops while a backup is taken and starts again afterwards, so the backup never catches its database half-written; a download that was running starts again. Restoring the backup restores Boardtape's sets and settings as they were. The recordings themselves are in the media folder, and come back only with **Media** (below).
 
-Your recordings are in the media folder, not in the app's data. Include **Media** in a backup to keep them too.
+The backup leaves out the audio Boardtape downloaded, which it keeps to make a set's files again. After a restore, if your library's folder is in place, Boardtape gets it back when it needs it: the first change to a restored set, such as a new performer or a new tracklist, downloads the recording again from its source first, then publishes the change. **Activity** shows the download as an ordinary step. Only a set you change is downloaded, one at a time, so a restore starts no downloads by itself. A set that was imported from the `share` folder, or whose source was deleted from Boardtape, cannot be downloaded again: it shows **Needs attention**, and you can import its file again. **Republish** on a set's page, after a library check found a file missing, asks first and offers **Download again**.
+
+**If you restore the app without Media, on a new or wiped machine,** your sets are listed, but nothing can be published to their library. Its folder also held a hidden file, `.boardtape-library`, by which Boardtape knows the library. Without it Boardtape writes nothing there, as when a disk is missing, and a job that tries ends with `storage.not_a_library`. To go on:
+
+- **If any backup has your media folder,** restore **Media** from it. The library then works again.
+- **If none has,** the restored sets cannot be published again in this version. In **Settings**, **Libraries**, create a new library with another name, in the same folder, `/media/boardtape`, and add your recordings to it again. Do this only when you have no backup of the media folder: the folder then belongs to the new library, and the old one stays unusable.
 
 ## Updates
 
