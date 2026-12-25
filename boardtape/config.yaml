@@ -55,10 +55,17 @@ backup_exclude:
   - "work/*"
   - ".cache/*"
 
+# A host name alone: Home Assistant refuses an entry with a port, a scheme, a
+# path, a wildcard, a comma or a space when the options are saved
+# (Boardtape/boardtape#515). The pattern's second half lets an IPv6 address
+# through, which the server accepts although it needs no entry: two colons or
+# more, so that a name or an IPv4 address with a port is still refused. The
+# Supervisor anchors the pattern's start only, hence the $. What the pattern
+# lets through and the server would refuse, options.py leaves out.
 options:
   own_port: false
   allowed_hosts: []
 schema:
   own_port: bool
   allowed_hosts:
-    - "str"
+    - 'match(^([^\s,:/*]+|\[?[0-9A-Fa-f.]*:[0-9A-Fa-f.]*:[0-9A-Fa-f.:]*\]?)$)'

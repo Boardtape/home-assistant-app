@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -39,6 +40,103 @@ def test_host_names_become_a_json_list() -> None:
         "homeassistant.local",
         "nas.example",
     ]
+
+
+# What Boardtape/boardtape#515 found typed into "Host names for the own port".
+MISTYPED = ["homeassistant.local:8099", "http://homeassistant.local", "*.local"]
+
+
+def plain(name: str) -> str:
+    """A stand-in for the server's rule for a host name, which the image holds."""
+    if not name or set(name) & set(":/* "):
+        raise ValueError("must be a host name or IP address")
+    return name
+
+
+def test_host_names_the_server_would_refuse_are_left_out_and_said() -> None:
+    kept, said = options.host_names(
+        {"allowed_hosts": [MISTYPED[0], "nas.example", *MISTYPED[1:]]}, plain
+    )
+    assert kept == ["nas.example"]
+    assert len(said) == 3
+    for entry, line in zip(MISTYPED, said, strict=True):
+        assert line.startswith(
+            f"[boardtape-app] Host names for the own port: {entry!r} is left out"
+        )
+        assert "no port" in line and "http://" in line
+        assert "server.allowed_hosts" not in line
+
+
+def test_host_names_are_all_passed_on_where_the_servers_rule_is_not_at_hand() -> None:
+    assert options.host_names({"allowed_hosts": ["nas.example", *MISTYPED]}, None) == (
+        ["nas.example", *MISTYPED],
+        [],
+    )
+    assert options.host_names({}, plain) == ([], [])
+
+
+def test_an_entry_with_a_password_in_it_is_not_repeated() -> None:
+    kept, said = options.host_names(
+        {"allowed_hosts": ["http://someone:synthetic-word@nas.example"]}, plain
+    )
+    assert kept == []
+    assert "synthetic-word" not in said[0] and "someone" not in said[0]
+    assert "is left out" in said[0]
+
+
+def schema_of_a_host_name() -> str:
+    """The schema of one allowed_hosts entry in config.yaml."""
+    config = (ROOT / "boardtape" / "config.yaml").read_text("utf-8")
+    found = re.search(
+        r"^schema:\n(?:  .*\n)*?  allowed_hosts:\n    - '(.+)'\n", config, re.MULTILINE
+    )
+    assert found, "config.yaml: no schema for an allowed_hosts entry in single quotes"
+    return found[1].replace("''", "'")
+
+
+def saves(value: str) -> bool:
+    """Whether the Supervisor accepts ``value`` for an allowed_hosts entry.
+
+    As supervisor/apps/options.py reads a ``match(...)`` element: the pattern
+    is what stands between the brackets, and voluptuous's Match applies it with
+    ``re.match``, which anchors the start only.
+    """
+    element = re.fullmatch(r"match\((?P<match>.*)\)", schema_of_a_host_name())
+    assert element, "the schema of an allowed_hosts entry is not a match(...)"
+    return re.match(element["match"], value) is not None
+
+
+def test_home_assistant_refuses_a_mistyped_host_name_when_it_is_saved() -> None:
+    for entry in [
+        *MISTYPED,
+        "",
+        "homeassistant.local/boardtape/",
+        "two names",
+        "a.example,b.example",
+        "192.168.1.20:8099",
+        "[::1]:8099",
+    ]:
+        assert not saves(entry), entry
+
+
+def test_home_assistant_saves_what_the_server_accepts() -> None:
+    for entry in [
+        "homeassistant.local",
+        "nas.example",
+        "NAS",
+        "my_host",
+        "192.168.1.20",
+        "b\u00fccher.example",
+        "::1",
+        "[fe80::1]",
+        "2001:db8::1",
+    ]:
+        assert saves(entry), entry
+
+
+def test_the_description_says_what_a_host_name_is() -> None:
+    text = " ".join((ROOT / "boardtape" / "translations" / "en.yaml").read_text("utf-8").split())
+    assert "no port" in text and "no http://" in text
 
 
 def test_missing_options_file_reads_as_none(tmp_path: Path) -> None:

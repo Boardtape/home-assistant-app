@@ -73,7 +73,7 @@ On the app's **Configuration** tab:
 
   **Keep this password in a password manager.** In this version, a lost password for Boardtape's own port cannot be reset, because changing it needs the current one. Opening Boardtape through Home Assistant still works without it, your API keys keep working, and you can create new ones in Boardtape's **Settings**, **Security** inside Home Assistant.
 
-- **Host names for the own port** (`allowed_hosts`), empty by default. On the own port, Boardtape answers IP addresses and refuses any other name it does not know, which protects it from DNS rebinding. To open it by a name, such as `homeassistant.local`, list the name here.
+- **Host names for the own port** (`allowed_hosts`), empty by default. On the own port, Boardtape answers IP addresses and refuses any other name it does not know, which protects it from DNS rebinding. To open it by a name, such as `homeassistant.local`, list the name here. Write the name alone, with no port and no `http://`: for `http://homeassistant.local:8099/boardtape/` the entry is `homeassistant.local`. Home Assistant refuses an entry with a port, `http://` or a wildcard in it when you save. An IP address needs no entry.
 
 ## Backups
 
