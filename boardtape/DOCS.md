@@ -15,7 +15,7 @@ This page is for Home Assistant users. Boardtape's own documentation is in [its 
 ## Install
 
 1. In Home Assistant, open **Settings**, **Apps**, and choose **Install app**. The app store opens.
-2. Open the menu at the top right, **Repositories**, and add `https://github.com/Boardtape/home-assistant-app`.
+2. Open the menu at the top right, **Repositories**, and add `https://github.com/Boardtape/home-assistant-app`. Or let [this link](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FBoardtape%2Fhome-assistant-app) open your Home Assistant with the address filled in.
 3. Find **Boardtape** in the store and **Install** it. Home Assistant builds it on your machine from Boardtape's published image; that takes a few minutes.
 4. **Start** it, and turn on **Show in sidebar**.
 
