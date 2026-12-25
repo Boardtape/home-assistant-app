@@ -226,6 +226,26 @@ def test_the_options_set_the_own_port_and_host_names(app: App) -> None:
     assert 'BOARDTAPE__IMPORTS__ROOTS=["/share"]' in env.stdout.splitlines()
 
 
+# Boardtape/boardtape#515: what was typed into "Host names for the own port".
+MISTYPED = ["homeassistant.local:8099", "http://homeassistant.local", "*.local"]
+
+
+def test_a_mistyped_host_name_is_left_out_and_said(app: App) -> None:
+    app.options({"own_port": True, "allowed_hosts": [MISTYPED[0], "nas.example", *MISTYPED[1:]]})
+    env = app.run("env")
+    assert env.returncode == 0, env.stderr
+    assert 'BOARDTAPE__SERVER__ALLOWED_HOSTS=["nas.example"]' in env.stdout.splitlines()
+    for entry in MISTYPED:
+        assert f"[boardtape-app] Host names for the own port: {entry!r} is left out" in env.stderr
+
+
+def test_a_mistyped_host_name_does_not_stop_the_app(app: App) -> None:
+    app.options({"own_port": True, "allowed_hosts": [*MISTYPED, "nas.example"]})
+    app.start()
+    app.wait_healthy()
+    assert "Host names for the own port: 'homeassistant.local:8099' is left out" in app.logs()
+
+
 def test_by_default_the_own_port_is_off(app: App) -> None:
     app.options({"own_port": False, "allowed_hosts": []})
     env = app.run("env")

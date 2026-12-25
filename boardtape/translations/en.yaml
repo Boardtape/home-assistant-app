@@ -13,6 +13,8 @@ configuration:
     name: Host names for the own port
     description: >-
       The names, other than IP addresses, that browsers may use to reach the
-      own port, such as homeassistant.local. Empty by default.
+      own port. Write each name alone, such as homeassistant.local, with no
+      port and no http:// in front. An IP address needs no entry. Empty by
+      default.
 network:
   8001/tcp: Boardtape's own port, if turned on above. Open it at this port, followed by /boardtape/.
