@@ -6,6 +6,7 @@ All notable changes to the Boardtape app for Home Assistant are recorded here; H
 
 ### Added
 
+- The app's page has a link that opens your Home Assistant and offers to add the Boardtape repository, with its address filled in.
 - The app's page says that a lost password for Boardtape's own port cannot be reset, and what still works without it ([Boardtape/boardtape#488](https://github.com/Boardtape/boardtape/issues/488)).
 
 ### Fixed
