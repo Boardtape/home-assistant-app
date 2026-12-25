@@ -14,7 +14,7 @@ This page is for Home Assistant users. Boardtape's own documentation is in [its 
 
 ## Install
 
-1. In Home Assistant, open **Settings**, **Apps**, **App store**.
+1. In Home Assistant, open **Settings**, **Apps**, and choose **Install app**. The app store opens.
 2. Open the menu at the top right, **Repositories**, and add `https://github.com/Boardtape/home-assistant-app`.
 3. Find **Boardtape** in the store and **Install** it. Home Assistant builds it on your machine from Boardtape's published image; that takes a minute or two.
 4. **Start** it, and turn on **Show in sidebar**.
@@ -27,8 +27,10 @@ A library is the folder Boardtape publishes recordings to. Boardtape opens on an
 
 ## Listen in Music Assistant
 
-1. In Music Assistant's settings, add a **Filesystem (local disk)** music provider with the path `/media/boardtape`. Leave its content type at **Music**: a set with a tracklist then appears as an album, with one track per tracklist entry, so you can see what is playing and skip. If you would rather have each set as one item with a chapter list, choose **Audiobooks** instead.
-2. In Music Assistant's own interface, signed in as an administrator, create a token under **Profile**, **Security**, **Long-lived access tokens**. A Home Assistant token is not a Music Assistant token.
+1. In Music Assistant's settings, open **Music**, choose **Add a music source**, search for **Local files** and add it. Choose **Music** as what to add, open the folder `/media/boardtape`, and choose **Finish**. With **Music**, a set with a tracklist appears as an album, with one track per tracklist entry, so you can see what is playing and skip. If you would rather have each set as one item with a chapter list, choose **Audiobooks** instead.
+
+   These are the steps in Music Assistant 2.11. They were checked with Music Assistant in a plain container, not yet in its Home Assistant app: if you cannot open `/media/boardtape` there, please [report it](https://github.com/Boardtape/boardtape/issues). In Music Assistant 2.10, add a **Filesystem (local disk)** music provider instead, type the path `/media/boardtape`, and leave the content type at **Music**.
+2. In Music Assistant's own interface, signed in as an administrator, create a token under **Settings**, **Profile**, **Security**, **Long-lived access tokens**. A Home Assistant token is not a Music Assistant token.
 3. In Boardtape, open **Settings**, **Players**, and choose **Music Assistant**. Boardtape finds Music Assistant in your Home Assistant and fills in its address. If it is not found, start Music Assistant and open the page again, or enter its address yourself, as you open its interface. Paste the token and create the player, then choose the library source you added in step 1.
 
 From then on, Boardtape tells Music Assistant to rescan that source whenever it publishes something.

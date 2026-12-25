@@ -8,6 +8,10 @@ All notable changes to the Boardtape app for Home Assistant are recorded here; H
 
 - The app's page says that a lost password for Boardtape's own port cannot be reset, and what still works without it ([Boardtape/boardtape#488](https://github.com/Boardtape/boardtape/issues/488)).
 
+### Fixed
+
+- The app's page gives Music Assistant 2.11's steps for adding Boardtape's folder, with 2.10's name beside them, and names the button that opens Home Assistant's app store, **Install app** ([Boardtape/boardtape#493](https://github.com/Boardtape/boardtape/issues/493)).
+
 ## [0.1.0rc2] - 2026-12-24
 
 The app on Boardtape `0.1.0rc2`, the second release candidate for `0.1.0`, for testing on a network you trust. It fixes what the `0.1.0rc1` release checks found. Boardtape's own changes are in [its release notes](https://github.com/Boardtape/boardtape/releases/tag/v0.1.0rc2). An update from the `0.1.0rc1` app keeps all its data.
