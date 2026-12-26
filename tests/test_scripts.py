@@ -139,6 +139,32 @@ def test_the_description_says_what_a_host_name_is() -> None:
     assert "no port" in text and "no http://" in text
 
 
+# --- the pages Home Assistant shows (Boardtape/boardtape#517) --------------------
+
+
+def words(*path: str) -> str:
+    """A page's text on one line, so that a phrase is found across a line break."""
+    return " ".join(ROOT.joinpath(*path).read_text("utf-8").split())
+
+
+def test_the_own_ports_steps_name_the_switch_that_shows_the_port() -> None:
+    # Home Assistant hides a port that is not mapped until this switch is on.
+    assert "**Show disabled ports**" in words("boardtape", "DOCS.md")
+    assert "Show disabled ports" in words("boardtape", "translations", "en.yaml")
+
+
+def test_the_page_says_that_a_backup_holds_the_apps_image() -> None:
+    page = words("boardtape", "DOCS.md")
+    backups = page[page.index("## Backups") : page.index("## Updates")]
+    assert "the app's image" in backups and "180 MB" in backups
+
+
+def test_the_pages_offer_home_assistant_os_only() -> None:
+    for path in (("README.md",), ("boardtape", "README.md"), ("boardtape", "DOCS.md")):
+        assert "supervised" not in words(*path).lower(), path
+    assert "on Home Assistant OS." in words("boardtape", "DOCS.md")
+
+
 def test_missing_options_file_reads_as_none(tmp_path: Path) -> None:
     assert options.read_options(tmp_path / "options.json") == {}
 
