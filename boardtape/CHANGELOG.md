@@ -11,6 +11,9 @@ All notable changes to the Boardtape app for Home Assistant are recorded here; H
 
 ### Fixed
 
+- The app's page and the description of **Boardtape's own port** name the switch that the port's field hides behind: **Show disabled ports**, under **Network**. The steps said to choose a port there, where Home Assistant shows none until the switch is on ([Boardtape/boardtape#517](https://github.com/Boardtape/boardtape/issues/517)).
+- The app's page says that each backup of the app also holds the app's image, about 180 MB, because Home Assistant builds the app on your device, and that Boardtape is stopped for that too.
+- The app's page names Home Assistant OS as what the app needs. It also offered a supervised installation, which Home Assistant no longer supports and on which the app was never checked.
 - A mistyped entry in **Host names for the own port**, such as `homeassistant.local:8099`, `http://homeassistant.local` or `*.local`, no longer stops the app. Home Assistant now refuses such an entry when the options are saved, and an entry that Boardtape would still refuse is left out when the app starts, with a line in the app's **Log** that names the option. The option's description and the app's page say to write the name alone, with no port and no `http://`. ([Boardtape/boardtape#515](https://github.com/Boardtape/boardtape/issues/515)).
 - The app's page says to back up **Media** together with the app, and what to do after a restore without it. It said that a restored set could always be published again, which needs the library's folder to be there ([Boardtape/boardtape#516](https://github.com/Boardtape/boardtape/issues/516)).
 - The app's page gives Music Assistant 2.11's steps for adding Boardtape's folder, with 2.10's name beside them, and names the button that opens Home Assistant's app store, **Install app** ([Boardtape/boardtape#493](https://github.com/Boardtape/boardtape/issues/493)).

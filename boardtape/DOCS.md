@@ -6,7 +6,7 @@ This page is for Home Assistant users. Boardtape's own documentation is in [its 
 
 ## What you need
 
-- Home Assistant 2026.12.0 or later, on Home Assistant OS or a supervised installation.
+- Home Assistant 2026.12.0 or later, on Home Assistant OS.
 - A 64-bit machine: amd64 (x86-64) or arm64 (aarch64), such as a Raspberry Pi 4 or 5.
 - About 200 MiB of memory while Boardtape is idle, and room in your media folder for the recordings.
 - More memory while Boardtape processes a recording, the longer the recording is: about 45 MiB more for a one-hour set, 130 MiB for five hours and 240 MiB for ten. If a job in **Activity** says the system stopped `ffmpeg` or `ffprobe` because memory ran out, free some memory, then retry the job. [Memory](https://github.com/Boardtape/boardtape/blob/main/README.md#memory) in Boardtape's README has the details.
@@ -69,7 +69,7 @@ Boardtape can import `.m4a` files named as yt-dlp names them, `Title [id].m4a`. 
 
 On the app's **Configuration** tab:
 
-- **Boardtape's own port** (`own_port`), off by default. A second way into Boardtape, outside Home Assistant's sign-in, for the bookmarklet in a browser that is not signed in to Home Assistant and for API clients. Turn it on, then choose a port under **Network** on the same tab. Open Boardtape at that port followed by `/boardtape/`, for example `http://192.168.1.20:8099/boardtape/`, and sign in with the username and password you set in Boardtape's **Settings**, **Security**. Home Assistant's sign-in does not count there.
+- **Boardtape's own port** (`own_port`), off by default. A second way into Boardtape, outside Home Assistant's sign-in, for the bookmarklet in a browser that is not signed in to Home Assistant and for API clients. Turn it on and save. Then, under **Network** on the same tab, turn on **Show disabled ports**: Home Assistant hides a port that has no number yet, so without the switch there is no field to fill in. Enter a port of your choice for Boardtape's own port, such as 8099, and save. Open Boardtape at that port followed by `/boardtape/`, for example `http://192.168.1.20:8099/boardtape/`, and sign in with the username and password you set in Boardtape's **Settings**, **Security**. Home Assistant's sign-in does not count there.
 
   **Keep this password in a password manager.** In this version, a lost password for Boardtape's own port cannot be reset, because changing it needs the current one. Opening Boardtape through Home Assistant still works without it, your API keys keep working, and you can create new ones in Boardtape's **Settings**, **Security** inside Home Assistant.
 
@@ -80,6 +80,8 @@ On the app's **Configuration** tab:
 **Include both the Boardtape app and Media in your backups.** Boardtape needs both to go on publishing after a restore.
 
 Boardtape's database, settings and secrets are in the app's own data, which Home Assistant's backups include. Boardtape stops while a backup is taken and starts again afterwards, so the backup never catches its database half-written; a download that was running starts again. Restoring the backup restores Boardtape's sets and settings as they were. The recordings themselves are in the media folder, and come back only with **Media** (below).
+
+**Each backup of the app also holds the app's image.** Home Assistant builds the Boardtape app on your device, and puts what it built in every backup that includes the app. That adds about 180 MB to each backup when backups are compressed, as they are by default, and more when they are not. The figure is the size of the `0.1.0rc2` app's image on arm64; it was not measured in a backup. Boardtape is stopped while the image is copied too, so a backup keeps it stopped for longer than its own data would.
 
 The backup leaves out the audio Boardtape downloaded, which it keeps to make a set's files again. After a restore, if your library's folder is in place, Boardtape gets it back when it needs it: the first change to a restored set, such as a new performer or a new tracklist, downloads the recording again from its source first, then publishes the change. **Activity** shows the download as an ordinary step. Only a set you change is downloaded, one at a time, so a restore starts no downloads by itself. A set that was imported from the `share` folder, or whose source was deleted from Boardtape, cannot be downloaded again: it shows **Needs attention**, and you can import its file again. **Republish** on a set's page, after a library check found a file missing, asks first and offers **Download again**.
 
