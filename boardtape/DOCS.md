@@ -1,6 +1,6 @@
 # Boardtape for Home Assistant
 
-Boardtape is an open-source archive for live performances: DJ sets, concerts and festival streams. It downloads a recording, attaches its tracklist, and publishes a chaptered file to Home Assistant's media folder, where Music Assistant and Home Assistant's media browser can play it.
+Boardtape is an open-source archiver for live performances: DJ sets, concerts and festival streams. It downloads a recording, attaches its tracklist, and publishes a chaptered file to Home Assistant's media folder, where Music Assistant and Home Assistant's media browser can play it.
 
 This page is for Home Assistant users. Boardtape's own documentation is in [its repository](https://github.com/Boardtape/boardtape).
 
