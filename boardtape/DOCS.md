@@ -21,9 +21,11 @@ This page is for Home Assistant users. Boardtape's own documentation is in [its 
 
 Open **Boardtape** from the sidebar. Home Assistant signs you in: there is no separate account to create and no setup step. Only Home Assistant administrators can open it.
 
+**Save your changes before you leave Boardtape through Home Assistant's sidebar.** Home Assistant takes Boardtape's page away without asking, so changes you have not saved are lost, in the chapter editor, a set's details and the settings forms alike. Boardtape cannot stop that, and says so at the foot of the window while there is something to save.
+
 ## Your first library
 
-A library is the folder Boardtape publishes recordings to. Boardtape opens on an empty **Archive**: to make the first library, open **Settings**, **Libraries**, and choose **Create the first library** (the **Ingest** screen links there too). Inside Home Assistant the form offers `/media/boardtape`, a folder in your media folder that the app prepares at every start. Keep it: it is the only folder in the media folder that Boardtape can write. A library in any other folder of `/media` cannot be created, because Boardtape cannot write its marker file there.
+A library is the folder Boardtape publishes recordings to. Boardtape opens on an empty **Archive**, which shows the steps that fill it: choose the first, **Create a library** (**Settings**, **Libraries** and the **Ingest** screen lead to the same form). Inside Home Assistant the form offers `/media/boardtape`, a folder in your media folder that the app prepares at every start. Keep it: it is the only folder in the media folder that Boardtape can write. A library in any other folder of `/media` cannot be created, because Boardtape cannot write its marker file there.
 
 ## Listen in Music Assistant
 
@@ -31,7 +33,7 @@ A library is the folder Boardtape publishes recordings to. Boardtape opens on an
 
    These are the steps in Music Assistant 2.11. In Music Assistant 2.10, add a **Filesystem (local disk)** music provider instead, type the path `/media/boardtape`, and leave the content type at **Music**.
 2. In Music Assistant's own interface, signed in as an administrator, create a token under **Settings**, **Profile**, **Security**, **Long-lived access tokens**. A Home Assistant token is not a Music Assistant token.
-3. In Boardtape, open **Settings**, **Players**, and choose **Music Assistant**. Boardtape finds Music Assistant in your Home Assistant and fills in its address. If it is not found, start Music Assistant and open the page again, or enter its address yourself, as you open its interface. Paste the token and create the player, then choose the library source you added in step 1.
+3. In Boardtape, open **Settings**, **Players**, and choose **Music Assistant**. Boardtape finds Music Assistant in your Home Assistant and fills in its address. If it is not found, start Music Assistant and open the page again, or enter its address yourself, as you open its interface. Paste the token and create the player, then choose the library source you added in step 1. The form begins with these three steps, and a player that has no library source yet shows **Choose a library source** in the list of players.
 
 From then on, Boardtape tells Music Assistant to rescan that source whenever it publishes something.
 
@@ -71,7 +73,7 @@ On the app's **Configuration** tab:
 
 - **Boardtape's own port** (`own_port`), off by default. A second way into Boardtape, outside Home Assistant's sign-in, for the bookmarklet in a browser that is not signed in to Home Assistant and for API clients. Turn it on and save. Then, under **Network** on the same tab, turn on **Show disabled ports**: Home Assistant hides a port that has no number yet, so without the switch there is no field to fill in. Enter a port of your choice for Boardtape's own port, such as 8099, and save. Open Boardtape at that port followed by `/boardtape/`, for example `http://192.168.1.20:8099/boardtape/`, and sign in with the username and password you set in Boardtape's **Settings**, **Security**. Home Assistant's sign-in does not count there.
 
-  **Keep this password in a password manager.** In this version, a lost password for Boardtape's own port cannot be reset, because changing it needs the current one. Opening Boardtape through Home Assistant still works without it, your API keys keep working, and you can create new ones in Boardtape's **Settings**, **Security** inside Home Assistant.
+  **If you lose this password,** open Boardtape from Home Assistant's sidebar, then **Settings**, **Security**, and choose **Reset a lost password**. It asks for a new password and not the current one, because you came through Home Assistant. It signs out every browser signed in as you on the own port; your API keys keep working. On the own port itself, changing the password still needs the current one.
 
 - **Host names for the own port** (`allowed_hosts`), empty by default. On the own port, Boardtape answers IP addresses and refuses any other name it does not know, which protects it from DNS rebinding. To open it by a name, such as `homeassistant.local`, list the name here. Write the name alone, with no port and no `http://`: for `http://homeassistant.local:8099/boardtape/` the entry is `homeassistant.local`. Home Assistant refuses an entry with a port, `http://` or a wildcard in it when you save. An IP address needs no entry.
 
@@ -92,7 +94,9 @@ The backup leaves out the audio Boardtape downloaded, which it keeps to make a s
 
 ## Updates
 
-Home Assistant offers each new version of the app. Take a backup that includes the app before you update: Home Assistant offers one when it updates. Updating keeps your data and settings, and Boardtape updates its database itself when it starts. An update from the `0.1.0b1` app keeps all its data.
+Home Assistant offers each new version of the app. Take a backup that includes the app before you update: Home Assistant offers one when it updates. Updating keeps your data and settings, and Boardtape updates its database itself when it starts. An update from the `0.1.0b1` app or a later one keeps all its data.
+
+**After the update from the `0.1.0rc2` app or an earlier one, subscriptions start again from what is listed now.** A subscription now remembers every recording it has seen, where it used to mark one. Its first check after the update adds what is listed above the recording the older version had marked, as that version would have, and takes everything else it reads for seen. A recording that the older version missed is not added by itself: paste its address on the **Ingest** screen. Look at subscriptions to a playlist that is not newest first, and to a channel by its address without a tab.
 
 **The update from the `0.1.0a3` app keeps none of its data.** This version of Boardtape cannot open a database that an alpha wrote: after the update it stops when it starts, says that its database is from an alpha, and changes nothing. To go on:
 
@@ -119,6 +123,6 @@ Boardtape is free software under the GNU Affero General Public License, version 
 
 ## Help
 
-Boardtape's [troubleshooting page](https://github.com/Boardtape/boardtape/blob/main/docs/troubleshooting.md) says what each error code on a job in **Activity** means, and what to do about it. **Settings**, **Diagnostics** reports how Boardtape is doing, and copies the report as text for a bug report, with passwords and keys removed.
+Boardtape's [troubleshooting page](https://github.com/Boardtape/boardtape/blob/main/docs/troubleshooting.md) says what each error code on a job in **Activity** means, and what to do about it. A failed job shows why it failed in the list, and whether a retry can help. **Settings**, **Diagnostics** reports how Boardtape is doing, beginning with its verdict and what to do about it; **Copy the report** copies it as text for a bug report, with passwords and keys removed.
 
 Report problems, with the app or with Boardtape, in [Boardtape's issues](https://github.com/Boardtape/boardtape/issues). Say that you use the Home Assistant app, and which version. The app's **Log** tab shows what Boardtape logged; leave out anything private before you paste it.

@@ -2,21 +2,45 @@
 
 All notable changes to the Boardtape app for Home Assistant are recorded here; Home Assistant shows this file when an update is offered. Boardtape's own changes are in [its changelog](https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md). The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.1.0rc3] - 2026-12-27
+
+The app on Boardtape `0.1.0rc3`, the third release candidate for `0.1.0`, for testing on a network you trust. It fixes what a review of every screen and a second round of testing found in `0.1.0rc2`. Boardtape's own changes are in [its release notes](https://github.com/Boardtape/boardtape/releases/tag/v0.1.0rc3). An update from the `0.1.0rc2` app keeps all its data. Subscriptions start again from what is listed now: [Updates](https://github.com/Boardtape/home-assistant-app/blob/main/boardtape/DOCS.md#updates) on the app's page says what that means.
+
+### Known limitations
+
+- **The app is experimental** until its `0.1.0`.
+- **Leaving Boardtape through Home Assistant's sidebar loses changes you have not saved, without a question.** Boardtape cannot stop it, and says so at the foot of the window while there is something to save ([Boardtape/boardtape#564](https://github.com/Boardtape/boardtape/issues/564)).
+- **A subscription can still miss items in two cases:** more than 100 new items in one tab of a channel between two checks, and new items at the bottom of a playlist of more than 5,000.
+- **On arm64, such as a Raspberry Pi, the PO-token sidecar runs without its `canvas` library**, which cannot load there, in the sidecar's own upstream image too. It still starts and makes tokens, and a YouTube download on arm64 worked with them in `0.1.0rc1`'s release checks ([Boardtape/boardtape#433](https://github.com/Boardtape/boardtape/issues/433)).
 
 ### Added
 
+- A lost password for Boardtape's own port can be reset. Open Boardtape from Home Assistant's sidebar, then **Settings**, **Security**, and choose **Reset a lost password**: it asks for a new password, not the current one. It signs out every browser signed in as you on that port, and your API keys keep working ([Boardtape/boardtape#490](https://github.com/Boardtape/boardtape/issues/490)). The app's page says so, where it said that such a password could not be reset ([Boardtape/boardtape#488](https://github.com/Boardtape/boardtape/issues/488)).
+- A page with changes you have not saved says, at the foot of the window, to save them before you leave through Home Assistant's sidebar ([Boardtape/boardtape#564](https://github.com/Boardtape/boardtape/issues/564)).
 - The app's page has a link that opens your Home Assistant and offers to add the Boardtape repository, with its address filled in.
-- The app's page says that a lost password for Boardtape's own port cannot be reset, and what still works without it ([Boardtape/boardtape#488](https://github.com/Boardtape/boardtape/issues/488)).
 
 ### Fixed
 
+- A subscription set to *new items only* no longer misses new recordings, or queues old ones. It now remembers every recording it has seen, so a playlist that adds new items at the bottom gets them, and a deleted or private video no longer makes old recordings queue again ([Boardtape/boardtape#504](https://github.com/Boardtape/boardtape/issues/504)).
+- When Home Assistant's session has ended, every screen says so and offers to reload the page, and what you typed stays on screen to copy. The Archive stayed on *Loading the archive.*, and **Save the edit** in the chapter editor did nothing.
+- The chapter editor no longer discards what is typed while an edit is being saved, and says what a save did, or why it failed, right under **Save the edit** ([Boardtape/boardtape#512](https://github.com/Boardtape/boardtape/issues/512), [Boardtape/boardtape#530](https://github.com/Boardtape/boardtape/issues/530)). The details form on a set's page asks before a link or the browser's Back loses what was typed ([Boardtape/boardtape#511](https://github.com/Boardtape/boardtape/issues/511)).
+- Editing a tracklist that came from a CUE sheet no longer moves its chapters. An edit saved with an earlier version keeps the times it was saved with: make the original tracklist active again on the set's page, and edit that.
+- Connecting Music Assistant can be done from the screen alone: the form begins with its three steps, and a player without a library source has a link, **Choose a library source** ([Boardtape/boardtape#534](https://github.com/Boardtape/boardtape/issues/534)).
+- Boardtape's texts about the names its own port answers to name this app's option, **Host names for the own port**, and **Settings**, **Sources** no longer tells you to use Docker Compose ([Boardtape/boardtape#544](https://github.com/Boardtape/boardtape/issues/544), [Boardtape/boardtape#523](https://github.com/Boardtape/boardtape/issues/523)).
+- On a phone, the screen switcher comes first on every screen, a timecode can be typed in the chapter editor, an iPhone no longer zooms in when you tap a field, and the message of an empty table takes the table's whole width ([Boardtape/boardtape#536](https://github.com/Boardtape/boardtape/issues/536), [Boardtape/boardtape#522](https://github.com/Boardtape/boardtape/issues/522), [Boardtape/boardtape#520](https://github.com/Boardtape/boardtape/issues/520)).
 - The app's page and the description of **Boardtape's own port** name the switch that the port's field hides behind: **Show disabled ports**, under **Network**. The steps said to choose a port there, where Home Assistant shows none until the switch is on ([Boardtape/boardtape#517](https://github.com/Boardtape/boardtape/issues/517)).
 - The app's page says that each backup of the app also holds the app's image, about 180 MB, because Home Assistant builds the app on your device, and that Boardtape is stopped for that too.
 - The app's page names Home Assistant OS as what the app needs. It also offered a supervised installation, which Home Assistant no longer supports and on which the app was never checked.
 - A mistyped entry in **Host names for the own port**, such as `homeassistant.local:8099`, `http://homeassistant.local` or `*.local`, no longer stops the app. Home Assistant now refuses such an entry when the options are saved, and an entry that Boardtape would still refuse is left out when the app starts, with a line in the app's **Log** that names the option. The option's description and the app's page say to write the name alone, with no port and no `http://`. ([Boardtape/boardtape#515](https://github.com/Boardtape/boardtape/issues/515)).
 - The app's page says to back up **Media** together with the app, and what to do after a restore without it. It said that a restored set could always be published again, which needs the library's folder to be there ([Boardtape/boardtape#516](https://github.com/Boardtape/boardtape/issues/516)).
 - The app's page gives Music Assistant 2.11's steps for adding Boardtape's folder, with 2.10's name beside them, and names the button that opens Home Assistant's app store, **Install app** ([Boardtape/boardtape#493](https://github.com/Boardtape/boardtape/issues/493)).
+
+### Changed
+
+- The app is built on Boardtape `0.1.0rc3`.
+- While the Archive is empty, it shows the steps that fill it: **Create a library**, **Add a recording** and, as an option, **Connect Music Assistant**. The app's page follows them ([Boardtape/boardtape#533](https://github.com/Boardtape/boardtape/issues/533)).
+- **Activity** shows why a job failed and whether a retry can help, names each job's set and library, and counts the failed jobs. **Settings**, **Diagnostics** begins with its verdict and what to do about it, with **Copy the report** under it ([Boardtape/boardtape#531](https://github.com/Boardtape/boardtape/issues/531), [Boardtape/boardtape#535](https://github.com/Boardtape/boardtape/issues/535)).
+- A subscription's check reads more of its listing, and so asks YouTube for more: about one request for every 100 items of a playlist, and about 11 for a channel with three tabs.
 
 ## [0.1.0rc2] - 2026-12-24
 
