@@ -11,6 +11,8 @@ The [Boardtape](https://github.com/Boardtape/boardtape) app for Home Assistant. 
 
 The app's page for Home Assistant users, with how to install and use it, is [`boardtape/DOCS.md`](boardtape/DOCS.md): Home Assistant shows it in the app's Documentation tab.
 
+**Reporting a problem.** This repository has no issues of its own. Report a problem with the app in [Boardtape's issues](https://github.com/Boardtape/boardtape/issues/new/choose), and say that you use the Home Assistant app, and which version. Ask questions in Boardtape's [Discussions](https://github.com/Boardtape/boardtape/discussions). Never report a security problem in an issue: the [security policy](https://github.com/Boardtape/boardtape/blob/main/SECURITY.md) says how to report one privately.
+
 ## Install
 
 [![Open your Home Assistant and add the Boardtape app repository](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FBoardtape%2Fhome-assistant-app)
