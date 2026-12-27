@@ -2,6 +2,12 @@
 
 All notable changes to the Boardtape app for Home Assistant are recorded here; Home Assistant shows this file when an update is offered. Boardtape's own changes are in [its changelog](https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md). The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- The app's description and documentation call Boardtape an *archiver* for live performances. The archive is what it makes.
+
 ## [0.1.0rc3] - 2026-12-27
 
 The app on Boardtape `0.1.0rc3`, the third release candidate for `0.1.0`, for testing on a network you trust. It fixes what a review of every screen and a second round of testing found in `0.1.0rc2`. Boardtape's own changes are in [its release notes](https://github.com/Boardtape/boardtape/releases/tag/v0.1.0rc3). An update from the `0.1.0rc2` app keeps all its data. Subscriptions start again from what is listed now: [Updates](https://github.com/Boardtape/home-assistant-app/blob/main/boardtape/DOCS.md#updates) on the app's page says what that means.

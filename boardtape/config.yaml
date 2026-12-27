@@ -9,7 +9,7 @@ name: Boardtape
 version: "0.1.0rc3"
 slug: boardtape
 description: >-
-  An archive for live performances: downloads recordings, attaches tracklists
+  An archiver for live performances: downloads recordings, attaches tracklists
   and publishes chaptered files to your media folder for Music Assistant.
 url: https://github.com/Boardtape/home-assistant-app/blob/main/boardtape/DOCS.md
 arch:
