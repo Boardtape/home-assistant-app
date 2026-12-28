@@ -14,7 +14,7 @@
 # BGUTIL_IMAGE is the PO-token sidecar at the tag@digest that the Boardtape
 # commit of BOARDTAPE_IMAGE pins in deploy/versions.env, so that its major
 # version matches the plugin's (scripts/check_pins.py keeps them equal).
-ARG BOARDTAPE_IMAGE=ghcr.io/boardtape/boardtape:0.1.0rc3@sha256:6dd20fb8cb7faf01e11e38156224d30c15438ed4a9a34405a28de7fbc416cd72
+ARG BOARDTAPE_IMAGE=ghcr.io/boardtape/boardtape:0.1.0rc4@sha256:151d319f9a9de141bf74b4c54a72060c23c5d93a4f32e32f081516349c15bcd0
 ARG BGUTIL_IMAGE=brainicism/bgutil-ytdlp-pot-provider:2.0.2-deno@sha256:addc137188b8f2be54b17bb0a919a3847cd417d143162e74d2fe9b410e586bcd
 
 FROM ${BGUTIL_IMAGE} AS bgutil
