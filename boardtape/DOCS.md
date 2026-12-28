@@ -9,7 +9,7 @@ This page is for Home Assistant users. Boardtape's own documentation is in [its 
 - Home Assistant 2026.12.0 or later, on Home Assistant OS.
 - A 64-bit machine: amd64 (x86-64) or arm64 (aarch64), such as a Raspberry Pi 4 or 5.
 - About 200 MiB of memory while Boardtape is idle, and room in your media folder for the recordings.
-- More memory while Boardtape processes a recording, the longer the recording is: about 45 MiB more for a one-hour set, 130 MiB for five hours and 240 MiB for ten. If a job in **Activity** says the system stopped `ffmpeg` or `ffprobe` because memory ran out, free some memory, then retry the job. [Memory](https://github.com/Boardtape/boardtape/blob/main/README.md#memory) in Boardtape's README has the details.
+- More memory while Boardtape processes a recording, the longer the recording is: about 45 MiB more for a one-hour set, 130 MiB for five hours and 240 MiB for ten. If a job in **Activity** says the system stopped `ffmpeg` or `ffprobe` because memory ran out, free some memory, then retry the job. [Boardtape's documentation](https://docs.boardtape.org/users/how-to/find-out-why-a-job-failed/#if-a-job-runs-out-of-memory) has the details.
 - [Music Assistant](https://www.music-assistant.io/), version 2.10 or later, if you want to listen to your sets there.
 
 ## Install
@@ -37,7 +37,7 @@ A library is the folder Boardtape publishes recordings to. Boardtape opens on an
 
 From then on, Boardtape tells Music Assistant to rescan that source whenever it publishes something.
 
-To tell Jellyfin, Plex, Navidrome or a receiver of your own instead, use [the webhook player](https://github.com/Boardtape/boardtape#the-webhook-player).
+To tell Jellyfin, Plex, Navidrome or a receiver of your own instead, use [the webhook player](https://docs.boardtape.org/users/how-to/notify-a-media-server/).
 
 **Correct titles and other details in Boardtape, not in Music Assistant.** Music Assistant keeps its own edits to a track or an album only until the file changes, and Boardtape changes the file whenever it publishes a set again, for a new tracklist or new artwork, for example. Edit the performance's details in Boardtape, and a track's title in the chapter editor on its page, and the change reaches Music Assistant with the next rescan.
 
