@@ -2,10 +2,29 @@
 
 All notable changes to the Boardtape app for Home Assistant are recorded here; Home Assistant shows this file when an update is offered. Boardtape's own changes are in [its changelog](https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md). The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.1.0rc4] - 2026-12-28
+
+The app on Boardtape `0.1.0rc4`, the fourth release candidate for `0.1.0`, for testing on a network you trust. It fixes what testing found in `0.1.0rc3`. Boardtape's own changes are in [its release notes](https://github.com/Boardtape/boardtape/releases/tag/v0.1.0rc4). An update from the `0.1.0rc3` app keeps all its data, and there is nothing to do after it. If you update from `0.1.0rc2` or older, read [Updates](https://github.com/Boardtape/home-assistant-app/blob/main/boardtape/DOCS.md#updates) on the app's page first.
+
+### Known limitations
+
+- **The app is experimental** until its `0.1.0`.
+- **Leaving Boardtape through Home Assistant's sidebar loses changes you have not saved, without a question.** Boardtape cannot stop it, and says so at the foot of the window while there is something to save ([Boardtape/boardtape#564](https://github.com/Boardtape/boardtape/issues/564)).
+- **Music Assistant 2.11 can list a set twice after you change its title, performer or date.** It keeps the album at its old place beside the new one. Your library is correct, and [Boardtape's README](https://github.com/Boardtape/boardtape/blob/main/README.md#the-music-assistant-player) has two ways to clear the old album.
+- **A Retry can still queue later steps twice in two rare cases,** found by reading the code and not seen in a running Boardtape ([Boardtape/boardtape#591](https://github.com/Boardtape/boardtape/issues/591)).
+- **A subscription can still miss items in two cases:** more than 100 new items in one tab of a channel between two checks, and new items at the bottom of a playlist of more than 5,000.
+- **On arm64, such as a Raspberry Pi, the PO-token sidecar runs without its `canvas` library**, which cannot load there, in the sidecar's own upstream image too. It still starts and makes tokens, and a YouTube download on arm64 worked with them in `0.1.0rc1`'s release checks ([Boardtape/boardtape#433](https://github.com/Boardtape/boardtape/issues/433)).
+
+### Fixed
+
+- **Retry** on a failed or cancelled job no longer runs some of the later steps twice, which could leave a set on *processing* for good although it was published.
+- In the chapter editor, what a save did, or why it failed, stays in the window under **Save the edit**, also in a long tracklist.
+- **Activity** no longer scrolls sideways on a tablet or in a smaller window ([Boardtape/boardtape#575](https://github.com/Boardtape/boardtape/issues/575)). While a download runs, the list shows its percentage alone; the job's page also shows the counts.
+- A library or a performer with a long name no longer makes **Archive**, **Ingest** or **Settings** scroll sideways ([Boardtape/boardtape#579](https://github.com/Boardtape/boardtape/issues/579)).
 
 ### Changed
 
+- The app is built on Boardtape `0.1.0rc4`. Its PO-token sidecar is the same version, and runs with a newer Deno, 2.9.10.
 - The app's description and documentation call Boardtape an *archiver* for live performances. The archive is what it makes.
 
 ## [0.1.0rc3] - 2026-12-27
