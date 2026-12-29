@@ -92,6 +92,8 @@ The backup leaves out the audio Boardtape downloaded, which it keeps to make a s
 - **If any backup has your media folder,** restore **Media** from it. The library then works again.
 - **If none has,** the restored sets cannot be published again in this version. In **Settings**, **Libraries**, create a new library with another name, in the same folder, `/media/boardtape`, and add your recordings to it again. Do this only when you have no backup of the media folder: the folder then belongs to the new library, and the old one stays unusable.
 
+**After Media is restored, the library's folders can be read only by their owner,** the user Boardtape runs as. Home Assistant gave them back that way when it was tried, on Supervisor 2026.12.4, although the backup held them readable by every app. Boardtape and Music Assistant go on working as before. Another app that reads the library might not be able to.
+
 ## Updates
 
 Home Assistant offers each new version of the app. Take a backup that includes the app before you update: Home Assistant offers one when it updates. Updating keeps your data and settings, and Boardtape updates its database itself when it starts. An update from the `0.1.0b1` app or a later one keeps all its data.
