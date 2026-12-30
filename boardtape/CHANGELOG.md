@@ -6,6 +6,7 @@ All notable changes to the Boardtape app for Home Assistant are recorded here; H
 
 ### Changed
 
+- The app's page says that Boardtape needs about 250 to 300 MiB of memory while idle, not about 200 MiB, and that the figure Home Assistant shows for the app can read higher after downloads and imports, because it includes file cache. The server and its PO-token sidecar were measured together; nothing in the app changes.
 - The app's page says, under **Backups**, that after Media is restored the library's folders can be read only by their owner. Boardtape and Music Assistant go on working as before, and another app that reads the library might not be able to. Home Assistant's restore does this; nothing in the app changes.
 
 ## [0.1.0rc4] - 2026-12-28

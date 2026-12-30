@@ -8,7 +8,7 @@ This page is for Home Assistant users. Boardtape's own documentation is in [its 
 
 - Home Assistant 2026.12.0 or later, on Home Assistant OS.
 - A 64-bit machine: amd64 (x86-64) or arm64 (aarch64), such as a Raspberry Pi 4 or 5.
-- About 200 MiB of memory while Boardtape is idle, and room in your media folder for the recordings.
+- About 250 to 300 MiB of memory while Boardtape is idle, and room in your media folder for the recordings. The figure Home Assistant shows for the app can read higher after downloads and imports, because it includes file cache: files the system keeps in memory, and gives up when memory is short. In testing it read up to about 420 MiB.
 - More memory while Boardtape processes a recording, the longer the recording is: about 45 MiB more for a one-hour set, 130 MiB for five hours and 240 MiB for ten. If a job in **Activity** says the system stopped `ffmpeg` or `ffprobe` because memory ran out, free some memory, then retry the job. [Boardtape's documentation](https://docs.boardtape.org/users/how-to/find-out-why-a-job-failed/#if-a-job-runs-out-of-memory) has the details.
 - [Music Assistant](https://www.music-assistant.io/), version 2.10 or later, if you want to listen to your sets there.
 
